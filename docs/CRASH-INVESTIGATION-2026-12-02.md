@@ -190,9 +190,11 @@ the failed worker and releases the reservation. The same reproduction
 completed the second conversion with the revised pool.
 
 The local process scan found no leftover Electron or Qt test instance or
-listener on the test ports. One SVG-X window was open in the regular
-Chrome profile. The Vite development server now opens a browser only
-when requested with `--open`. Electron acquires its profile lock before
+listener on the test ports. The local reproduction had launched Vite with
+its default browser-opening behavior. Its tab on loopback port 4379 was
+still open in Chrome. The tab was closed and the window disappeared.
+Vite now opens a browser only on request with `--open`. Electron acquires
+its profile lock before
 starting its server and focuses the original window on a duplicate launch.
 
 The system journal and Crashpad had no new SVG-X crash record during this
