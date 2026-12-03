@@ -1,4 +1,9 @@
 const { app, BrowserWindow, dialog, ipcMain, shell } = require("electron");
+
+if (!app.requestSingleInstanceLock()) {
+  app.exit(0);
+  return;
+}
 const path = require("node:path");
 const fs = require("node:fs");
 const os = require("node:os");
@@ -303,6 +308,17 @@ const createWindow = async () => {
   }
 };
 
+const openWindow = async () => {
+  if (quitRequested || mainWindow) return;
+  try {
+    await createWindow();
+  } catch (error) {
+    console.error("SVG-X failed to start", error);
+    dialog.showErrorBox("SVG-X failed to start", error.message);
+    app.exit(1);
+  }
+};
+
 app.whenReady().then(async () => {
   setupIpc();
   if (isDev) {
@@ -317,13 +333,7 @@ app.whenReady().then(async () => {
         ),
       );
   }
-  try {
-    await createWindow();
-  } catch (error) {
-    console.error("SVG-X failed to start", error);
-    dialog.showErrorBox("SVG-X failed to start", error.message);
-    app.exit(1);
-  }
+  await openWindow();
 });
 
 app.on("before-quit", (event) => {
@@ -339,6 +349,14 @@ app.on("window-all-closed", () => {
   if (serverProcess) serverProcess.close();
   if (process.platform !== "darwin") app.quit();
 });
-app.on("activate", () => {
-  if (!quitRequested && !mainWindow) void createWindow();
-});
+const activateWindow = () => {
+  if (quitRequested) return;
+  if (!mainWindow) {
+    void openWindow();
+    return;
+  }
+  if (mainWindow.isMinimized()) mainWindow.restore();
+  mainWindow.focus();
+};
+app.on("activate", activateWindow);
+app.on("second-instance", activateWindow);

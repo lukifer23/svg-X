@@ -34,7 +34,7 @@ npm run electron:dev
 npm run build
 ```
 
-The default local URL is `http://127.0.0.1:3001`. Browser clients use local downloads. Electron and Qt provide folder batch conversion and desktop save dialogs. The [Qt build guide](experiments/native-prototype/README.md) covers native installation, codec requirements, and validation status. The Qt development build has passed Linux desktop checks. Windows and macOS packaging still need target-OS verification.
+The default local URL is `http://127.0.0.1:3001`. Run `npm run dev -- --open` to open it in your browser automatically. Browser clients use local downloads. Electron and Qt provide folder batch conversion and desktop save dialogs. The [Qt build guide](experiments/native-prototype/README.md) covers native installation, codec requirements, and validation status. The Qt development build has passed Linux desktop checks. Windows and macOS packaging still need target-OS verification.
 
 ## Conversion modes
 

@@ -531,6 +531,49 @@ const launchOptions = {
   args: launchArgs,
   timeout: 60_000,
 };
+const testDuplicateProfile = async () => {
+  const secondPort = await availablePort();
+  const child = spawn(launchOptions.executablePath, launchOptions.args, {
+    env: { ...launchOptions.env, SVGX_PORT: secondPort },
+    stdio: "ignore",
+  });
+  const exited = once(child, "exit");
+  try {
+    const result = await Promise.race([
+      exited,
+      delay(35_000, null, { ref: false }),
+    ]);
+    expect(
+      result,
+      "A duplicate launch should hand off to the original window",
+    ).toEqual([0, null]);
+    expect(
+      await fetch(`http://127.0.0.1:${port}/api/health`).then((response) =>
+        response.json(),
+      ),
+    ).toMatchObject({ ok: true });
+    console.log(
+      "Duplicate profile launch exited and the original app stayed healthy.",
+    );
+  } finally {
+    if (child.pid && child.exitCode === null && child.signalCode === null) {
+      if (process.platform === "win32") {
+        await execute("taskkill", ["/pid", String(child.pid), "/t", "/f"], {
+          timeout: 10_000,
+        });
+      } else {
+        child.kill("SIGTERM");
+        const stopped = await Promise.race([
+          exited,
+          delay(5_000, null, { ref: false }),
+        ]);
+        if (!stopped) child.kill("SIGKILL");
+      }
+    }
+    await exited;
+  }
+};
+
 let application;
 let failed = false;
 try {
@@ -549,6 +592,7 @@ try {
     throw new Error(
       `Expected packaged version ${expectedVersion}, received ${String(desktopVersion)}`,
     );
+  if (!executablePath.endsWith(".AppImage")) await testDuplicateProfile();
   const healthResponse = await fetch(`http://127.0.0.1:${port}/api/health`);
   const requiredHeaders = [
     "content-security-policy",
