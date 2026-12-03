@@ -7,6 +7,15 @@ on:
         description: Full baseline commit SHA to compare with this revision
         required: true
         type: string
+      platform:
+        description: Hosted runner to benchmark
+        type: choice
+        options: [all, ubuntu-latest, windows-latest, macos-latest]
+        default: all
+      candidate_first:
+        description: Run the candidate before the baseline
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -16,7 +25,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: ${{ fromJSON(inputs.platform == 'all' && '["ubuntu-latest","windows-latest","macos-latest"]' || format('["{0}"]', inputs.platform)) }}
     runs-on: ${{ matrix.os }}
     env:
       CI: "1"
@@ -44,19 +53,33 @@ jobs:
         if: runner.os != 'Linux'
       - name: Compare batch throughput and photo preview output
         shell: bash
+        env:
+          CANDIDATE_FIRST: ${{ inputs.candidate_first }}
         run: |
           set -o pipefail
           evidence="$PWD/comparison-results"
           mkdir -p "$evidence"
-          (
-            cd comparison-baseline
-            npm run test:e2e:performance | tee "$evidence/baseline-batch.log"
-            BENCH_LABEL=baseline npm run bench:preview
-          )
-          cp comparison-baseline/results/preview-latency-baseline.json results/
-          npm run test:e2e:performance | tee "$evidence/candidate-batch.log"
-          BENCH_LABEL=candidate SVGX_PREVIEW_BASELINE=preview-latency-baseline.json npm run bench:preview
-          cp results/preview-latency-{baseline,candidate}.json "$evidence/"
+
+          measure() {
+            local directory="$1" label="$2" reference="${3:-}"
+            (
+              cd "$directory"
+              npm run test:e2e:performance | tee "$evidence/$label-batch.log"
+              if [ -n "$reference" ]; then
+                cp "$evidence/$reference" results/
+              fi
+              BENCH_LABEL="$label" SVGX_PREVIEW_BASELINE="$reference" npm run bench:preview
+              cp "results/preview-latency-$label.json" "$evidence/"
+            )
+          }
+
+          if [ "$CANDIDATE_FIRST" = "true" ]; then
+            measure . candidate
+            measure comparison-baseline baseline preview-latency-candidate.json
+          else
+            measure comparison-baseline baseline
+            measure . candidate preview-latency-baseline.json
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: conversion-comparison-${{ runner.os }}
