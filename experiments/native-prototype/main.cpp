@@ -451,6 +451,7 @@ static Result convertImage(const QString &path, const QString &mode, const QVari
         // Evaluating SVGO in the tracing engine reproducibly crashes Qt 6.12's GC
         // during the native self-test. Keep its heap and lifetime independent.
         QJSEngine optimizerEngine;
+        optimizerEngine.installExtensions(QJSEngine::GarbageCollectionExtension);
         RegisteredEngine optimizerRegistration(*cancellation, optimizerEngine);
         QJSValue loaded = optimizerEngine.evaluate(QString::fromUtf8(optimizer.readAll()), QStringLiteral("svgo.js"));
         if (loaded.isError()) { output.warning = QStringLiteral("SVG optimization was unavailable."); return svg; }

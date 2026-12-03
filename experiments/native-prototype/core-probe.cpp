@@ -17,6 +17,7 @@ int main(int argc, char **argv) {
         QFile source(QString::fromLocal8Bit(argv[2])), svg(QString::fromLocal8Bit(argv[3]));
         if (!source.open(QIODevice::ReadOnly) || !svg.open(QIODevice::ReadOnly)) return 1;
         QJSEngine engine;
+        engine.installExtensions(QJSEngine::GarbageCollectionExtension);
         QJSValue value = engine.evaluate(QString::fromUtf8(source.readAll()), "svgo.js");
         if (value.isError()) { QTextStream(stderr) << value.toString() << Qt::endl; return 2; }
         QJSValue fn = engine.globalObject().property("SvgxSvgo").property("run");

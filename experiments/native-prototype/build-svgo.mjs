@@ -1,5 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 import ts from "typescript";
+import { reduceSvgoAllocations } from "./svgo-memory.mjs";
 const core = await readFile(new URL("./build-core/core.js", import.meta.url), "utf8");
 const compatibility = core.split("\n").slice(0, 2).join("\n") + "\n";
 if (!compatibility.includes("Array.prototype.flatMap") || !compatibility.includes("Array.prototype.sort")) throw new Error("Core compatibility shims are missing");
@@ -55,7 +56,7 @@ const safeSource = source.replace(lexerDescriptor, (method, body) => {
   }`;
 });
 if (lexerCount !== 2) throw new Error(`Expected two CSS Tree lexers, found ${lexerCount}`);
-const output = ts.transpileModule(safeSource, { compilerOptions: { target: ts.ScriptTarget.ES2016, downlevelIteration: true } }).outputText;
+const output = reduceSvgoAllocations(ts.transpileModule(safeSource, { compilerOptions: { target: ts.ScriptTarget.ES2016, downlevelIteration: true } }).outputText);
 // QV4 exposes the __proto__: null object-literal marker as an enumerable
 // property, unlike standard JS. SVGO's bundled CSS tables use this pattern.
 const entries = `Object.entries=(function(original){return function(obj){return original(obj).filter(function(entry){return !(entry[0]==="__proto__" && entry[1]===null);});};})(Object.entries);\n`;
