@@ -1,0 +1,322 @@
+{
+  "platform": "linux",
+  "cpu": "AMD Ryzen 5 7535HS with Radeon Graphics",
+  "chromium": "158.0.8127.107",
+  "baselineCommit": "c2297d4",
+  "workerCommit": "1843c18",
+  "launchFixCommit": "2f3de23",
+  "preview": {
+    "baselineWarmMedianMs": 440.7,
+    "candidateWarmMedianMs": 428.25,
+    "samples": [
+      {
+        "file": "color-bicycle.png",
+        "highestQuality": false,
+        "colorCurveFit": false,
+        "inputSha256": "fcd6764e86ca7060efb21e66db1cf1a58959d80885c4d8c43583592102fb90f4",
+        "fidelity": {
+          "width": 1000,
+          "height": 1000,
+          "svgBytes": 337198,
+          "svgSha256": "3f8348f3db64440cb3e78286f1172d6f7927714826954bee7d8fcabe62514c2f",
+          "rasterSha256": "4e70e2e26cc0e067e6b6ae1f4569bf276e660ab68122cc9fb26e4cdc643e802c"
+        },
+        "baselineWarmMedianMs": 331.19999998807907,
+        "candidateWarmMedianMs": 334.9000000357628
+      },
+      {
+        "file": "color-bicycle.png",
+        "highestQuality": false,
+        "colorCurveFit": true,
+        "inputSha256": "fcd6764e86ca7060efb21e66db1cf1a58959d80885c4d8c43583592102fb90f4",
+        "fidelity": {
+          "width": 1000,
+          "height": 1000,
+          "svgBytes": 1802995,
+          "svgSha256": "1e622373670812de844e5f8aacd806c3c35ec7339ce1861f8d652bfa60d829b0",
+          "rasterSha256": "964f7f890685012c362be67e3cc593a47cb7b24447d0f447740125be003a3027"
+        },
+        "baselineWarmMedianMs": 465,
+        "candidateWarmMedianMs": 460.60000002384186
+      },
+      {
+        "file": "color-bicycle.png",
+        "highestQuality": true,
+        "colorCurveFit": false,
+        "inputSha256": "fcd6764e86ca7060efb21e66db1cf1a58959d80885c4d8c43583592102fb90f4",
+        "fidelity": {
+          "width": 1254,
+          "height": 1254,
+          "svgBytes": 467918,
+          "svgSha256": "c632d83b92c4637b3489d8238b6be2bae969378a3a2c1a828082659097998851",
+          "rasterSha256": "395bac17f248c95429c077e490976977ab79e9d0e81232039db9df87820851f4"
+        },
+        "baselineWarmMedianMs": 407.19999998807907,
+        "candidateWarmMedianMs": 409.30000001192093
+      },
+      {
+        "file": "color-bicycle.png",
+        "highestQuality": true,
+        "colorCurveFit": true,
+        "inputSha256": "fcd6764e86ca7060efb21e66db1cf1a58959d80885c4d8c43583592102fb90f4",
+        "fidelity": {
+          "width": 1254,
+          "height": 1254,
+          "svgBytes": 2547721,
+          "svgSha256": "cd4560497f5948c521add06884d19c601a2cab70ac4f9fb0efe3e6e7df7a15ff",
+          "rasterSha256": "af71115ccce27842fd6b2b52876d0eda3924d58663baffbddd550a3f039f232d"
+        },
+        "baselineWarmMedianMs": 610.6999999880791,
+        "candidateWarmMedianMs": 625.5999999642372
+      },
+      {
+        "file": "realistic-still-life.png",
+        "highestQuality": false,
+        "colorCurveFit": false,
+        "inputSha256": "4c0e09cff5ee553607dfc54cf76fc64b31484c1fdff562977b40671664f709e9",
+        "fidelity": {
+          "width": 1000,
+          "height": 1000,
+          "svgBytes": 439307,
+          "svgSha256": "bf4a1f9ce94be71302dcd63f432ccf72005dbcdbda81cf6780b5fe6545571312",
+          "rasterSha256": "2ceecf38022c800541e45a0aae35f841667a2311f6e71daf35fab923cb12450e"
+        },
+        "baselineWarmMedianMs": 398.69999998807907,
+        "candidateWarmMedianMs": 388
+      },
+      {
+        "file": "realistic-still-life.png",
+        "highestQuality": false,
+        "colorCurveFit": true,
+        "inputSha256": "4c0e09cff5ee553607dfc54cf76fc64b31484c1fdff562977b40671664f709e9",
+        "fidelity": {
+          "width": 1000,
+          "height": 1000,
+          "svgBytes": 2382395,
+          "svgSha256": "86e81880c4dc082a5e6fc060ed9be1e9eb4522e95b7eb7fa5b78374004a810e7",
+          "rasterSha256": "d83720f1062d78d7566211af927d23d881e61997dcb7e621ae5d7ca146792d05"
+        },
+        "baselineWarmMedianMs": 601.6000000238419,
+        "candidateWarmMedianMs": 607.3000000119209
+      },
+      {
+        "file": "realistic-still-life.png",
+        "highestQuality": true,
+        "colorCurveFit": false,
+        "inputSha256": "4c0e09cff5ee553607dfc54cf76fc64b31484c1fdff562977b40671664f709e9",
+        "fidelity": {
+          "width": 1254,
+          "height": 1254,
+          "svgBytes": 603632,
+          "svgSha256": "229c97c8eb84b35af54d9b018f30019465ec1bfc3b85cdd6b7a55f6cb238c4c0",
+          "rasterSha256": "80a9ef7d4faccd42d9ea12b07809ca0d2fd647f00aa88dfb38d67beb3be7f278"
+        },
+        "baselineWarmMedianMs": 498,
+        "candidateWarmMedianMs": 496.39999997615814
+      },
+      {
+        "file": "realistic-still-life.png",
+        "highestQuality": true,
+        "colorCurveFit": true,
+        "inputSha256": "4c0e09cff5ee553607dfc54cf76fc64b31484c1fdff562977b40671664f709e9",
+        "fidelity": {
+          "width": 1254,
+          "height": 1254,
+          "svgBytes": 3340872,
+          "svgSha256": "859effffc430eac2652856e3bbc32c2bba87fcf1037472e2db9b055c62f9c49c",
+          "rasterSha256": "ec108fcda6a54a84322eb50e9fabccbbec71b3e8c23b46c224738dbfaa487f81"
+        },
+        "baselineWarmMedianMs": 805.3999999761581,
+        "candidateWarmMedianMs": 815.0999999642372
+      },
+      {
+        "file": "usda-fresh-produce.jpg",
+        "highestQuality": false,
+        "colorCurveFit": false,
+        "inputSha256": "1ff1486435cba731de66dff14a436584b6c806b496e981f9b94a15eab038a836",
+        "fidelity": {
+          "width": 1000,
+          "height": 800,
+          "svgBytes": 485091,
+          "svgSha256": "20c6449632b700787c04f4de4ec8157cfa8a2139781c6ba47953d6dda8f44baf",
+          "rasterSha256": "d3ac3eb50c1e890df830fb002bc9f21c400249c005eb3d98659a7fc322c0466c"
+        },
+        "baselineWarmMedianMs": 374.69999998807907,
+        "candidateWarmMedianMs": 367.89999997615814
+      },
+      {
+        "file": "usda-fresh-produce.jpg",
+        "highestQuality": false,
+        "colorCurveFit": true,
+        "inputSha256": "1ff1486435cba731de66dff14a436584b6c806b496e981f9b94a15eab038a836",
+        "fidelity": {
+          "width": 1000,
+          "height": 800,
+          "svgBytes": 2603244,
+          "svgSha256": "f84b24c1631b91bc136aa93b990465c00390c5089a890bd6817ce19be4c89a7e",
+          "rasterSha256": "212555e1f5c656943a293b69f88fd92afe37cfb7a32780c452fe84dc171515ef"
+        },
+        "baselineWarmMedianMs": 588.5,
+        "candidateWarmMedianMs": 571.4000000357628
+      },
+      {
+        "file": "usda-fresh-produce.jpg",
+        "highestQuality": true,
+        "colorCurveFit": false,
+        "inputSha256": "1ff1486435cba731de66dff14a436584b6c806b496e981f9b94a15eab038a836",
+        "fidelity": {
+          "width": 1280,
+          "height": 1024,
+          "svgBytes": 681061,
+          "svgSha256": "35c84a3576f3d0654922f78dd169aa246ed532bc1fcd85219c01fec631cd8c91",
+          "rasterSha256": "6128eabfd124b4548d4a2e732210290a3c62414a3af4bca28752edb774ff11b0"
+        },
+        "baselineWarmMedianMs": 465.10000002384186,
+        "candidateWarmMedianMs": 447.2000000476837
+      },
+      {
+        "file": "usda-fresh-produce.jpg",
+        "highestQuality": true,
+        "colorCurveFit": true,
+        "inputSha256": "1ff1486435cba731de66dff14a436584b6c806b496e981f9b94a15eab038a836",
+        "fidelity": {
+          "width": 1280,
+          "height": 1024,
+          "svgBytes": 3726081,
+          "svgSha256": "0c670ce07fcc2055a1a646c7d2f4c13cf720b9c2ded99ca87d7102173e3a1542",
+          "rasterSha256": "bca7ab3e3e20778b4a4404de320081af7cb50dd333bc337bd94250cadba79dc0"
+        },
+        "baselineWarmMedianMs": 813.8000000119209,
+        "candidateWarmMedianMs": 774.1999999880791
+      },
+      {
+        "file": "usfws-rufous-hummingbird.jpg",
+        "highestQuality": false,
+        "colorCurveFit": false,
+        "inputSha256": "0e429d3dcc396eb78abee0a9a83392f0451e042df3c704e5c021c9492c10a03b",
+        "fidelity": {
+          "width": 1000,
+          "height": 666,
+          "svgBytes": 244086,
+          "svgSha256": "738c755780c8ac5aa6588380de7b6ba47cdd4476a172860aa9e3601570ab89b5",
+          "rasterSha256": "7e5b20d8284f9c004fed75fd3b527b6b24df28b99396c7d2bb92808f4ef70993"
+        },
+        "baselineWarmMedianMs": 227.39999997615814,
+        "candidateWarmMedianMs": 234.19999998807907
+      },
+      {
+        "file": "usfws-rufous-hummingbird.jpg",
+        "highestQuality": false,
+        "colorCurveFit": true,
+        "inputSha256": "0e429d3dcc396eb78abee0a9a83392f0451e042df3c704e5c021c9492c10a03b",
+        "fidelity": {
+          "width": 1000,
+          "height": 666,
+          "svgBytes": 1188969,
+          "svgSha256": "7bc2f5a744d94cd61cbb77d5a6da92b6bb0cf2adba27a982af4feae22f159790",
+          "rasterSha256": "486de0a1f5cb0adbd851569e2ad307c2cd7e049df90460bd5085cc9499f5a343"
+        },
+        "baselineWarmMedianMs": 298.30000001192093,
+        "candidateWarmMedianMs": 308.89999997615814
+      },
+      {
+        "file": "usfws-rufous-hummingbird.jpg",
+        "highestQuality": true,
+        "colorCurveFit": false,
+        "inputSha256": "0e429d3dcc396eb78abee0a9a83392f0451e042df3c704e5c021c9492c10a03b",
+        "fidelity": {
+          "width": 1300,
+          "height": 866,
+          "svgBytes": 337859,
+          "svgSha256": "f32ea146a3c555726791229541ea664b10e4d5cafd151d2172144907a4b8252a",
+          "rasterSha256": "8cd644a12792a3c881a27c90e1e996fcbcc3ad30047cf1a4af16b5ce19eeafa8"
+        },
+        "baselineWarmMedianMs": 257,
+        "candidateWarmMedianMs": 251.80000001192093
+      },
+      {
+        "file": "usfws-rufous-hummingbird.jpg",
+        "highestQuality": true,
+        "colorCurveFit": true,
+        "inputSha256": "0e429d3dcc396eb78abee0a9a83392f0451e042df3c704e5c021c9492c10a03b",
+        "fidelity": {
+          "width": 1300,
+          "height": 866,
+          "svgBytes": 1726499,
+          "svgSha256": "1dd8c3d78a8397e3786ea2b30987f14f9480ac0eab3c158a93f51eb75e37cb7a",
+          "rasterSha256": "b74b5508c0fc2768d0289cb44c68943049a396f6142859b89245d33ca4496641"
+        },
+        "baselineWarmMedianMs": 416.39999997615814,
+        "candidateWarmMedianMs": 398.30000001192093
+      }
+    ]
+  },
+  "batch": {
+    "baseline": {
+      "sequentialMs": 125.9,
+      "pooledMs": 55.4,
+      "throughputRatio": 2.27,
+      "peakJsHeapGrowthMiB": 75.2,
+      "samples": {
+        "sequential": [
+          121,
+          131.0999999642372,
+          127.60000002384186,
+          122.60000002384186,
+          128.69999998807907,
+          124.10000002384186
+        ],
+        "pooled": [
+          65.19999998807907,
+          58,
+          54.89999997615814,
+          54.60000002384186,
+          56,
+          53.5
+        ]
+      }
+    },
+    "candidate": {
+      "sequentialMs": 126.8,
+      "pooledMs": 54.0,
+      "throughputRatio": 2.35,
+      "peakJsHeapGrowthMiB": 53.7,
+      "samples": {
+        "sequential": [
+          121.40000003576279,
+          136.30000001192093,
+          128.19999998807907,
+          120.80000001192093,
+          127.5,
+          126
+        ],
+        "pooled": [
+          66.70000004768372,
+          54.5,
+          50.5,
+          53.40000003576279,
+          52.10000002384186,
+          58.30000001192093
+        ]
+      }
+    }
+  },
+  "nativeOutputParity": {
+    "bw": {
+      "sha256": "13b41ef6c9e0e67b435f1165214837b31d650e6aae87213a43effc2903e50202",
+      "bytes": 136429
+    },
+    "centerline": {
+      "sha256": "21ee72a23136202212d0b65e622772243158604476006b972fab532ae0ef4fe0",
+      "bytes": 14341
+    },
+    "color": {
+      "sha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c",
+      "bytes": 335314
+    }
+  },
+  "transferFailureReproduction": {
+    "baseline": "DataCloneError, next conversion stalled",
+    "candidate": "DataCloneError, next conversion completed"
+  }
+}

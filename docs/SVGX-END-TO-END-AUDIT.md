@@ -322,3 +322,24 @@ implements the same conversion or export operation in more than one host.
 Preserve cancellation, native acceleration, and the existing file and network
 boundaries. Verify matching SVG bytes, feature coverage, and paired timings
 before reporting savings across Linux, Windows, and macOS.
+
+### Worker and trace consolidation results
+
+The shared worker scheduler now owns cancellation, worker replacement,
+interactive priority, and atomic band reservations. Vector and quantization
+workers still run in separate pools. B&W and centerline reuse the same
+document framing and preserve their paint styles and export field order.
+
+The worker orchestration fell from 652 to 462 lines, a 29% reduction. The
+maintained application source count fell from 14,231 to 13,998 lines
+(1.6%) under the same file selection. The application-wide reduction target
+remains open.
+
+| Local Linux benchmark                  |   Before |    After |
+| -------------------------------------- | -------: | -------: |
+| Eight-image pooled color batch         |  55.4 ms |  54.0 ms |
+| Warm color preview, median of 16 cases | 440.7 ms | 428.3 ms |
+
+All 16 color preview cases matched SVG and raster hashes. The three real
+native conversions also matched their prior SVG bytes. These timings are
+paired local measurements. [Timings and hashes](../results/worker-pool-consolidation.json).

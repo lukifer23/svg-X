@@ -179,3 +179,23 @@ were still unread. The listener now half-closes its write side after sending
 the response and drains a bounded amount of trailing data. A fragmented
 oversized-header test reproduced the reset in the old Linux package and
 passes with the revised listener.
+
+## Worker stalls and duplicate launches
+
+The old vector pool left a slot occupied when the browser rejected a
+transfer with `DataCloneError`. A local reproduction transferred a detached
+buffer and then submitted a valid B&W conversion. The old pool stalled on
+the second conversion. The shared scheduler now terminates and replaces
+the failed worker and releases the reservation. The same reproduction
+completed the second conversion with the revised pool.
+
+The local process scan found no leftover Electron or Qt test instance or
+listener on the test ports. One SVG-X window was open in the regular
+Chrome profile. The Vite development server now opens a browser only
+when requested with `--open`. Electron acquires its profile lock before
+starting its server and focuses the original window on a duplicate launch.
+
+The system journal and Crashpad had no new SVG-X crash record during this
+investigation. The packaged Linux smoke test matched 12 LAN and loopback
+exports and exited normally. These checks establish a cause for the worker
+stall. The latest reported process crashes remain unclassified.
