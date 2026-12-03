@@ -1606,7 +1606,7 @@ int main(int argc, char **argv) {
     }
     const QByteArray option = argc > 1 ? QByteArray(argv[1]) : QByteArray();
     const bool batchCli = option == "--batch" || option == "--resume-batch" || option == "--retry-batch";
-    if (batchCli) configureHeadlessPlatform(qgetenv("QT_QPA_PLATFORM"));
+    if (batchCli) configureHeadlessPlatform({});
     QGuiApplication app(argc, argv);
     QQuickStyle::setStyle(QStringLiteral("Material"));
     app.setApplicationName(QStringLiteral("SVG-X Native Prototype"));

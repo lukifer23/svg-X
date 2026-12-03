@@ -21,8 +21,8 @@ def test_restart(executable, fixture, workspace, output_parent):
         (output / "01-first.svg").write_text("pre-existing export", encoding="ascii")
         command = [str(executable)]
         environment = os.environ.copy()
-        environment.pop("QT_QPA_PLATFORMTHEME", None)
-        environment["QT_QPA_PLATFORM"] = "offscreen"
+        environment["QT_QPA_PLATFORMTHEME"] = "gtk3"
+        environment["QT_QPA_PLATFORM"] = "wayland;xcb"
         state_option = ["--state-dir", str(state)]
         with (workspace / "interrupted.log").open("wb") as log:
             process = subprocess.Popen(
