@@ -270,6 +270,17 @@ const BatchConversion: React.FC<BatchConversionProps> = ({
     }
   };
 
+  const cancelProcessing = useCallback(() => {
+    isCancelled.current = true;
+    setPhase("cancelling");
+    activeController.current?.abort();
+    const id = activeRun.current;
+    if (id)
+      void window.electronAPI?.cancelBatch(id).catch((error) => {
+        setErrorMessage(error instanceof Error ? error.message : String(error));
+      });
+  }, []);
+
   const executeBatch = useCallback(
     async (
       items: ProcessingItem[],
@@ -280,10 +291,20 @@ const BatchConversion: React.FC<BatchConversionProps> = ({
       if (!electronApi || !inputDirectory || !outputDirectory) return;
       let nextIndex = 0;
       const { signal } = controller;
-      const workerCount = Math.max(
-        1,
-        Math.min(4, (navigator.hardwareConcurrency || 2) - 1, indices.length),
-      );
+      const resize = resizeOptionsRef.current;
+      const largeResize =
+        resize.enabled && resize.width * resize.height > 1_000_000;
+      const serial = !skipFailed || potraceParams.highestQuality || largeResize;
+      const workerCount = serial
+        ? 1
+        : Math.max(
+            1,
+            Math.min(
+              4,
+              (navigator.hardwareConcurrency || 2) - 1,
+              indices.length,
+            ),
+          );
       setConcurrency(workerCount);
 
       const worker = async (runId: string) => {
@@ -301,7 +322,7 @@ const BatchConversion: React.FC<BatchConversionProps> = ({
             const fileData = await electronApi.readBatchInput({
               runId,
               fileId: item.fileId,
-              resize: resizeOptionsRef.current,
+              resize,
               highestQuality: potraceParams.highestQuality,
             });
             signal.throwIfAborted();
@@ -342,10 +363,7 @@ const BatchConversion: React.FC<BatchConversionProps> = ({
             const message =
               error instanceof Error ? error.message : String(error);
             updateItemAtIndex(itemIndex, { status: "failed", error: message });
-            if (!skipFailed) {
-              controller.abort();
-              await electronApi.cancelBatch(runId).catch(() => undefined);
-            }
+            if (!skipFailed) cancelProcessing();
           }
         }
       };
@@ -379,6 +397,7 @@ const BatchConversion: React.FC<BatchConversionProps> = ({
       outputFormat,
       potraceParams,
       skipFailed,
+      cancelProcessing,
       updateItemAtIndex,
     ],
   );
@@ -429,20 +448,6 @@ const BatchConversion: React.FC<BatchConversionProps> = ({
     activeController.current = controller;
     void executeBatch(items, indices, controller);
   };
-
-  const cancelProcessing = useCallback(() => {
-    isCancelled.current = true;
-    setPhase("cancelling");
-    activeController.current?.abort();
-    if (activeRun.current)
-      void window.electronAPI
-        ?.cancelBatch(activeRun.current)
-        .catch((error) =>
-          setErrorMessage(
-            error instanceof Error ? error.message : String(error),
-          ),
-        );
-  }, []);
 
   const retryFailed = () => {
     const indices: number[] = [];

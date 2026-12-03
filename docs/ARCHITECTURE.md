@@ -18,6 +18,22 @@ The versioned worker messages carry a job ID. A result is accepted only for the 
 
 The batch worker serializes the selected format directly from the vector document and returns output text. Batch results omit the geometry payload. The main process validates the run's format and stages each output in its granted directory. Cancellation is checked before each exclusive publication attempt. A submitted hard link or exclusive-copy fallback can finish after cancellation. The returned filename records that successful write, and run completion waits for staging cleanup. Existing names always take precedence, including those created by other processes. Failure reports use a fixed JSON filename and the same exclusive publication in the granted output directory.
 
+## Native batch recovery
+
+The Qt GUI and batch CLI share one queue in the application data directory.
+A session lock prevents concurrent writers. The queue manifest records the
+ordered input snapshot, the original directory identities, and the conversion
+settings. Each file has its own atomic checkpoint, so a successful export
+updates one record regardless of batch size.
+
+Each export is staged in its destination directory and flushed before an
+exclusive rename. The publication checkpoint records the candidate name,
+size, and SHA-256. If the process exits after the rename, recovery verifies
+the existing output and records completion. If the stage is still present,
+recovery rolls it back and keeps the input queued. Recovery waits for an
+explicit resume or retry action. Completed exports keep their original names
+when another run begins.
+
 ## Mode ownership
 
 - `bwTrace.ts`: Potrace adapter and compatibility preprocessing.

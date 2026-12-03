@@ -1,4 +1,5 @@
 #include "../../src/core/native/colorComponents.hpp"
+#include "batch-store.hpp"
 #include <QGuiApplication>
 #include <QIcon>
 #include <QQmlApplicationEngine>
@@ -30,7 +31,6 @@
 #include <QRegularExpression>
 #include <QtMath>
 #include <QDir>
-#include <QTemporaryFile>
 #include <QMetaObject>
 #include <QSet>
 #include <QTcpServer>
@@ -38,7 +38,8 @@
 #include <QNetworkInterface>
 #include <QTimer>
 #include <QJsonArray>
-#include <filesystem>
+#include <QStandardPaths>
+#include <QUuid>
 #include <functional>
 #include <thread>
 #include <vector>
@@ -519,68 +520,97 @@ struct BatchResult {
     int total = 0;
     bool cancelled = false;
     bool stoppedOnFailure = false;
+    QString journalError;
     QStringList errors;
     QStringList warnings;
-    QStringList completedNames;
     QStringList pendingNames;
     QMap<QString, QString> failedFiles;
 };
 
-static std::filesystem::path nativePath(const QString &value) {
-#ifdef Q_OS_WIN
-    return std::filesystem::path(value.toStdWString());
-#else
-    return std::filesystem::path(QFile::encodeName(value).constData());
-#endif
-}
-
 static QString publishUnique(const QString &root, const QString &name, const QString &format,
                              const QByteArray &content, const std::shared_ptr<Cancellation> &cancellation,
-                             QString *publishedName = nullptr) {
-    if (content.size() > 25LL * 1024 * 1024) return QStringLiteral("Export exceeds the 25 MB limit.");
+                             QString *publishedName = nullptr, BatchStore *store = nullptr,
+                             const QString &input = {}, int retries = 0, const QString &priorError = {},
+                             QString *journalError = nullptr) {
+    if (content.isEmpty() || content.size() > 25LL * 1024 * 1024)
+        return QStringLiteral("Export is empty or exceeds the 25 MB limit.");
     QString base = name.toLower();
     base.replace(QRegularExpression(QStringLiteral("[^a-z0-9_-]+")), QStringLiteral("-"));
     base.remove(QRegularExpression(QStringLiteral("^-+|-+$")));
     base = base.left(200);
     if (base.isEmpty()) base = QStringLiteral("image");
     if (QRegularExpression(QStringLiteral("^(con|prn|aux|nul|com[1-9]|lpt[1-9])$")).match(base).hasMatch()) base.prepend("image-");
-    QTemporaryFile staged(QDir(root).filePath(QStringLiteral(".svg-x-XXXXXX.tmp")));
-    if (!staged.open() || staged.write(content) != content.size() || !staged.flush())
-        return QStringLiteral("Could not stage output: ") + staged.errorString();
-    staged.close();
-    if (cancellation->requested.load()) return QStringLiteral("Cancelled");
-    for (int suffix = 0; suffix < 100000; ++suffix) {
-        const QString filename = base + (suffix ? QStringLiteral("-") + QString::number(suffix) : QString()) + "." + format;
-        std::error_code error;
-        // A hard link publishes the completed file without replacing a name
-        // claimed by another process. On unsupported filesystems fail closed.
-        std::filesystem::create_hard_link(nativePath(staged.fileName()), nativePath(QDir(root).filePath(filename)), error);
-        if (!error) { if (publishedName) *publishedName = filename; return {}; }
-        if (error != std::errc::file_exists) return QStringLiteral("Could not publish output: ") + QString::fromStdString(error.message());
-        if (cancellation->requested.load()) return QStringLiteral("Cancelled");
+
+    const QDir output(root);
+    const QString stageName = store ? store->stageName(input) :
+        QStringLiteral(".svg-x-") + QUuid::createUuid().toString(QUuid::WithoutBraces) + QStringLiteral(".tmp");
+    const QString stagePath = output.filePath(stageName);
+    if (store) {
+        *journalError = store->checkFolders();
+        if (journalError->isEmpty()) *journalError = store->stage(input, retries, priorError);
+        if (!journalError->isEmpty()) return *journalError;
     }
-    return QStringLiteral("Could not find an unused output name.");
+    QFile staged(stagePath);
+    if (!staged.open(QIODevice::WriteOnly | QIODevice::NewOnly)) {
+        if (store) *journalError = QStringLiteral("Could not claim the batch staging file: ") + staged.errorString();
+        return QStringLiteral("Could not stage output: ") + staged.errorString();
+    }
+    // Any failure after opening the stage leaves a recoverable checkpoint until cleanup is confirmed.
+    const auto cleanup = [&](const QString &error) {
+        if (store) {
+            *journalError = store->checkFolders();
+            if (journalError->isEmpty()) *journalError = store->stage(input, retries, priorError);
+            if (!journalError->isEmpty()) return *journalError;
+        }
+        if (!staged.remove()) {
+            if (store) *journalError = QStringLiteral("Could not remove the batch staging file.");
+            return QStringLiteral("Could not remove the batch staging file.");
+        }
+        return error;
+    };
+    if (staged.write(content) != content.size() || !flushBatchOutput(staged)) {
+        const QString error = QStringLiteral("Could not write the staged export: ") + staged.errorString();
+        return cleanup(error);
+    }
+    staged.close();
+
+    for (int suffix = 0; suffix < 100000; ++suffix) {
+        if (cancellation->requested.load()) return cleanup(QStringLiteral("Cancelled"));
+        const QString filename = base + (suffix ? QStringLiteral("-") + QString::number(suffix) : QString()) + "." + format;
+        if (store) {
+            *journalError = store->checkFolders();
+            if (journalError->isEmpty()) *journalError = store->publishing(input, stageName, filename, content, retries, priorError);
+            if (!journalError->isEmpty()) return *journalError;
+        }
+        QString error;
+        const auto renamed = renameBatchOutput(stagePath, output.filePath(filename), error);
+        if (renamed == BatchRename::Published) { if (publishedName) *publishedName = filename; return {}; }
+        if (renamed == BatchRename::Failed) return cleanup(QStringLiteral("Could not publish output: ") + error);
+    }
+    return cleanup(QStringLiteral("Could not find an unused output name."));
 }
 
 static BatchResult runBatch(const QString &input, const QString &output, const QString &mode,
                             const QString &format, const QVariantMap &settings,
                             const std::shared_ptr<Cancellation> &cancellation,
                             const QStringList &requested,
-                            const std::function<void(int, int, const QString &)> &progress) {
+                            const std::function<void(int, int, const QString &)> &progress,
+                            BatchStore *store = nullptr, const BatchRecovery &recovery = {}) {
     BatchResult batch;
-    const QSet<QString> formats{"png", "jpg", "jpeg", "gif", "bmp", "webp", "avif", "heic", "heif", "tif", "tiff"};
     QFileInfoList files;
-    const QSet<QString> selection(requested.cbegin(), requested.cend());
-    QSet<QString> missing = selection;
-    for (const auto &entry : QDir(input).entryInfoList(QDir::Files | QDir::NoSymLinks, QDir::Name | QDir::IgnoreCase)) {
-        if (!formats.contains(entry.suffix().toLower()) || (!selection.isEmpty() && !selection.contains(entry.fileName()))) continue;
-        files.append(entry);
-        missing.remove(entry.fileName());
+    QSet<QString> missing(requested.cbegin(), requested.cend());
+    for (const QString &name : BatchStore::listInputs(input)) {
+        if (!requested.isEmpty() && !missing.remove(name)) continue;
+        files.append(QFileInfo(QDir(input).filePath(name)));
     }
     batch.total = files.size() + missing.size();
     // A previously queued file may have disappeared; report it instead of dropping it.
     for (const QString &name : requested) if (missing.remove(name)) {
         const QString message = QStringLiteral("Input is missing or no longer a regular file.");
+        if (store) {
+            batch.journalError = store->finish(name, message, recovery.retries.value(name) + int(recovery.failures.contains(name)));
+            if (!batch.journalError.isEmpty()) { cancellation->cancel(); return batch; }
+        }
         batch.failedFiles.insert(name, message);
         if (batch.errors.size() < 20) batch.errors.append(name + ": " + message);
         ++batch.failed;
@@ -600,16 +630,29 @@ static BatchResult runBatch(const QString &input, const QString &output, const Q
             int completed;
             { QMutexLocker lock(&resultMutex); completed = batch.completed + batch.failed; }
             progress(completed, batch.total, file.fileName());
-            const Result result = convertImage(file.absoluteFilePath(), mode, settings, cancellation, format);
+            const QString name = file.fileName();
+            const QString priorError = recovery.failures.value(name);
+            const int retries = recovery.retries.value(name) + int(!priorError.isEmpty());
+            QString journalError = store ? store->checkFolders() : QString();
+            const Result result = journalError.isEmpty() ?
+                convertImage(file.absoluteFilePath(), mode, settings, cancellation, format) : Result{};
             if (result.cancelled || cancellation->requested.load()) return;
             QString error = result.error;
-            if (error.isEmpty()) error = publishUnique(output, file.completeBaseName(), format, result.selected, cancellation);
+            if (journalError.isEmpty() && error.isEmpty())
+                error = publishUnique(output, file.completeBaseName(), format, result.selected, cancellation,
+                                      nullptr, store, name, retries, priorError, &journalError);
             if (error == "Cancelled") return;
+            if (store && journalError.isEmpty()) journalError = store->finish(name, error, retries);
             QMutexLocker lock(&resultMutex);
+            if (!journalError.isEmpty()) {
+                batch.journalError = journalError;
+                cancellation->cancel();
+                return;
+            }
             settled[index] = 1;
             if (!result.warning.isEmpty() && batch.warnings.size() < 20)
                 batch.warnings.append(file.fileName() + ": " + result.warning);
-            if (error.isEmpty()) { ++batch.completed; batch.completedNames.append(file.fileName()); }
+            if (error.isEmpty()) ++batch.completed;
             else {
                 ++batch.failed; batch.failedFiles.insert(file.fileName(), error);
                 if (batch.errors.size() < 20) batch.errors.append(file.fileName() + ": " + error);
@@ -760,7 +803,12 @@ class Backend : public QObject {
     Q_PROPERTY(bool canResumeBatch READ canResumeBatch NOTIFY changed)
     Q_PROPERTY(bool canRetryBatch READ canRetryBatch NOTIFY changed)
 public:
-    explicit Backend(PreviewProvider *provider) : m_provider(provider), m_settings(defaultSettings()) {
+    explicit Backend(PreviewProvider *provider, const QString &batchDirectory = {})
+        : m_provider(provider), m_settings(defaultSettings()),
+          m_batchStore(batchDirectory.isEmpty() ? QDir(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation)).filePath("batch") : batchDirectory) {
+        refreshBatchRecovery();
+        if (!m_batchRecoveryError.isEmpty()) m_status = m_batchRecoveryError;
+        else if (canResumeBatch() || canRetryBatch()) m_status = tr("Saved batch available in Batch conversion.");
         QSettings store;
         const QVariantMap saved = store.value("tracing").toMap();
         if (!saved.isEmpty()) updateSettings(saved, false);
@@ -787,19 +835,18 @@ public:
             const BatchResult result = m_batchWatcher.result();
             m_busy = false;
             m_cancellation.reset();
-            if (m_batchRetry) {
-                for (auto it = result.failedFiles.cbegin(); it != result.failedFiles.cend(); ++it) m_batchFailures[it.key()] = it.value();
-                for (const QString &name : result.pendingNames) m_batchFailures[name] = tr("Retry was cancelled.");
-            } else {
-                m_batchPending = result.pendingNames;
-                for (auto it = result.failedFiles.cbegin(); it != result.failedFiles.cend(); ++it) m_batchFailures[it.key()] = it.value();
-            }
+            refreshBatchRecovery();
             m_status = result.stoppedOnFailure ? tr("Batch stopped after an error: %1 completed, %2 failed, %3 total.").arg(result.completed).arg(result.failed).arg(result.total)
                 : result.cancelled ? tr("Batch cancelled: %1 completed, %2 failed, %3 total.").arg(result.completed).arg(result.failed).arg(result.total)
                 : tr("Batch finished: %1 completed, %2 failed, %3 total.").arg(result.completed).arg(result.failed).arg(result.total);
             if (!result.errors.isEmpty()) m_status += "\n" + result.errors.join("\n");
             if (!result.warnings.isEmpty()) m_status += "\n" + result.warnings.join("\n");
+            if (!result.journalError.isEmpty()) m_status += "\n" + result.journalError;
+            if (!m_batchRecoveryError.isEmpty() && m_batchRecoveryError != result.journalError)
+                m_status += "\n" + m_batchRecoveryError;
             emit changed();
+            emit batchFinished(result.failed == 0 && !result.cancelled && result.journalError.isEmpty() &&
+                               m_batchRecoveryError.isEmpty());
         });
         connect(&m_saveWatcher, &QFutureWatcher<SaveResult>::finished, this, [this] {
             const SaveResult result = m_saveWatcher.result();
@@ -829,8 +876,8 @@ public:
     QString previewName() const { return QFileInfo(m_source).fileName(); }
     bool ready() const { return !m_busy && hasPreview(); }
     bool busy() const { return m_busy; }
-    bool canResumeBatch() const { return !m_busy && !m_batchPending.isEmpty(); }
-    bool canRetryBatch() const { return !m_busy && !m_batchFailures.isEmpty(); }
+    bool canResumeBatch() const { return !m_busy && (!m_batchRecovery.pending.isEmpty() || !m_batchRecoveryError.isEmpty()); }
+    bool canRetryBatch() const { return !m_busy && m_batchRecoveryError.isEmpty() && !m_batchRecovery.failures.isEmpty(); }
     bool lanEnabled() const { return m_lanServer.running(); }
     QString lanStatus() const {
         if (!m_lanServer.running()) return m_lanError.isEmpty() ? tr("LAN sharing is off.") : m_lanError;
@@ -908,28 +955,28 @@ public:
             (settings.value("_resizeWidth").toInt() < 1 || settings.value("_resizeWidth").toInt() > 8192 || settings.value("_resizeHeight").toInt() < 1 || settings.value("_resizeHeight").toInt() > 8192)) {
             m_status = tr("Resize dimensions must be between 1 and 8192."); emit changed(); return false;
         }
-        m_batchInput = input; m_batchOutput = output; m_batchMode = mode; m_batchFormat = format;
-        m_batchSettings = std::move(settings);
-        m_batchPending.clear(); m_batchFailures.clear(); m_batchRetryCounts.clear();
-        launchBatch({}, false);
+        if (!refreshBatchRecovery()) return batchError(m_batchRecoveryError);
+        const QStringList files = BatchStore::listInputs(input);
+        if (files.isEmpty()) return batchError(tr("No supported images found in the input folder."));
+        const QString error = m_batchStore.start({input, output, mode, format, settings, files});
+        if (!error.isEmpty()) return batchError(error);
+        m_batchRecovery = {files, {}, {}};
+        launchBatch(files);
         return true;
     }
-    Q_INVOKABLE void resumeBatch() { if (canResumeBatch()) launchBatch(m_batchPending, false); }
-    Q_INVOKABLE void retryBatch() {
-        if (!canRetryBatch()) return;
-        const QStringList names = m_batchFailures.keys();
-        for (const QString &name : names) ++m_batchRetryCounts[name];
-        m_batchFailures.clear();
-        launchBatch(names, true);
-    }
+    Q_INVOKABLE void resumeBatch() { continueBatch(false); }
+    Q_INVOKABLE void retryBatch() { continueBatch(true); }
     Q_INVOKABLE void saveBatchReport() {
-        if (m_busy || m_batchFailures.isEmpty()) return;
+        if (!canRetryBatch()) return;
+        const QString folderError = m_batchStore.checkFolders();
+        if (!folderError.isEmpty()) { batchError(folderError); return; }
         QJsonArray failures;
-        for (auto it = m_batchFailures.cbegin(); it != m_batchFailures.cend(); ++it)
-            failures.append(QJsonObject{{"filename", it.key()}, {"error", it.value()}, {"retryCount", m_batchRetryCounts.value(it.key(), 0)}});
+        for (auto it = m_batchRecovery.failures.cbegin(); it != m_batchRecovery.failures.cend(); ++it)
+            failures.append(QJsonObject{{"filename", it.key()}, {"error", it.value()}, {"retryCount", m_batchRecovery.retries.value(it.key())}});
         const QByteArray report = QJsonDocument(QJsonObject{{"failures", failures}}).toJson(QJsonDocument::Indented);
         QString name;
-        const QString error = publishUnique(m_batchOutput, "svg-x-batch-failures", "json", report, std::make_shared<Cancellation>(), &name);
+        const QString error = publishUnique(m_batchStore.job().output, "svg-x-batch-failures", "json", report,
+                                            std::make_shared<Cancellation>(), &name);
         m_status = error.isEmpty() ? tr("Failure report saved as %1.").arg(name) : error;
         emit changed();
     }
@@ -950,9 +997,28 @@ public:
     }
 signals:
     void changed();
+    void batchFinished(bool succeeded);
 private:
-    void launchBatch(const QStringList &files, bool retry) {
-        m_batchRetry = retry;
+    bool batchError(const QString &error) {
+        m_status = error;
+        emit changed();
+        return false;
+    }
+    bool refreshBatchRecovery() {
+        m_batchRecoveryError = m_batchStore.load();
+        if (m_batchRecoveryError.isEmpty()) m_batchRecoveryError = m_batchStore.recover(m_batchRecovery);
+        return m_batchRecoveryError.isEmpty();
+    }
+    void continueBatch(bool retry) {
+        if (m_busy) return;
+        if (!refreshBatchRecovery()) { batchError(m_batchRecoveryError); return; }
+        const QStringList files = retry ? m_batchRecovery.failures.keys() : m_batchRecovery.pending;
+        if (files.isEmpty()) { batchError(tr("No files are waiting for this batch action.")); return; }
+        const QString error = m_batchStore.checkFolders();
+        if (!error.isEmpty()) { batchError(error); return; }
+        launchBatch(files);
+    }
+    void launchBatch(const QStringList &files) {
         m_busy = true; m_cancellation = std::make_shared<Cancellation>();
         const quint64 generation = ++m_generation;
         m_lastBatchProgress = 0;
@@ -966,7 +1032,12 @@ private:
                 emit changed();
             }, Qt::QueuedConnection);
         };
-        m_batchWatcher.setFuture(QtConcurrent::run(runBatch, m_batchInput, m_batchOutput, m_batchMode, m_batchFormat, m_batchSettings, m_cancellation, files, std::function<void(int, int, const QString &)>(progress)));
+        const auto cancellation = m_cancellation;
+        m_batchWatcher.setFuture(QtConcurrent::run([this, files, cancellation, progress] {
+            const auto &job = m_batchStore.job();
+            return runBatch(job.input, job.output, job.mode, job.format, job.settings, cancellation,
+                            files, progress, &m_batchStore, m_batchRecovery);
+        }));
     }
     PreviewProvider *m_provider;
     QFutureWatcher<Result> m_watcher;
@@ -979,12 +1050,9 @@ private:
     QString m_source, m_pendingSource, m_pendingMode;
     QString m_mode = "bw";
     QVariantMap m_settings;
-    QVariantMap m_batchSettings;
-    QString m_batchInput, m_batchOutput, m_batchMode, m_batchFormat;
-    QStringList m_batchPending;
-    QMap<QString, QString> m_batchFailures;
-    QMap<QString, int> m_batchRetryCounts;
-    bool m_batchRetry = false;
+    BatchStore m_batchStore;
+    BatchRecovery m_batchRecovery;
+    QString m_batchRecoveryError;
     QString m_status = tr("Open an image to convert it.");
     int m_revision = 0;
     int m_lastBatchProgress = 0;
@@ -992,9 +1060,96 @@ private:
     bool m_busy = false;
 };
 
+static bool testBatchCheckpoints(QDir root, const QByteArray &svg) {
+    if (!root.mkdir("checkpoint-input") || !root.mkdir("checkpoint-output")) return false;
+    const QString input = root.filePath("checkpoint-input"), output = root.filePath("checkpoint-output");
+    const QString state = root.filePath("checkpoint-store");
+    const QString committed = "committed.png", interrupted = "interrupted.png";
+    const auto stageExport = [&](BatchStore &store, const QString &inputName, const QString &target) {
+        const QString stage = store.stageName(inputName);
+        if (!store.stage(inputName, 0, {}).isEmpty()) return QString();
+        QFile file(QDir(output).filePath(stage));
+        if (!file.open(QIODevice::WriteOnly | QIODevice::NewOnly) || file.write(svg) != svg.size() || !flushBatchOutput(file))
+            return QString();
+        file.close();
+        if (!store.publishing(inputName, stage, target, svg, 0, {}).isEmpty()) return QString();
+        return file.fileName();
+    };
+    {
+        BatchStore store(state);
+        if (!store.start({input, output, "color", "svg", defaultSettings(), {committed, interrupted}}).isEmpty()) return false;
+        const QString publishedStage = stageExport(store, committed, "committed.svg");
+        const QString interruptedStage = stageExport(store, interrupted, "interrupted.svg");
+        QString error;
+        if (publishedStage.isEmpty() || interruptedStage.isEmpty() ||
+            renameBatchOutput(publishedStage, QDir(output).filePath("committed.svg"), error) != BatchRename::Published)
+            return false;
+        QFile existing(QDir(output).filePath("interrupted.svg"));
+        if (!existing.open(QIODevice::WriteOnly | QIODevice::NewOnly) || existing.write(svg) != svg.size()) return false;
+        existing.close();
+        if (renameBatchOutput(interruptedStage, existing.fileName(), error) != BatchRename::Exists) return false;
+    }
+    BatchStore restarted(state);
+    BatchRecovery recovery;
+    if (!restarted.load().isEmpty()) return false;
+    if (!root.rename("checkpoint-output", "checkpoint-disconnected") || !root.mkdir("checkpoint-output")) return false;
+    if (restarted.recover(recovery).isEmpty()) return false;
+    if (!root.rmdir("checkpoint-output") || !root.rename("checkpoint-disconnected", "checkpoint-output")) return false;
+    if (!restarted.recover(recovery).isEmpty() || recovery.pending != QStringList{interrupted} ||
+        !recovery.failures.isEmpty() || QFile::exists(QDir(output).filePath(restarted.stageName(interrupted))))
+        return false;
+    for (const QString &name : QStringList{"committed.svg", "interrupted.svg"}) {
+        QFile file(QDir(output).filePath(name));
+        if (!file.open(QIODevice::ReadOnly) || file.readAll() != svg) return false;
+    }
+    return true;
+}
+
+static int batchCommand(QGuiApplication &app, QStringList args) {
+    const auto usage = [] {
+        QTextStream(stderr) << "Usage: --batch input-directory output-directory bw|color|centerline svg|eps|dxf|json [width height]\n"
+                              "       --resume-batch | --retry-batch\n"
+                              "       Put --state-dir path directly after the batch command to use a separate queue." << Qt::endl;
+        return 1;
+    };
+    const bool start = args.at(1) == "--batch";
+    QString directory;
+    if (args.size() >= 4 && args.at(2) == "--state-dir") {
+        args.removeAt(2);
+        directory = QFileInfo(args.takeAt(2)).absoluteFilePath();
+    }
+    if (start && args.size() != 6 && args.size() != 8) return usage();
+    if (!start && args.size() != 2) return usage();
+    PreviewProvider preview;
+    Backend backend(&preview, directory);
+    QObject::connect(&backend, &Backend::batchFinished, &app, [&](bool succeeded) {
+        QTextStream(succeeded ? stdout : stderr) << backend.status() << Qt::endl;
+        app.exit(succeeded ? 0 : 1);
+    });
+    if (start) {
+        QVariantMap options;
+        if (args.size() == 8)
+            options = {{"resizeEnabled", true}, {"resizeWidth", args.at(6).toInt()}, {"resizeHeight", args.at(7).toInt()}};
+        backend.startBatch(QUrl::fromLocalFile(QFileInfo(args.at(2)).absoluteFilePath()),
+                           QUrl::fromLocalFile(QFileInfo(args.at(3)).absoluteFilePath()),
+                           args.at(4), args.at(5), options);
+    } else if (args.at(1) == "--resume-batch") backend.resumeBatch();
+    else backend.retryBatch();
+    if (!backend.busy()) {
+        QTextStream(stderr) << backend.status() << Qt::endl;
+        return 1;
+    }
+    return app.exec();
+}
+
+static void configureHeadlessPlatform(const QByteArray &platform) {
+    qputenv("QT_QPA_PLATFORM", platform.isEmpty() ? QByteArray("offscreen") : platform);
+    if (qgetenv("QT_QPA_PLATFORM") == "offscreen") qunsetenv("QT_QPA_PLATFORMTHEME");
+}
+
 int main(int argc, char **argv) {
     if (argc == 2 && QByteArray(argv[1]) == "--ui-test") {
-        qputenv("QT_QPA_PLATFORM", qEnvironmentVariableIsEmpty("SVGX_TEST_PLATFORM") ? QByteArray("offscreen") : qgetenv("SVGX_TEST_PLATFORM"));
+        configureHeadlessPlatform(qgetenv("SVGX_TEST_PLATFORM"));
         qputenv("QT_QUICK_BACKEND", "software");
         QGuiApplication app(argc, argv);
         QTemporaryDir config;
@@ -1004,7 +1159,7 @@ int main(int argc, char **argv) {
         app.setOrganizationName("SVG-X-Test"); app.setApplicationName("SVG-X-UI-Test");
         QQuickStyle::setStyle("Material");
         auto *preview = new PreviewProvider;
-        Backend backend(preview);
+        Backend backend(preview, config.filePath("batch"));
         const auto failUi = [&](const char *step) {
             QTextStream(stderr) << "Native UI test failed at " << step
                                 << ". Backend status: " << backend.status() << Qt::endl;
@@ -1130,7 +1285,7 @@ int main(int argc, char **argv) {
         return app.exec();
     }
     if (argc == 3 && QByteArray(argv[1]) == "--self-test") {
-        qputenv("QT_QPA_PLATFORM", qEnvironmentVariableIsEmpty("SVGX_TEST_PLATFORM") ? QByteArray("offscreen") : qgetenv("SVGX_TEST_PLATFORM"));
+        configureHeadlessPlatform(qgetenv("SVGX_TEST_PLATFORM"));
         QGuiApplication app(argc, argv);
         QThreadPool::globalInstance()->setMaxThreadCount(qMax(2, QThreadPool::globalInstance()->maxThreadCount()));
         QTemporaryDir dir;
@@ -1160,6 +1315,10 @@ int main(int argc, char **argv) {
         }
         if (!disc.save(discPath)) return 1;
         const Result circle = convertImage(discPath, "color", defaultSettings(), std::make_shared<Cancellation>(), QString());
+        if (!circle.error.isEmpty() || circle.svg.isEmpty() || !testBatchCheckpoints(QDir(QFileInfo(dir.path()).canonicalFilePath()), circle.svg)) {
+            QTextStream(stderr) << "Batch publication checkpoint recovery failed." << Qt::endl;
+            return 1;
+        }
         if (!circle.error.isEmpty() || !circle.svg.contains("<circle cx=\"64\" cy=\"64\"") || circle.preview.isNull()) {
             QTextStream(stderr) << "Native color conversion did not produce an editable circle and preview: " << circle.error << Qt::endl;
             return 1;
@@ -1411,7 +1570,7 @@ int main(int argc, char **argv) {
             return 1;
         }
 #if !defined(Q_OS_WIN) && !defined(Q_OS_MACOS)
-        if (qEnvironmentVariableIsEmpty("QT_QPA_PLATFORM")) qputenv("QT_QPA_PLATFORM", "offscreen");
+        configureHeadlessPlatform(qgetenv("QT_QPA_PLATFORM"));
 #endif
         QGuiApplication app(argc, argv);
         const QString inputPath = QString::fromLocal8Bit(argv[2]);
@@ -1445,10 +1604,14 @@ int main(int argc, char **argv) {
         QTextStream(stdout) << QJsonDocument(QJsonObject{{"elapsed_ms", result.elapsedMs}, {"svg_bytes", double(result.svg.size())}, {"stages", QJsonObject::fromVariantMap(result.timings)}}).toJson(QJsonDocument::Compact) << Qt::endl;
         return 0;
     }
+    const QByteArray option = argc > 1 ? QByteArray(argv[1]) : QByteArray();
+    const bool batchCli = option == "--batch" || option == "--resume-batch" || option == "--retry-batch";
+    if (batchCli) configureHeadlessPlatform(qgetenv("QT_QPA_PLATFORM"));
     QGuiApplication app(argc, argv);
     QQuickStyle::setStyle(QStringLiteral("Material"));
     app.setApplicationName(QStringLiteral("SVG-X Native Prototype"));
     app.setOrganizationName(QStringLiteral("SVG-X"));
+    if (batchCli) return batchCommand(app, app.arguments());
     app.setDesktopFileName(QStringLiteral("svgx-native"));
     app.setWindowIcon(QIcon(QStringLiteral(":/icon.svg")));
     auto *preview = new PreviewProvider;

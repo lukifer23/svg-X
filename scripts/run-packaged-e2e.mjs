@@ -274,8 +274,19 @@ const nativeBatch = async (window) => {
       .getByRole("button", { name: "Continue" })
       .click();
   };
-  const started = performance.now();
+  const skipFailed = batch.getByRole("checkbox", { name: "Skip failed files" });
+  await skipFailed.uncheck();
   await start("Start Batch Processing");
+  await expect(
+    batch.getByRole("button", { name: "Resume Pending Files" }),
+  ).toBeEnabled({
+    timeout: 60_000,
+  });
+  expect(await readdir(output)).toEqual(["art.svg"]);
+  await skipFailed.check();
+
+  const started = performance.now();
+  await start("Resume Pending Files");
   await expect(batch.getByText("Done", { exact: true }).first()).toBeVisible({
     timeout: 60_000,
   });

@@ -2,7 +2,7 @@
 
 This C++ / Qt Quick app uses a desktop interface without a browser or webview. It embeds the shared TypeScript conversion core, transpiled for Qt's JavaScript engine, and compiles the same C++ color-component kernel used by the browser and Electron workers. It supports all three tracing modes, settings, SVG preview, four export formats, cancellation, bounded-parallel folder processing, resume and retry, failure reports, and opt-in LAN hosting for browser clients. Tracing runs on a background thread. Batch exports serialize only the selected format.
 
-The staged build passed the Linux Wayland UI and conversion workflow. The [December audit](../../docs/SVGX-END-TO-END-AUDIT.md) records measurements and remaining release gates. Qt decoding and resizing can produce different working pixels from browser or Sharp decoding. Batch recovery lasts for the current session, and the destination filesystem must support hard links. Hosted native checks passed conversion, batch, settings, and LAN on all three operating systems. Packaged smoke tests passed on Windows, macOS with Cocoa, and staged Linux. [Hosted verification](https://github.com/lukifer23/svg-X/actions/runs/47011409279). Windows and macOS codec qualification is still open.
+The staged build passed the Linux Wayland UI and conversion workflow. The [December audit](../../docs/SVGX-END-TO-END-AUDIT.md) records measurements and remaining release gates. Qt decoding and resizing can produce different working pixels from browser or Sharp decoding. The latest native batch keeps recovery data locally across restarts. The destination filesystem must support exclusive rename. Hosted native checks passed conversion, batch, settings, and LAN on all three operating systems. Packaged smoke tests passed on Windows, macOS with Cocoa, and staged Linux. [Hosted verification](https://github.com/lukifer23/svg-X/actions/runs/47011409279). Windows and macOS codec qualification is still open.
 
 ## Build and run
 
@@ -16,6 +16,13 @@ Install the pinned Node/npm toolchain and locked npm dependencies for the build,
 On Windows, use an x64 Visual Studio Native Tools PowerShell with Qt, Node and npm on `PATH`, then run `./experiments/native-prototype/build-windows.ps1`. This creates a console build for tests and a separate GUI build for deployment. On macOS, `build.sh` creates the application bundle. GitHub Actions exercises both build paths with their platform toolchains.
 
 For local Linux development packaging, run `experiments/native-prototype/packaging/package-linux.sh`, then run `makepkg --nodeps` in `build/package-linux` on an Arch-based system. The package relies on system Qt packages and does not bundle Qt. On macOS use `packaging/package-macos.sh`; on Windows use `packaging/package-windows.ps1` after building. Those scripts create unsigned development bundles and run UI and conversion checks on the deployed copy using the platform plugin. When Inno Setup 6 is available, the Windows script also builds a per-user development installer. Signing, notarization, upgrades, and verification of the packaged Qt and third-party license inventory are release requirements. The [native CI workflow](../../.github/workflows/native-desktop.yml) runs the development packaging scripts on their target operating systems.
+
+For headless folder work, use `--batch input-directory output-directory color svg`.
+Append a width and height to request bounded, aspect-preserving resizing. Run
+`--resume-batch` to continue pending files or `--retry-batch` after repairing
+failed files. The GUI and these commands use the same queue. Put
+`--state-dir directory` immediately after the batch command to use a separate
+queue for automation. Use the Windows console build for command output.
 
 Command-line testing: `build/svgx-native-prototype --convert input.png bw output.svg` (or `color` / `centerline`) writes an SVG atomically and reports total decode, conversion, serialization, and preview time. The CLI defaults to Qt's offscreen platform on Linux and uses the native platform on Windows and macOS. It does not measure upload-to-preview latency or support export formats other than SVG.
 
