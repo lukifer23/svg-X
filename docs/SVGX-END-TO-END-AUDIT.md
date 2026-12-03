@@ -245,3 +245,18 @@ comparison. The separate CI run passed Chromium, Firefox, and WebKit plus all
 three unsigned Electron packaging jobs. Both runs verified commit
 `4505a08`. [Native CI](https://github.com/lukifer23/svg-X/actions/runs/47011409279)
 and [browser and Electron CI](https://github.com/lukifer23/svg-X/actions/runs/47011409302).
+
+## Desktop batch work plan
+
+1. Compare how Electron and Qt enumerate, claim, convert, publish, cancel,
+   resume, and retry files. Consolidate repeated state transitions within each
+   host first. Keep filesystem grants and worker ownership at the host boundary.
+2. Persist native queue state in application data. Keep input and output
+   identity in the record, checkpoint work before publication, and reconcile
+   interrupted commits on restart. Resume remains an explicit action.
+3. Publish completed files with a target-platform no-replace operation. Check
+   collisions, cancellation, and recovery against actual files and processes.
+   Record the filesystems exercised by the tests.
+4. Run complete color and monochrome exports, mixed-success batches, real photo
+   throughput and peak-memory measurements, and the native platform matrix.
+   Record any filesystem, codec, or installer validation still pending.
