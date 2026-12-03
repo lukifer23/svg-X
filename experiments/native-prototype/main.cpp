@@ -995,7 +995,7 @@ private:
 int main(int argc, char **argv) {
     if (argc == 2 && QByteArray(argv[1]) == "--ui-test") {
         qputenv("QT_QPA_PLATFORM", qEnvironmentVariableIsEmpty("SVGX_TEST_PLATFORM") ? QByteArray("offscreen") : qgetenv("SVGX_TEST_PLATFORM"));
-        qputenv("QSG_RHI_BACKEND", "software");
+        qputenv("QT_QUICK_BACKEND", "software");
         QGuiApplication app(argc, argv);
         QTemporaryDir config;
         if (!config.isValid()) return 1;
@@ -1005,10 +1005,15 @@ int main(int argc, char **argv) {
         QQuickStyle::setStyle("Material");
         auto *preview = new PreviewProvider;
         Backend backend(preview);
+        const auto failUi = [&](const char *step) {
+            QTextStream(stderr) << "Native UI test failed at " << step
+                                << ". Backend status: " << backend.status() << Qt::endl;
+            return 1;
+        };
         QQmlApplicationEngine engine;
         engine.addImageProvider("preview", preview); engine.rootContext()->setContextProperty("backend", &backend);
         engine.load(QUrl("qrc:/Main.qml"));
-        if (engine.rootObjects().isEmpty()) return 1;
+        if (engine.rootObjects().isEmpty()) return failUi("load the window");
         QObject *root = engine.rootObjects().first();
         const auto settle = [] {
             QElapsedTimer timer; timer.start();
@@ -1023,25 +1028,25 @@ int main(int argc, char **argv) {
         };
         QObject *dialog = root->findChild<QObject *>("settingsDialog");
         QObject *threshold = root->findChild<QObject *>("thresholdControl");
-        if (!dialog || !threshold || !QMetaObject::invokeMethod(dialog, "open")) return 1;
+        if (!dialog || !threshold || !QMetaObject::invokeMethod(dialog, "open")) return failUi("open settings");
         settle();
-        if (threshold->property("value").toInt() != 128) return 1;
-        if (!dialog->property("visible").toBool() || !threshold->setProperty("value", 77)) return 1;
-        if (!QMetaObject::invokeMethod(dialog, "applied")) return 1;
+        if (threshold->property("value").toInt() != 128) return failUi("read default threshold");
+        if (!dialog->property("visible").toBool() || !threshold->setProperty("value", 77)) return failUi("edit settings");
+        if (!QMetaObject::invokeMethod(dialog, "applied")) return failUi("apply settings");
         settle();
-        if (backend.settings().value("threshold").toInt() != 77) return 1;
+        if (backend.settings().value("threshold").toInt() != 77) return failUi("persist the threshold");
         QObject *batch = root->findChild<QObject *>("batchDialog");
-        if (!batch || !QMetaObject::invokeMethod(batch, "open")) return 1;
+        if (!batch || !QMetaObject::invokeMethod(batch, "open")) return failUi("open batch");
         settle();
-        if (!batch->property("visible").toBool()) return 1;
-        if (!capture("02-batch-after.png")) return 1;
+        if (!batch->property("visible").toBool()) return failUi("show batch");
+        if (!capture("02-batch-after.png")) return failUi("capture the batch dialog");
         if (!qEnvironmentVariableIsEmpty("SVGX_UI_SCREENSHOT")) {
             auto *window = qobject_cast<QQuickWindow *>(root);
-            if (!window || !window->grabWindow().save(qEnvironmentVariable("SVGX_UI_SCREENSHOT"))) return 1;
+            if (!window || !window->grabWindow().save(qEnvironmentVariable("SVGX_UI_SCREENSHOT"))) return failUi("save the requested window screenshot");
         }
-        if (!QMetaObject::invokeMethod(batch, "close")) return 1;
+        if (!QMetaObject::invokeMethod(batch, "close")) return failUi("close batch");
         const QString input = config.filePath("input"), output = config.filePath("output");
-        if (!QDir().mkpath(input) || !QDir().mkpath(output)) return 1;
+        if (!QDir().mkpath(input) || !QDir().mkpath(output)) return failUi("create batch directories");
         QImage image(96, 96, QImage::Format_RGBA8888); image.fill(Qt::white);
         QPainter painter(&image);
         painter.setRenderHint(QPainter::Antialiasing);
@@ -1051,9 +1056,9 @@ int main(int argc, char **argv) {
         painter.setPen(Qt::NoPen);
         painter.drawEllipse(QRect(35, 35, 26, 26));
         painter.end();
-        if (!image.save(input + "/valid.png")) return 1;
+        if (!image.save(input + "/valid.png")) return failUi("save the input fixture");
         QFile broken(input + "/broken.png");
-        if (!broken.open(QIODevice::WriteOnly) || broken.write("invalid") != 7) return 1;
+        if (!broken.open(QIODevice::WriteOnly) || broken.write("invalid") != 7) return failUi("write the broken input");
         broken.close();
         const auto waitForWork = [&] {
             QElapsedTimer timeout; timeout.start();
@@ -1061,48 +1066,48 @@ int main(int argc, char **argv) {
             QCoreApplication::processEvents(); return !backend.busy();
         };
         backend.openImage(QUrl::fromLocalFile(input + "/valid.png"), "bw");
-        if (!waitForWork() || !backend.ready() || backend.previewUrl().isEmpty()) return 1;
+        if (!waitForWork() || !backend.ready() || backend.previewUrl().isEmpty()) return failUi("convert the first preview");
         const QString previousPreview = backend.previewUrl();
         backend.openImage(QUrl::fromLocalFile(broken.fileName()), "color");
         if (!waitForWork() || !backend.ready() || backend.previewUrl() != previousPreview ||
-            backend.previewName() != "valid.png") return 1;
-        if (!capture("03-preview-after-bad-import.png")) return 1;
+            backend.previewName() != "valid.png") return failUi("retain the preview after a failed import");
+        if (!capture("03-preview-after-bad-import.png")) return failUi("capture the retained preview");
         backend.saveOutput(QUrl::fromLocalFile(input + "/valid.png"), "svg");
-        if (backend.busy() || !backend.status().contains("protect")) return 1;
+        if (backend.busy() || !backend.status().contains("protect")) return failUi("protect the source image");
         for (const QString &format : {QStringLiteral("svg"), QStringLiteral("eps"), QStringLiteral("dxf"), QStringLiteral("json")}) {
             const QString path = output + "/single." + format;
             backend.saveOutput(QUrl::fromLocalFile(path), format);
-            if (!waitForWork() || !QFile::exists(path)) return 1;
+            if (!waitForWork() || !QFile::exists(path)) return failUi("save the selected export");
         }
         QObject *viewMode = root->findChild<QObject *>("viewMode");
         QObject *zoom = root->findChild<QObject *>("zoomControl");
         QObject *viewer = root->findChild<QObject *>("previewViewer");
         QObject *previewImage = root->findChild<QObject *>("previewImage");
         QObject *sourceDialog = root->findChild<QObject *>("sourceDialog");
-        if (!viewMode || !zoom || !viewer || !previewImage || !sourceDialog || !backend.svgSource().contains("<svg")) return 1;
+        if (!viewMode || !zoom || !viewer || !previewImage || !sourceDialog || !backend.svgSource().contains("<svg")) return failUi("find preview controls and SVG source");
         viewMode->setProperty("currentIndex", 1);
-        if (!QMetaObject::invokeMethod(viewMode, "activated", Q_ARG(int, 1))) return 1;
+        if (!QMetaObject::invokeMethod(viewMode, "activated", Q_ARG(int, 1))) return failUi("switch to the original preview");
         zoom->setProperty("value", 2.0); settle();
-        if (!root->property("showOriginal").toBool() || previewImage->property("width").toDouble() <= viewer->property("width").toDouble()) return 1;
-        if (!QMetaObject::invokeMethod(sourceDialog, "open")) return 1;
+        if (!root->property("showOriginal").toBool() || previewImage->property("width").toDouble() <= viewer->property("width").toDouble()) return failUi("zoom the original preview");
+        if (!QMetaObject::invokeMethod(sourceDialog, "open")) return failUi("open SVG source");
         settle();
-        if (!sourceDialog->property("visible").toBool()) return 1;
+        if (!sourceDialog->property("visible").toBool()) return failUi("show SVG source");
         QMetaObject::invokeMethod(sourceDialog, "close");
-        if (!backend.startBatch(QUrl::fromLocalFile(input), QUrl::fromLocalFile(output), "bw", "svg")) return 1;
-        if (!waitForWork() || !backend.canRetryBatch() || !QFile::exists(output + "/valid.svg")) return 1;
+        if (!backend.startBatch(QUrl::fromLocalFile(input), QUrl::fromLocalFile(output), "bw", "svg")) return failUi("start batch conversion");
+        if (!waitForWork() || !backend.canRetryBatch() || !QFile::exists(output + "/valid.svg")) return failUi("finish batch conversion with a recoverable failure");
         if (!QMetaObject::invokeMethod(batch, "open") || !capture("04-batch-retry.png") ||
-            !QMetaObject::invokeMethod(batch, "close")) return 1;
+            !QMetaObject::invokeMethod(batch, "close")) return failUi("open and close the batch recovery dialog");
         const QString otherOutput = config.filePath("other-output");
-        if (!QDir().mkpath(otherOutput)) return 1;
+        if (!QDir().mkpath(otherOutput)) return failUi("create the alternative output directory");
         if (backend.startBatch(QUrl::fromLocalFile(input), QUrl::fromLocalFile(otherOutput), "color", "dxf",
-                               {{"resizeEnabled", true}, {"resizeWidth", 0}})) return 1;
-        if (!backend.canRetryBatch()) return 1;
+                               {{"resizeEnabled", true}, {"resizeWidth", 0}})) return failUi("reject invalid batch settings");
+        if (!backend.canRetryBatch()) return failUi("preserve the recovery queue");
         backend.saveBatchReport();
-        if (!QFile::exists(output + "/svg-x-batch-failures.json")) return 1;
-        if (!QFile::remove(broken.fileName()) || !image.save(broken.fileName())) return 1;
+        if (!QFile::exists(output + "/svg-x-batch-failures.json")) return failUi("save the batch report");
+        if (!QFile::remove(broken.fileName()) || !image.save(broken.fileName())) return failUi("repair the batch fixture");
         backend.retryBatch();
         if (!waitForWork() || backend.canRetryBatch() || !QFile::exists(output + "/broken.svg") ||
-            !QDir(otherOutput).isEmpty()) return 1;
+            !QDir(otherOutput).isEmpty()) return failUi("retry the failed image in the original directory");
         QTextStream(stdout) << "Native settings, preview, batch, failure report and retry passed." << Qt::endl;
         return 0;
     }

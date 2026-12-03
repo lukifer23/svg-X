@@ -2,8 +2,16 @@
 #include <QJSEngine>
 #include <QFile>
 #include <QTextStream>
+#ifdef Q_OS_WIN
+#include <fcntl.h>
+#include <io.h>
+#endif
 
 int main(int argc, char **argv) {
+#ifdef Q_OS_WIN
+    // The comparison is byte-for-byte, including LF in EPS and DXF.
+    if (_setmode(_fileno(stdout), _O_BINARY) == -1) return 1;
+#endif
     QCoreApplication app(argc, argv);
     if (argc == 4 && QByteArray(argv[1]) == "--svgo") {
         QFile source(QString::fromLocal8Bit(argv[2])), svg(QString::fromLocal8Bit(argv[3]));
