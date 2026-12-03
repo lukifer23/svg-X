@@ -1,0 +1,93 @@
+{
+  "baseCommit": "7cfe421",
+  "platform": "Linux x86_64, Qt 6.12",
+  "method": "Fresh offscreen processes, alternating order on bicycle. Still-life and produce are single pairs. Includes startup, preview rendering, and file export. SVG bytes are equal in all cases.",
+  "cases": {
+    "bicycle": {
+      "baseline": {
+        "medianSeconds": 4.839752667001449,
+        "samples": [
+          {
+            "seconds": 4.799193030048627,
+            "peakRssKiB": 148500,
+            "svgSha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c"
+          },
+          {
+            "seconds": 4.90956796600949,
+            "peakRssKiB": 148764,
+            "svgSha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c"
+          },
+          {
+            "seconds": 4.839752667001449,
+            "peakRssKiB": 148512,
+            "svgSha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c"
+          }
+        ]
+      },
+      "shared": {
+        "medianSeconds": 4.8005560750025325,
+        "samples": [
+          {
+            "seconds": 4.8005560750025325,
+            "peakRssKiB": 130036,
+            "svgSha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c"
+          },
+          {
+            "seconds": 4.809363548003603,
+            "peakRssKiB": 129608,
+            "svgSha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c"
+          },
+          {
+            "seconds": 4.79914263903629,
+            "peakRssKiB": 129280,
+            "svgSha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c"
+          }
+        ]
+      }
+    },
+    "realistic-still-life": {
+      "baseline": {
+        "medianSeconds": 6.382888760999776,
+        "samples": [
+          {
+            "seconds": 6.382888760999776,
+            "peakRssKiB": 157632,
+            "svgSha256": "98a49a422d5b3feac3b357d38cd508984fec38ba5d6bafb795d31b1889fce995"
+          }
+        ]
+      },
+      "shared": {
+        "medianSeconds": 6.355346145981457,
+        "samples": [
+          {
+            "seconds": 6.355346145981457,
+            "peakRssKiB": 142736,
+            "svgSha256": "98a49a422d5b3feac3b357d38cd508984fec38ba5d6bafb795d31b1889fce995"
+          }
+        ]
+      }
+    },
+    "usda-fresh-produce": {
+      "baseline": {
+        "medianSeconds": 7.870298432011623,
+        "samples": [
+          {
+            "seconds": 7.870298432011623,
+            "peakRssKiB": 144648,
+            "svgSha256": "a67342ec1149aaba73ae880f69da7febefbe041c3b296e051d901dfeb5ad4d06"
+          }
+        ]
+      },
+      "shared": {
+        "medianSeconds": 7.575535331969149,
+        "samples": [
+          {
+            "seconds": 7.575535331969149,
+            "peakRssKiB": 126996,
+            "svgSha256": "a67342ec1149aaba73ae880f69da7febefbe041c3b296e051d901dfeb5ad4d06"
+          }
+        ]
+      }
+    }
+  }
+}

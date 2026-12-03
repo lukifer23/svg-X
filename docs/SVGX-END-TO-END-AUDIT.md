@@ -202,3 +202,36 @@ The Chromium eight-image worker check passed at 2.19× pooled throughput
 relative to sequential processing, with exact SVG parity and peak JS heap
 growth of 74.8 MiB. The shared release suite passed all 138 tests, and all
 eight Chromium functional workflows passed.
+
+## Shared production color kernel
+
+The production browser and Electron conversion workers run the color-component
+kernel as embedded WebAssembly. Qt builds the same C++ source directly. The
+TypeScript graph stays available for inspection and explicit reference checks.
+Kernel failures surface as conversion errors. Cancellation continues to end the
+browser worker or interrupt the Qt native conversion. The wasm host blocks
+file and clock calls, and the browser policies allow WebAssembly compilation
+without enabling JavaScript string evaluation.
+
+The embedded artifact is checked by `npm run verify:assets`. Normal builds
+consume that artifact without a compiler dependency. To rebuild it after an
+algorithm change, set `WASI_SDK_PATH` to the extracted 34.0 SDK and run
+`npm run build:color-kernel`. Vendored license texts ship under
+`assets/licenses/` in the web bundle and installed LAN client.
+
+The [paired Node benchmark](../results/color-kernel-wasm-node.json) compared the
+WebAssembly kernel with the optimized TypeScript implementation. It matched
+labels and component counts across four real images and 1,000 seeded maps.
+Median component time fell 22–31% on the four images. Chromium's eight-image
+worker benchmark passed at 2.29× sequential throughput. A staged Linux Qt
+package passed on Wayland, its LAN client converted color, and the Electron
+LAN smoke matched all 12 loopback and LAN exports.
+
+The [paired Qt comparison](../results/color-kernel-native-qt.json) produced
+byte-identical exports on all three fixtures. Median bicycle conversion was
+4.84 s before and 4.80 s after across three pairs. The single still-life and
+produce pairs were 6.38 to 6.36 s and 7.87 to 7.58 s, respectively.
+
+Hosted builds of the prior checkpoint exposed two toolchain blockers. Windows
+now locates the installed C++ tools through `vswhere`. The macOS job uses Qt
+6.11.1 to pick up the ARM yield intrinsic fix for its current Xcode compiler.

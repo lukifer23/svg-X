@@ -1,0 +1,9 @@
+SVG-X color component WebAssembly module
+
+The browser module links runtime components from WASI SDK 34.0.
+The SDK uses LLVM commit 895aa2c896ada719451be2e3673c83da8ddf1141 and
+wasi-libc commit 2e6fb9d8ee0cdf9e431fbcabe8af3115de000a13.
+
+See the accompanying copyright and license texts for LLVM libc++, libc++abi,
+compiler-rt and wasi-libc. Upstream sources are available at
+https://github.com/llvm/llvm-project and https://github.com/WebAssembly/wasi-libc.

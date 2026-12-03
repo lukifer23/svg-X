@@ -20,6 +20,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:color-kernel": "node scripts/build-color-kernel.mjs",
     "lint": "eslint .",
     "typecheck": "tsc -b",
     "format": "prettier --write .",

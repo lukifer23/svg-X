@@ -7,7 +7,8 @@ import path from "node:path";
 
 const root = process.cwd();
 const temp = await mkdtemp(path.join(tmpdir(), "svgx-lan-client-"));
-const server = spawn(path.resolve("experiments/native-prototype/build/svgx-native-prototype"), ["--serve-test"], { stdio: ["ignore", "pipe", "pipe"] });
+const executable = process.env.SVGX_NATIVE_EXECUTABLE || "experiments/native-prototype/build/svgx-native-prototype";
+const server = spawn(path.resolve(executable), ["--serve-test"], { stdio: ["ignore", "pipe", "pipe"] });
 let app;
 try {
   const [chunk] = await once(server.stdout, "data");
@@ -17,6 +18,7 @@ try {
   await writeFile(main, `const {app,BrowserWindow}=require('electron'); app.whenReady().then(()=>{const w=new BrowserWindow({show:false,webPreferences:{nodeIntegration:false,contextIsolation:true}});w.loadURL('http://127.0.0.1:${port}/');});`);
   app = await electron.launch({ args: [main, "--no-sandbox"], cwd: root, env: { ...process.env } });
   const window = await app.firstWindow();
+  await window.getByRole("button", { name: "Color", exact: true }).click();
   await window.locator('input[type="file"]').setInputFiles(path.resolve("tests/fixtures/formats/artwork.jpg"));
   await expect(window.getByText("Conversion complete!")).toBeVisible({timeout: 60_000});
   const svg = await window.getByRole("img", {name:"Converted SVG preview"}).evaluate(async image => (await fetch(image.currentSrc)).text());

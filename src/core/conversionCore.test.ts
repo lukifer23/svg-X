@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { traceBlackAndWhite, traceBlackAndWhiteMask } from "./bwTrace";
+import { mergeComponentsToBudget as mergeReference } from "./colorComponents";
 import {
   accumulatePaletteSums,
   assembleColorDocument,
@@ -278,6 +279,37 @@ describe("color region topology", () => {
       2,
     );
     expect([...result.labels]).toEqual([1, 1, 2, 255]);
+  });
+
+  test("matches the reference kernel across fragmented maps and merge budgets", () => {
+    const palette = [0, 1, 2, 3].map((index) => ({ l: index / 4, a: 0, b: 0 }));
+    let seed = 3877984;
+    const next = (limit: number) => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return (seed >>> 16) % limit;
+    };
+    for (let trial = 0; trial < 128; trial += 1) {
+      const width = 1 + next(30);
+      const height = 1 + next(24);
+      const labels = Uint8Array.from({ length: width * height }, () => {
+        const label = next(5);
+        return label === 4 ? 255 : label;
+      });
+      const budget = 1 + next(80);
+      const minimumArea = 1 + next(14);
+      expect(
+        mergeComponentsToBudget(
+          labels,
+          width,
+          height,
+          palette,
+          budget,
+          minimumArea,
+        ),
+      ).toEqual(
+        mergeReference(labels, width, height, palette, budget, minimumArea),
+      );
+    }
   });
 
   test("keeps boundary order when a large region gains indexed neighbors", () => {

@@ -1,3 +1,4 @@
+#include "../../src/core/native/colorComponents.hpp"
 #include <QGuiApplication>
 #include <QIcon>
 #include <QQmlApplicationEngine>
@@ -99,191 +100,35 @@ private:
     QJSEngine *m_engine;
 };
 
-// C++ equivalent of findLabelComponents. The neighbor vector preserves the
-// first-seen insertion order used by JS Map to resolve exact merge ties.
+// Qt invokes the same kernel that the browser compiles to WebAssembly.
 class NativeBridge : public QObject {
     Q_OBJECT
 public:
     explicit NativeBridge(std::shared_ptr<Cancellation> cancellation) : m_cancellation(std::move(cancellation)) {}
-    struct Component {
-        int label = 0, area = 0;
-        std::vector<std::pair<int, double>> neighbors;
-        QHash<int, int> index;
-    };
-    struct ComponentGraph {
-        std::vector<int> componentAt;
-        std::vector<Component> entries;
-        size_t links = 0;
-    };
-    static constexpr size_t linkLimit = 16000000;
 
-    std::optional<ComponentGraph> components(const QByteArray &labels, int width, int height,
-                                              int budget, int minimumArea) {
-        const qint64 length64 = qint64(width) * height;
-        // Use the previous packed graph size as a bound on input complexity.
-        constexpr qint64 graphSizeLimit = 256LL * 1024 * 1024;
-        constexpr size_t componentLimit = 1000000;
-        if (width <= 0 || height <= 0 || length64 != labels.size() || length64 > (graphSizeLimit - 8) / 4) return {};
-        const int length = int(length64);
-        std::vector<int> at(length), parents, areas, colors;
-        const auto rootOf = [&](int id) {
-            while (parents[id] != id) { parents[id] = parents[parents[id]]; id = parents[id]; }
-            return id;
-        };
-        for (int y = 0; y < height; ++y) {
-            if (m_cancellation->requested.load()) return {};
-            const int begin = y * width, end = begin + width;
-            int previousColor = 255, previousId = -1;
-            for (int pixel = begin; pixel < end; ++pixel) {
-                const int color = static_cast<unsigned char>(labels.at(pixel));
-                int id = -1;
-                if (color != 255) {
-                    if (color == previousColor) id = previousId;
-                    if (y > 0 && static_cast<unsigned char>(labels.at(pixel - width)) == color) {
-                        const int above = at[pixel - width];
-                        if (id < 0) id = above;
-                        else if (above != id) {
-                            const int leftRoot = rootOf(id), aboveRoot = rootOf(above);
-                            id = qMin(leftRoot, aboveRoot);
-                            parents[qMax(leftRoot, aboveRoot)] = id;
-                        }
-                    }
-                    if (id < 0) {
-                        if (parents.size() >= componentLimit) return {};
-                        id = int(parents.size()); parents.push_back(id); areas.push_back(0); colors.push_back(color);
-                    }
-                    ++areas[id];
-                }
-                at[pixel] = id; previousColor = color; previousId = id;
-            }
-        }
-        std::vector<Component> result;
-        std::vector<int> finalIds(parents.size());
-        for (int id = 0; id < int(parents.size()); ++id) {
-            const int parent = parents[id];
-            if (parent == id) {
-                finalIds[id] = int(result.size()); result.emplace_back();
-                result.back().label = colors[id]; result.back().area = areas[id];
-            } else { finalIds[id] = finalIds[parent]; result[finalIds[id]].area += areas[id]; }
-        }
-        if (int(result.size()) <= budget && minimumArea <= 1)
-            return ComponentGraph{{}, std::move(result), 0};
-        size_t links = 0;
-        const size_t maximumLinks = size_t(qBound<qint64>(0,
-            (graphSizeLimit - 8 - length64 * 4 - qint64(result.size()) * 12) / 8, linkLimit));
-        const auto connect = [&](int left, int right) {
-            return left == right ||
-                (addBoundary(result[left], right, 1, links, maximumLinks) &&
-                 addBoundary(result[right], left, 1, links, maximumLinks));
-        };
-        for (int y = 0; y < height; ++y) {
-            if (m_cancellation->requested.load()) return {};
-            const int begin = y * width, end = begin + width;
-            for (int pixel = begin; pixel < end; ++pixel) {
-                const int provisional = at[pixel];
-                if (provisional < 0) continue;
-                const int source = finalIds[provisional]; at[pixel] = source;
-                if (pixel + 1 < end && at[pixel + 1] >= 0) {
-                    const int right = finalIds[at[pixel + 1]];
-                    if (!connect(source, right)) return {};
-                }
-                if (y + 1 < height && at[pixel + width] >= 0) {
-                    const int below = finalIds[at[pixel + width]];
-                    if (!connect(source, below)) return {};
-                }
-            }
-        }
-        return ComponentGraph{std::move(at), std::move(result), links};
-    }
-    // Preserve JS Map insertion order and stable area ordering: both are
-    // observable when two merge candidates have equal scores.
     Q_INVOKABLE QByteArray merge(const QByteArray &labels, int width, int height,
                                  const QVariantList &differences, int paletteSize,
                                  int budget, int minimumArea) {
-        if (paletteSize < 1 || paletteSize > 16 || differences.size() != paletteSize * paletteSize) return {};
-        auto graph = components(labels, width, height, budget, minimumArea);
-        if (!graph || m_cancellation->requested.load()) return {};
-        auto &entries = graph->entries;
-        const auto &at = graph->componentAt;
-        const int length = labels.size(), count = int(entries.size());
-        if (count <= budget && minimumArea <= 1) {
-            QByteArray output;
-            QDataStream out(&output, QIODevice::WriteOnly);
-            out.setByteOrder(QDataStream::LittleEndian);
-            out << qint32(count) << qint32(count) << qint32(0);
-            output.append(labels);
-            return output;
-        }
-        size_t links = graph->links;
-        std::vector<int> parent(count), ordered(count);
-        for (int i = 0; i < count; ++i) parent[i] = ordered[i] = i;
-        std::stable_sort(ordered.begin(), ordered.end(), [&](int a, int b) { return entries[a].area < entries[b].area; });
-        std::vector<double> scores; scores.reserve(differences.size());
-        for (const QVariant &value : differences) scores.push_back(value.toDouble());
-        const auto rootOf = [&](int id) {
-            while (parent[id] != id) { parent[id] = parent[parent[id]]; id = parent[id]; }
-            return id;
-        };
-        int remaining = count;
-        bool changed = true;
-        std::vector<std::pair<int, double>> neighbors;
-        while (changed) {
-            changed = false;
-            for (const int source : ordered) {
-                if (m_cancellation->requested.load()) return {};
-                if (parent[source] != source || (remaining <= budget && entries[source].area >= minimumArea)) continue;
-                neighbors.clear(); int target = -1, bestArea = -1; double bestBoundary = -1;
-                double bestDifference = std::numeric_limits<double>::infinity();
-                for (const auto &neighbor : entries[source].neighbors) {
-                    const int root = rootOf(neighbor.first); const double boundary = neighbor.second;
-                    if (root == source) continue;
-                    neighbors.emplace_back(root, boundary);
-                    const double difference = scores[entries[source].label * paletteSize + entries[root].label];
-                    const int area = entries[root].area;
-                    if (target < 0 || difference < bestDifference || (difference == bestDifference &&
-                        (boundary > bestBoundary || (boundary == bestBoundary && area > bestArea)))) {
-                        target = root; bestDifference = difference; bestBoundary = boundary; bestArea = area;
-                    }
-                }
-                if (target < 0) continue;
-                parent[source] = target; entries[target].area += entries[source].area;
-                for (const auto &neighbor : neighbors) {
-                    if (neighbor.first == target) continue;
-                    if (!addBoundary(entries[target], neighbor.first, neighbor.second, links, linkLimit) ||
-                        !addBoundary(entries[neighbor.first], target, neighbor.second, links, linkLimit)) return {};
-                }
-                --remaining; changed = true;
-            }
-        }
-        QByteArray output; QDataStream out(&output, QIODevice::WriteOnly); out.setByteOrder(QDataStream::LittleEndian);
-        out << qint32(count) << qint32(remaining) << qint32(count - remaining);
+        if (width < 1 || height < 1 || qint64(width) * height != labels.size() ||
+            paletteSize < 1 || paletteSize > 16 || differences.size() != paletteSize * paletteSize) return {};
+        std::vector<double> scores;
+        scores.reserve(differences.size());
+        for (const auto &value : differences) scores.push_back(value.toDouble());
         QByteArray result = labels;
-        if (remaining != count) {
-            std::vector<char> finalLabels(count);
-            for (int i = 0; i < count; ++i) finalLabels[i] = char(entries[rootOf(i)].label);
-            for (int i = 0; i < length; ++i) {
-                if ((i & 65535) == 0 && m_cancellation->requested.load()) return {};
-                if (at[i] >= 0) result[i] = finalLabels[at[i]];
-            }
-        }
+        svgx::ComponentCounts counts{};
+        constexpr svgx::ComponentLimits limits{1000000, 16000000, 256ULL * 1024 * 1024};
+        const auto cancelled = [&] { return m_cancellation->requested.load(); };
+        if (!svgx::mergeColorComponents(reinterpret_cast<std::uint8_t *>(result.data()), width, height,
+            scores.data(), paletteSize, budget, minimumArea, counts, limits, cancelled)) return {};
+        QByteArray output;
+        output.reserve(12 + result.size());
+        QDataStream out(&output, QIODevice::WriteOnly);
+        out.setByteOrder(QDataStream::LittleEndian);
+        out << qint32(counts.initial) << qint32(counts.remaining) << qint32(counts.initial - counts.remaining);
         output.append(result);
         return out.status() == QDataStream::Ok ? output : QByteArray();
     }
 private:
-    static bool addBoundary(Component &component, int neighbor, double boundary,
-                            size_t &links, size_t maximumLinks) {
-        const auto existing = component.index.constFind(neighbor);
-        if (existing != component.index.cend()) {
-            component.neighbors[existing.value()].second += boundary;
-            return true;
-        }
-        if (links >= maximumLinks) return false;
-        ++links;
-        component.index.insert(neighbor, int(component.neighbors.size()));
-        component.neighbors.emplace_back(neighbor, boundary);
-        return true;
-    }
-
     std::shared_ptr<Cancellation> m_cancellation;
 };
 
@@ -877,7 +722,7 @@ private:
         if (contentLength < 0) contentLength = body.size();
         const QByteArray reason = status == 200 ? "OK" : status == 404 ? "Not Found" : status == 431 ? "Request Header Fields Too Large" : "Bad Request";
         const QByteArray headers = "HTTP/1.1 " + QByteArray::number(status) + " " + reason + "\r\nContent-Type: " + type + "\r\nContent-Length: " + QByteArray::number(contentLength) +
-            "\r\nConnection: close\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: no-referrer\r\nCross-Origin-Opener-Policy: same-origin\r\nCross-Origin-Resource-Policy: same-origin\r\nPermissions-Policy: camera=(), display-capture=(), geolocation=(), microphone=(), payment=(), usb=()\r\nContent-Security-Policy: default-src 'self'; base-uri 'self'; connect-src 'self' blob:; font-src 'self' data:; form-action 'none'; frame-ancestors 'none'; img-src 'self' blob: data:; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:\r\n\r\n";
+            "\r\nConnection: close\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: no-referrer\r\nCross-Origin-Opener-Policy: same-origin\r\nCross-Origin-Resource-Policy: same-origin\r\nPermissions-Policy: camera=(), display-capture=(), geolocation=(), microphone=(), payment=(), usb=()\r\nContent-Security-Policy: default-src 'self'; base-uri 'self'; connect-src 'self' blob:; font-src 'self' data:; form-action 'none'; frame-ancestors 'none'; img-src 'self' blob: data:; object-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:\r\n\r\n";
         socket->write(headers); socket->write(body); socket->disconnectFromHost();
     }
     QTcpServer m_server;
@@ -1280,7 +1125,7 @@ int main(int argc, char **argv) {
         for (int y = 0; y < 1001; ++y)
             for (int x = 0; x < 1001; ++x) fragmented[y * 1001 + x] = char((x + y) & 1);
         NativeBridge complexityProbe(std::make_shared<Cancellation>());
-        if (complexityProbe.components(fragmented, 1001, 1001, 2000, 1)) {
+        if (!complexityProbe.merge(fragmented, 1001, 1001, {0, 1, 1, 0}, 2, 2000, 1).isEmpty()) {
             QTextStream(stderr) << "Fragmented color image exceeded the component limit." << Qt::endl; return 1;
         }
         const QString sample = dir.filePath("sample.png");

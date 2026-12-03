@@ -4,6 +4,7 @@
 
 This work is intentionally unreleased. No tag or downloadable binary is implied.
 
+- Shared the production color-component engine across the browser, Electron, and Qt. The browser ships a reproducible embedded WebAssembly build of the same C++ source. [Parity and performance results](docs/SVGX-END-TO-END-AUDIT.md#shared-production-color-kernel)
 - Consolidated Qt preview and batch conversion, shared the export dispatcher across hosts, and simplified settings and Electron batch recovery. The [deduplication audit](docs/SVGX-END-TO-END-AUDIT.md#deduplication-and-complexity-pass) records 353 fewer application lines and identical geometry on the B&W comparison corpus.
 - Built B&W bitmaps in one pass, removing a full RGBA copy. Paired B&W tracing was 5–24% faster on three real images in the [benchmark](results/bw-dedup-audit.json).
 - Added the no-webview Qt desktop development build, with B&W, Color, and Centerline conversion, settings, export, batch recovery, and opt-in LAN sharing. Linux development packaging and the Wayland workflow passed local checks.

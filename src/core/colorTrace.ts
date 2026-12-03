@@ -1,7 +1,5 @@
-import {
-  mergeComponentsToBudget,
-  type ComponentMerger,
-} from "./colorComponents";
+import type { ComponentMerger } from "./colorComponents";
+import { mergeComponentsToBudget } from "./colorKernel";
 import { traceColorBoundaries } from "./colorBoundaries";
 import { createSharedBoundaryFitter } from "./sharedColorBoundaries";
 import {
@@ -29,10 +27,8 @@ export interface PixelLabs {
   occurrences?: Int32Array;
 }
 type HistogramColor = PaletteColor;
-export {
-  findLabelComponents,
-  mergeComponentsToBudget,
-} from "./colorComponents";
+export { findLabelComponents } from "./colorComponents";
+export { mergeComponentsToBudget } from "./colorKernel";
 export type { ComponentMerger, LabelComponent } from "./colorComponents";
 
 const srgbToLinear = (channel: number): number => {

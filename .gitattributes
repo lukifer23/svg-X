@@ -12,5 +12,8 @@
 *.yml text eol=lf
 *.yaml text eol=lf
 *.png binary
+src/core/native/*.cpp text eol=lf
+src/core/native/*.hpp text eol=lf
+public/assets/licenses/*.txt -text
 examples/training-data/corpus/**/*.svg -text
 examples/training-data/corpus/**/*-LICENSE.txt -text

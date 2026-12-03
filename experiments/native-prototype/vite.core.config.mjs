@@ -3,6 +3,11 @@ import { resolve } from "node:path";
 
 export default defineConfig({
   configFile: false,
+  resolve: {
+    alias: {
+      "./colorKernel": resolve("src/core/colorComponents.ts"),
+    },
+  },
   build: {
     target: "es2020",
     outDir: resolve("experiments/native-prototype/build-core"),
