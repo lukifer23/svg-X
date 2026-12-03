@@ -15,5 +15,6 @@
 src/core/native/*.cpp text eol=lf
 src/core/native/*.hpp text eol=lf
 public/assets/licenses/*.txt -text
+public/assets/licenses/wasi-libc-LICENSE-APACHE-LLVM.txt whitespace=-blank-at-eof
 examples/training-data/corpus/**/*.svg -text
 examples/training-data/corpus/**/*-LICENSE.txt -text

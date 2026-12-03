@@ -121,8 +121,9 @@ because the test requires an explicit checkpoint.
 3. Measure throughput and peak memory on batches of production-size photos,
    including large explicit resizes. The 40-file stress test exercises queue
    correctness on small raster inputs.
-4. Validate native packages, codecs and actual launches on Windows and macOS.
-   The Linux staging and tests cannot establish target-OS behavior.
+4. Qualify the Windows and macOS codec matrix, accessibility, signing, and
+   installation upgrades. The unsigned development packages passed hosted
+   launch and conversion smoke tests.
 
 ## Deduplication and complexity pass
 
@@ -235,3 +236,12 @@ produce pairs were 6.38 to 6.36 s and 7.87 to 7.58 s, respectively.
 Hosted builds of the prior checkpoint exposed two toolchain blockers. Windows
 now locates the installed C++ tools through `vswhere`. The macOS job uses Qt
 6.11.1 to pick up the ARM yield intrinsic fix for its current Xcode compiler.
+
+The native matrix passed across Linux, Windows, and macOS, including the
+Windows Qt deployment, the staged Linux binary, and the macOS bundle using
+Cocoa. Dialogs initialize their controls before opening. The Windows parity
+probe writes raw bytes so CRLF translation cannot affect cross-engine
+comparison. The separate CI run passed Chromium, Firefox, and WebKit plus all
+three unsigned Electron packaging jobs. Both runs verified commit
+`4505a08`. [Native CI](https://github.com/lukifer23/svg-X/actions/runs/47011409279)
+and [browser and Electron CI](https://github.com/lukifer23/svg-X/actions/runs/47011409302).

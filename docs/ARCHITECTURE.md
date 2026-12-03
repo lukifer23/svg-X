@@ -63,6 +63,12 @@ equal merge scores. Merging reuses palette distances and resolved neighbor
 roots, then applies one final label per component. See the
 [connected-component measurements](../results/COLOR-FIDELITY.md#connected-components-follow-up).
 
+Qt compiles the shared C++ component kernel directly. The browser and Electron
+workers load the same kernel through the embedded WebAssembly adapter.
+Conversion tests compare both hosts with an explicitly selected TypeScript
+reference. The [shared-kernel audit](SVGX-END-TO-END-AUDIT.md#shared-production-color-kernel)
+records output parity, performance, and artifact rebuild instructions.
+
 The contour walk accumulates signed ring area as it steps across unit
 edges. Shared-boundary assembly caches junctions and reuses the fitted
 commands in both directions. The simplifier rejects clearly closer points
