@@ -1,6 +1,8 @@
 import type { BandQuantizer } from "./bandQuantize";
 import {
+  PALETTE_REFINEMENT_ROUNDS,
   paletteFromSums,
+  paletteIsStable,
   type ColorQuantization,
   type PaletteColor,
 } from "./colorTrace";
@@ -16,20 +18,15 @@ export const parallelQuantize = async (
   bands: BandQuantizer[],
 ): Promise<ColorQuantization> => {
   let palette = seeds;
-  const k = seeds.length;
-  for (let iteration = 0; iteration < 4; iteration += 1) {
+  const sums = new Float64Array(seeds.length * 4);
+  for (let round = PALETTE_REFINEMENT_ROUNDS; round > 0; round--) {
     const parts = await Promise.all(bands.map((band) => band.round(palette)));
-    const sums = new Float64Array(k * 4);
+    sums.fill(0);
     for (const part of parts)
       for (let index = 0; index < sums.length; index += 1)
         sums[index] += part[index];
     const next = paletteFromSums(palette, sums);
-    const stable = palette.every(
-      (color, index) =>
-        color.l === next[index].l &&
-        color.a === next[index].a &&
-        color.b === next[index].b,
-    );
+    const stable = paletteIsStable(palette, next);
     palette = next;
     if (stable) break;
   }

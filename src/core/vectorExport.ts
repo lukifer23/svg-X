@@ -1,4 +1,6 @@
+import { serializeVectorDocument } from "./serialize";
 import type {
+  ExportFormat,
   VectorCommand,
   VectorDocument,
   VectorShape,
@@ -162,3 +164,22 @@ export const serializeDxf = (document: VectorDocument): string => {
 
 export const serializePathJson = (document: VectorDocument): string =>
   JSON.stringify(document, null, 2);
+
+export function serializeExport(
+  document: VectorDocument,
+  format: ExportFormat,
+  compact = false,
+): string {
+  switch (format) {
+    case "svg":
+      return serializeVectorDocument(document, { compact });
+    case "eps":
+      return serializeEps(document);
+    case "dxf":
+      return serializeDxf(document);
+    case "json":
+      return serializePathJson(document);
+    default:
+      throw new Error("Invalid export format");
+  }
+}

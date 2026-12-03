@@ -2,56 +2,13 @@ import {
   getPaths,
   Bitmap,
   traceBitmap,
-  traceImageData,
   type PathSegment,
-  type PotraceOptions,
 } from "@cadit-app/potrace-ts";
 import type {
   VectorDocument,
   VectorSubpath,
   WorkerConversionOptions,
 } from "./vectorDocument";
-
-const mirrorPixels = (
-  pixels: Uint8ClampedArray,
-  width: number,
-  height: number,
-): Uint8ClampedArray => {
-  const mirrored = new Uint8ClampedArray(pixels.length);
-  for (let y = 0; y < height; y += 1) {
-    for (let x = 0; x < width; x += 1) {
-      const source = (y * width + x) * 4;
-      const target = (y * width + (width - x - 1)) * 4;
-      mirrored.set(pixels.subarray(source, source + 4), target);
-    }
-  }
-  return mirrored;
-};
-
-const preparePixels = (
-  source: Uint8ClampedArray,
-  width: number,
-  height: number,
-  options: WorkerConversionOptions,
-): { pixels: Uint8ClampedArray; mirrored: boolean } => {
-  const shouldInvert = options.invert || !options.blackOnWhite;
-  const output =
-    options.turnPolicy === "left"
-      ? mirrorPixels(source, width, height)
-      : new Uint8ClampedArray(source);
-
-  for (let index = 0; index < output.length; index += 4) {
-    const alpha = output[index + 3] / 255;
-    const red = Math.round(output[index] * alpha + 255 * (1 - alpha));
-    const green = Math.round(output[index + 1] * alpha + 255 * (1 - alpha));
-    const blue = Math.round(output[index + 2] * alpha + 255 * (1 - alpha));
-    output[index] = shouldInvert ? 255 - red : red;
-    output[index + 1] = shouldInvert ? 255 - green : green;
-    output[index + 2] = shouldInvert ? 255 - blue : blue;
-    output[index + 3] = 255;
-  }
-  return { pixels: output, mirrored: options.turnPolicy === "left" };
-};
 
 const toSubpath = (
   segments: PathSegment[],
@@ -146,9 +103,7 @@ export const makeBlackAndWhiteDocument = (
   };
 };
 
-const potraceOptions = (
-  options: WorkerConversionOptions,
-): Partial<PotraceOptions> => ({
+export const potraceOptions = (options: WorkerConversionOptions) => ({
   turnpolicy: options.turnPolicy === "left" ? "right" : options.turnPolicy,
   turdsize: options.turdSize,
   optcurve: options.optCurve,
@@ -162,20 +117,48 @@ export const traceBlackAndWhite = (
   height: number,
   options: WorkerConversionOptions,
 ): VectorDocument => {
-  const prepared = preparePixels(source, width, height, options);
-  const traced = traceImageData(
-    { data: prepared.pixels, width, height },
-    potraceOptions(options),
-    options.threshold,
-  );
-  return makeBlackAndWhiteDocument(
-    traced,
-    width,
-    height,
-    options,
-    prepared.mirrored,
-  );
+  const bitmap = new Bitmap(width, height);
+  const mirrored = options.turnPolicy === "left";
+  const invert = options.invert || !options.blackOnWhite;
+  for (let y = 0; y < height; y += 1) {
+    const row = y * width;
+    for (let x = 0; x < width; x += 1) {
+      const offset = (row + (mirrored ? width - 1 - x : x)) * 4;
+      let red = source[offset];
+      let green = source[offset + 1];
+      let blue = source[offset + 2];
+      if (source[offset + 3] !== 255) {
+        const alpha = source[offset + 3] / 255;
+        const white = 255 * (1 - alpha);
+        red = Math.round(red * alpha + white);
+        green = Math.round(green * alpha + white);
+        blue = Math.round(blue * alpha + white);
+      }
+      if (invert) {
+        red = 255 - red;
+        green = 255 - green;
+        blue = 255 - blue;
+      }
+      const luminance = Math.round(
+        0.2126 * red + 0.7153 * green + 0.0721 * blue,
+      );
+      bitmap.data[row + x] = luminance > options.threshold ? 0 : 1;
+    }
+  }
+  return tracePreparedBitmap(bitmap, options);
 };
+
+const tracePreparedBitmap = (
+  bitmap: Bitmap,
+  options: WorkerConversionOptions,
+): VectorDocument =>
+  makeBlackAndWhiteDocument(
+    traceBitmap(bitmap, potraceOptions(options)),
+    bitmap.width,
+    bitmap.height,
+    options,
+    options.turnPolicy === "left",
+  );
 
 /** Trace a thresholded mask whose pixels have already been mirrored for left turns. */
 export const traceBlackAndWhiteMask = (
@@ -187,11 +170,5 @@ export const traceBlackAndWhiteMask = (
   if (mask.length !== width * height) throw new Error("Invalid B&W mask size");
   const bitmap = new Bitmap(width, height);
   bitmap.data.set(mask);
-  return makeBlackAndWhiteDocument(
-    traceBitmap(bitmap, potraceOptions(options)),
-    width,
-    height,
-    options,
-    options.turnPolicy === "left",
-  );
+  return tracePreparedBitmap(bitmap, options);
 };

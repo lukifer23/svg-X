@@ -4,6 +4,8 @@
 
 This work is intentionally unreleased. No tag or downloadable binary is implied.
 
+- Consolidated Qt preview and batch conversion, shared the export dispatcher across hosts, and simplified settings and Electron batch recovery. The [deduplication audit](docs/SVGX-END-TO-END-AUDIT.md#deduplication-and-complexity-pass) records 353 fewer application lines and identical geometry on the B&W comparison corpus.
+- Built B&W bitmaps in one pass, removing a full RGBA copy. Paired B&W tracing was 5–24% faster on three real images in the [benchmark](results/bw-dedup-audit.json).
 - Added the no-webview Qt desktop development build, with B&W, Color, and Centerline conversion, settings, export, batch recovery, and opt-in LAN sharing. Linux development packaging and the Wayland workflow passed local checks.
 - Preserved the last successful Qt preview after a failed or cancelled import. Invalid batch setup preserves the previous job, and stop-on-error stops publication after the first failure.
 - Consolidated color palette entries that export to the same RGB before tracing. The December review found byte-identical SVGs for seven native benchmark fixtures, with bicycle median time of 4.785 seconds before and 4.754 seconds after.

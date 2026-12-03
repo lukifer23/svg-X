@@ -123,3 +123,48 @@ because the test requires an explicit checkpoint.
    correctness on small raster inputs.
 4. Validate native packages, codecs and actual launches on Windows and macOS.
    The Linux staging and tests cannot establish target-OS behavior.
+
+## Deduplication and complexity pass
+
+Measured against `ef81b07`, the TypeScript, JavaScript, C++, and QML source
+under `src/`, `desktop/`, and `experiments/native-prototype/`, excluding tests,
+went from 12,948 lines to 12,595 lines. The Qt TypeScript bridge fell from 155
+to 93 lines. The settings and batch dialogs together fell from 1,797 to 1,533
+lines. These counts keep all hosts, converters, and export formats in scope.
+
+- Qt preview and batch conversion share one JavaScript entry point and the
+  worker's format dispatcher. The test-only eager export path is gone. The
+  native suite now checks cached exports against direct batch exports and
+  compares the vector document from accelerated and reference tracing.
+- The browser and Qt share alpha compositing, Potrace options, and export
+  dispatch. Browser monochrome tracing builds the bitmap in one pass, including
+  compositing, reflection, inversion, and thresholding. It avoids a full-size
+  RGBA copy. Serial and parallel color tracing share their convergence test
+  and iteration limit. Combining the hot assignment and accumulation loops
+  slowed the Node pipeline, so the final version keeps them specialized.
+- The settings panel uses the same focus lifecycle as the other modals.
+  Electron's batch queue owns progress counts and shares one abort signal per
+  run. Retry is a linear pass. Recent-time history holds eight items, and rows
+  with unchanged state skip rendering through React memoization.
+
+The pinned Node [baseline](../results/pipeline-dedup-before.json) and
+[retest](../results/pipeline-dedup-after.json) produced matching Color SVG hashes
+for all four fixtures. Color trace time stayed within about 2% across those fixtures.
+On the still-life fixture, monochrome tracing took 166.4 ms before and 150.2 ms
+after. Those timings measure the trace kernel on this host.
+
+The [paired B&W trace benchmark](../results/bw-dedup-audit.json) compared the
+complete vector documents from the two implementations. Geometry matched for
+three real images and a translucent, inverted fixture using the left-turn
+policy. The three real images traced 5%, 7%, and 24% faster in the new path.
+
+The [paired native benchmark](../results/native-dedup-audit.json) ran five
+fresh processes per build and mode. The bicycle SVG was byte-identical in both
+modes. Median native color time went from 4.912 s to 4.854 s, and median B&W
+time stayed near 2.85 s. Those measurements include startup and export.
+
+Further reduction needs decisions about where shared code should live. The
+largest targets are the JS and C++ color-component implementations, the two
+desktop batch services, and independent SVG evaluation tools in the ML
+experiments. Unifying the production implementations requires benchmarks on both
+hosts and guarantees for cancellation, collision-safe writes, and output parity.

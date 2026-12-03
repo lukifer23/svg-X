@@ -8,12 +8,8 @@ import {
   quantizeColor,
   type PaletteColor,
 } from "../core/colorTrace";
-import { countSubpaths, serializeVectorDocument } from "../core/serialize";
-import {
-  serializeDxf,
-  serializeEps,
-  serializePathJson,
-} from "../core/vectorExport";
+import { countSubpaths } from "../core/serialize";
+import { serializeExport } from "../core/vectorExport";
 import type {
   AssembleColorWorkerRequest,
   VectorDocument,
@@ -52,21 +48,7 @@ const complete = async (
       },
     });
   }
-  let content: string;
-  switch (request.outputFormat) {
-    case "svg":
-      content = serializeVectorDocument(document, { compact });
-      break;
-    case "eps":
-      content = serializeEps(document);
-      break;
-    case "dxf":
-      content = serializeDxf(document);
-      break;
-    case "json":
-      content = serializePathJson(document);
-      break;
-  }
+  let content = serializeExport(document, request.outputFormat, compact);
   const serializeMs = performance.now() - serializationStart;
   let optimizeMs = 0;
   if (optimizeSvg && !compact) {

@@ -423,6 +423,17 @@ export const paletteSeeds = (
     ? wuVarianceSeeds(pixels, requested)
     : tonalSeeds(pixels, requested, strategy);
 
+export const PALETTE_REFINEMENT_ROUNDS = 4;
+
+export const paletteIsStable = (
+  previous: LabColor[],
+  next: LabColor[],
+): boolean =>
+  previous.every(
+    ({ l, a, b }, index) =>
+      l === next[index].l && a === next[index].a && b === next[index].b,
+  );
+
 /**
  * Adds every opaque pixel's contribution to per-candidate sums. `sums` has
  * length `palette.length * 4` holding [r, g, b, count] per candidate. Channel
@@ -499,18 +510,13 @@ export const refinePalette = (
 ): PaletteColor[] => {
   let palette = seeds;
   const sums = new Float64Array(seeds.length * 4);
-  for (let iteration = 0; iteration < 4; iteration += 1) {
+  for (let round = PALETTE_REFINEMENT_ROUNDS; round > 0; round--) {
     sums.fill(0);
     accumulatePaletteSums(pixels, labs, palette, sums);
     const next = paletteFromSums(palette, sums);
     // Once the palette is identical, later iterations are provably identical
     // too, so the loop can stop without changing the result.
-    const stable = palette.every(
-      (color, index) =>
-        color.l === next[index].l &&
-        color.a === next[index].a &&
-        color.b === next[index].b,
-    );
+    const stable = paletteIsStable(palette, next);
     palette = next;
     if (stable) break;
   }

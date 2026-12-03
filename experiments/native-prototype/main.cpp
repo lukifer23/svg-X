@@ -62,7 +62,7 @@ static_assert(Q_BYTE_ORDER == Q_LITTLE_ENDIAN, "Contour transfer requires a litt
 #endif
 
 struct Result {
-    QByteArray svg, eps, dxf, json, selected, documentJson;
+    QByteArray svg, selected, documentJson;
     QImage preview, sourceImage;
     QString error;
     QString warning;
@@ -563,7 +563,6 @@ static Result convertImage(const QString &path, const QString &mode, const QVari
         if (!output.error.isEmpty() || cancelled()) return output;
     }
 
-    const bool eager = settings.value("_eagerExports").toBool();
     // Copy the results before releasing the tracing engine and its heap.
     {
         QFile source(QStringLiteral(":/core.js"));
@@ -581,14 +580,11 @@ static Result convertImage(const QString &path, const QString &mode, const QVari
         QJSValue options = engine.toScriptValue(settings);
         options.setProperty("mode", mode);
         options.setProperty("optCurve", settings.value(mode == "color" ? "colorCurveFit" : mode == "centerline" ? "centerlineCurveFit" : "optCurve").toBool());
-        const QString functionName = nativeContours
-            ? (onlyFormat.isEmpty() ? (eager ? QStringLiteral("convertContoursAll") : QStringLiteral("convertContoursPreview")) : QStringLiteral("convertContours"))
-            : nativeMask ? (onlyFormat.isEmpty() ? (eager ? QStringLiteral("convertMaskAll") : QStringLiteral("convertMaskPreview")) : QStringLiteral("convertMask"))
-            : (onlyFormat.isEmpty() ? (eager ? QStringLiteral("convertAll") : QStringLiteral("convertPreview")) : QStringLiteral("convert"));
-        QJSValue fn = engine.globalObject().property(QStringLiteral("SvgxCore")).property(functionName);
+        QJSValue fn = engine.globalObject().property("SvgxCore").property("convert");
+        const QString inputType = nativeContours ? QStringLiteral("contours") : nativeMask ? QStringLiteral("mask") : QStringLiteral("rgba");
         cancellation->tracing.store(true);
-        QJSValueList args{engine.toScriptValue(bytes), image.width(), image.height(), options};
-        if (!onlyFormat.isEmpty()) args.append(onlyFormat);
+        const QJSValue format = onlyFormat.isEmpty() ? QJSValue(QJSValue::UndefinedValue) : QJSValue(onlyFormat);
+        const QJSValueList args{engine.toScriptValue(bytes), image.width(), image.height(), options, format, inputType};
         result = fn.call(args);
         if (cancelled()) return output;
         if (result.isError()) {
@@ -599,13 +595,7 @@ static Result convertImage(const QString &path, const QString &mode, const QVari
             output.selected = result.toString().toUtf8();
         } else {
             output.svg = result.property("svg").toString().toUtf8();
-            if (eager) {
-                output.eps = result.property("eps").toString().toUtf8();
-                output.dxf = result.property("dxf").toString().toUtf8();
-                output.json = result.property("json").toString().toUtf8();
-            } else {
-                output.documentJson = result.property("documentJson").toString().toUtf8();
-            }
+            output.documentJson = result.property("documentJson").toString().toUtf8();
             output.timings = result.property("timings").toVariant().toMap();
         }
     }
@@ -1395,15 +1385,13 @@ int main(int argc, char **argv) {
         if (!first.error.isEmpty() || !second.error.isEmpty() || first.svg == second.svg) {
             QTextStream(stderr) << "Threshold settings did not change output." << Qt::endl; return 1;
         }
-        QVariantMap eagerSettings = high; eagerSettings["_eagerExports"] = true;
-        const Result eager = convertImage(sample, "bw", eagerSettings, std::make_shared<Cancellation>(), QString());
         for (const QString &format : {QStringLiteral("eps"), QStringLiteral("dxf"), QStringLiteral("json")}) {
             const QString destination = dir.filePath("lazy." + format);
             const SaveResult saved = saveConverted(destination, format, second.svg, second.documentJson, std::make_shared<Cancellation>());
             QFile file(destination);
-            const QByteArray expected = format == "eps" ? eager.eps : format == "dxf" ? eager.dxf : eager.json;
-            if (!saved.saved || !file.open(QIODevice::ReadOnly) || file.readAll() != expected) {
-                QTextStream(stderr) << "On-demand " << format << " export differs from eager serialization." << Qt::endl; return 1;
+            const Result direct = convertImage(sample, "bw", high, std::make_shared<Cancellation>(), format);
+            if (!direct.error.isEmpty() || !saved.saved || !file.open(QIODevice::ReadOnly) || file.readAll() != direct.selected) {
+                QTextStream(stderr) << "On-demand " << format << " export differs from direct serialization." << Qt::endl; return 1;
             }
         }
         const QString protectedOutput = dir.filePath("protected.svg");
@@ -1421,19 +1409,18 @@ int main(int argc, char **argv) {
         const QStringList policies{"minority", "left", "right", "majority", "black", "white"};
         for (int i = 0; i < 6; ++i) {
             QVariantMap fast = defaultSettings();
-            fast["_eagerExports"] = true;
             fast["threshold"] = i * 50; fast["turnPolicy"] = policies[i];
             fast["invert"] = (i & 2) != 0; fast["blackOnWhite"] = (i & 4) == 0;
             QVariantMap reference = fast; reference["_referenceBw"] = true;
             const Result accelerated = convertImage(variedPath, "bw", fast, std::make_shared<Cancellation>(), QString());
             const Result original = convertImage(variedPath, "bw", reference, std::make_shared<Cancellation>(), QString());
-            if (!accelerated.error.isEmpty() || !original.error.isEmpty() || accelerated.svg != original.svg || accelerated.eps != original.eps || accelerated.dxf != original.dxf || accelerated.json != original.json) {
+            if (!accelerated.error.isEmpty() || !original.error.isEmpty() || accelerated.svg != original.svg || accelerated.documentJson != original.documentJson) {
                 QTextStream(stderr) << "Native B&W preprocessing differs on test " << i << Qt::endl; return 1;
             }
         }
         for (int i = 0; i < 6; ++i) {
             QVariantMap fast = defaultSettings();
-            fast["_eagerExports"] = true; fast["colorSteps"] = 3 + (i % 3) * 2;
+            fast["colorSteps"] = 3 + (i % 3) * 2;
             fast["fillStrategy"] = QStringList{"dominant", "mean", "spread", "median", "dominant", "spread"}[i];
             fast["colorCurveFit"] = (i % 2) != 0;
             fast["maxPaths"] = QList<int>{1, 7, 1000, 16, 256, 1000}[i];
@@ -1441,7 +1428,7 @@ int main(int argc, char **argv) {
             QVariantMap reference = fast; reference["_referenceColor"] = true;
             const Result accelerated = convertImage(variedPath, "color", fast, std::make_shared<Cancellation>(), QString());
             const Result original = convertImage(variedPath, "color", reference, std::make_shared<Cancellation>(), QString());
-            if (!accelerated.error.isEmpty() || !original.error.isEmpty() || accelerated.svg != original.svg || accelerated.eps != original.eps || accelerated.dxf != original.dxf || accelerated.json != original.json) {
+            if (!accelerated.error.isEmpty() || !original.error.isEmpty() || accelerated.svg != original.svg || accelerated.documentJson != original.documentJson) {
                 QTextStream(stderr) << "Native color components differ on test " << i << ": " << accelerated.error << " / " << original.error << Qt::endl; return 1;
             }
         }

@@ -10,6 +10,8 @@ The active desktop migration uses [C++ and Qt Quick](../experiments/native-proto
 
 See the [December audit](SVGX-END-TO-END-AUDIT.md) for the Linux baseline, output hashes, and the known scan-quality gap.
 
+The [deduplication pass](SVGX-END-TO-END-AUDIT.md#deduplication-and-complexity-pass) already shares Qt and browser export dispatch. The next candidate is color-component discovery and merging. Evaluate the shared kernel with identical label maps and tie ordering, verify cancellation through the worker and Qt paths, and retain the faster implementation when a shared candidate misses those checks.
+
 ## Options
 
 | Option                        | Strengths                                                                                  | Costs and risks                                                                                                                                                                                          |

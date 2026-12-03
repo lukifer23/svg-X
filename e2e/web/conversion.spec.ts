@@ -240,6 +240,118 @@ test("batch and interactive color workers preserve export geometry and match SVG
   expect(result.paths).toBeGreaterThan(0);
 });
 
+test("reports batch failures and retries only failed files", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const reads = new Map<string, number>();
+    window.electronAPI = {
+      selectInputDirectory: async () => ({
+        grantId: "in",
+        displayPath: "Input",
+      }),
+      selectOutputDirectory: async () => ({
+        grantId: "out",
+        displayPath: "Output",
+      }),
+      listBatchInputs: async () =>
+        ["good.png", "retry.png"].map((name) => ({ id: name, name })),
+      beginBatch: async () => "run",
+      finishBatch: async () => {},
+      cancelBatch: async () => {},
+      readBatchInput: async ({ fileId }) => {
+        const count = (reads.get(fileId) ?? 0) + 1;
+        reads.set(fileId, count);
+        if (fileId === "retry.png" && count === 1)
+          throw new Error("Decode failed");
+        if (fileId === "good.png" && count > 1)
+          throw new Error("Completed file was processed again");
+        const pixels = new Uint8ClampedArray(32 * 32 * 4).fill(255);
+        for (let y = 4; y < 28; y++) {
+          for (let x = 4; x < 28; x++) {
+            const start = (y * 32 + x) * 4;
+            pixels.fill(0, start, start + 3);
+          }
+        }
+        return { pixels: pixels.buffer, width: 32, height: 32 };
+      },
+      writeBatchOutput: async ({ baseName, content }) => {
+        if (!content.includes("<path"))
+          throw new Error("The exported SVG is missing geometry");
+        return { name: baseName + ".svg", success: true };
+      },
+      saveBatchFailureReport: async ({ content }) => {
+        const report = JSON.parse(content);
+        if (
+          report.failures.length !== 1 ||
+          report.failures[0].fileName !== "retry.png"
+        ) {
+          throw new Error("Unexpected failure report");
+        }
+        return { name: "report.json", success: true };
+      },
+      saveExport: async () => null,
+      openGrantedDirectory: async () => {},
+    };
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open batch conversion" }).click();
+  const batch = page.getByRole("dialog", {
+    name: "Batch conversion",
+    exact: true,
+  });
+  await batch.getByRole("button", { name: "Select Input Directory" }).click();
+  await batch.getByRole("button", { name: "Select Output Directory" }).click();
+  const start = batch.getByRole("button", { name: "Start Batch Processing" });
+  await start.click();
+  const confirmation = page.getByRole("dialog", {
+    name: "Confirm batch conversion",
+  });
+  await expect(
+    confirmation.getByRole("button", { name: "Cancel" }),
+  ).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(confirmation).toBeHidden();
+  await expect(start).toBeFocused();
+  await start.click();
+  await confirmation.getByRole("button", { name: "Continue" }).click();
+  await expect(batch.getByText("good.svg", { exact: true })).toBeVisible();
+  await batch.getByRole("button", { name: "Save Failure Report" }).click();
+  await expect(batch.getByText(/report\.json/)).toBeVisible();
+  await batch.getByRole("button", { name: "Retry Failed (1)" }).click();
+  await expect(batch.getByText("retry.svg", { exact: true })).toBeVisible();
+  await expect(batch.getByText("good.svg", { exact: true })).toBeVisible();
+  await expect(
+    batch.getByRole("button", { name: /Retry Failed/ }),
+  ).toBeHidden();
+
+  await page.evaluate(() => {
+    const api = window.electronAPI;
+    if (!api) throw new Error("Batch API is missing");
+    const realRead = api.readBatchInput;
+    let abortRead: (() => void) | undefined;
+    api.listBatchInputs = async () => [{ id: "slow.png", name: "slow.png" }];
+    api.readBatchInput = (request) => {
+      if (abortRead) return realRead(request);
+      return new Promise((_resolve, reject) => {
+        abortRead = () => reject(new DOMException("Cancelled", "AbortError"));
+      });
+    };
+    api.cancelBatch = async () => abortRead?.();
+  });
+  await batch.getByRole("button", { name: "Select Input Directory" }).click();
+  await expect(batch.getByText("slow.png", { exact: true })).toBeVisible();
+  await start.click();
+  await confirmation.getByRole("button", { name: "Continue" }).click();
+  await expect(batch.getByText("Processing", { exact: true })).toBeVisible();
+  await batch.getByRole("button", { name: "Cancel", exact: true }).click();
+  await expect(start).toBeEnabled();
+  await expect(batch.getByText("Pending", { exact: true })).toBeVisible();
+  await start.click();
+  await confirmation.getByRole("button", { name: "Continue" }).click();
+  await expect(batch.getByText("slow.svg", { exact: true })).toBeVisible();
+});
+
 test("supports keyboard-safe network dialog and has no serious axe findings", async ({
   page,
 }) => {

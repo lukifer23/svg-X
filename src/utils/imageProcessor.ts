@@ -1,5 +1,6 @@
 import slugify from "slugify";
 import { canParallelize, quantizeColorInParallel } from "../core/colorParallel";
+import { compositeOverWhite } from "../core/composite";
 import { getVectorWorkerPool, type WorkResult } from "../core/workerPool";
 import { MAX_PALETTE_COLORS } from "../core/vectorDocument";
 import { validateImageDimensions } from "./imageDimensions";
@@ -95,18 +96,7 @@ export const compositeRgbaOverWhite = (
       : new Uint8ClampedArray(source);
   // Own the transferable buffer, but only blend pixels that have alpha.
   const output = new Uint8ClampedArray(input);
-  for (let index = 0; index < input.length; index += 4) {
-    if (input[index + 3] === 255) continue;
-    const alpha = input[index + 3] / 255;
-    output[index] = Math.round(input[index] * alpha + 255 * (1 - alpha));
-    output[index + 1] = Math.round(
-      input[index + 1] * alpha + 255 * (1 - alpha),
-    );
-    output[index + 2] = Math.round(
-      input[index + 2] * alpha + 255 * (1 - alpha),
-    );
-    output[index + 3] = 255;
-  }
+  compositeOverWhite(output);
   return output;
 };
 

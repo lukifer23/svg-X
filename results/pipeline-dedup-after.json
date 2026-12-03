@@ -1,0 +1,121 @@
+{
+  "label": "dedup-after",
+  "generatedAt": "2026-12-03T00:33:53.853Z",
+  "node": "v24.19.0",
+  "platform": "linux-x64",
+  "options": {
+    "mode": "color",
+    "threshold": 128,
+    "turdSize": 2,
+    "turnPolicy": "minority",
+    "alphaMax": 1,
+    "optCurve": false,
+    "optTolerance": 0.2,
+    "blackOnWhite": true,
+    "invert": false,
+    "foregroundColor": "#000000",
+    "backgroundColor": "transparent",
+    "colorSteps": 8,
+    "fillStrategy": "dominant",
+    "strokeWidth": 2,
+    "maxPaths": 2000
+  },
+  "reports": [
+    {
+      "name": "synthetic-1000",
+      "width": 1000,
+      "height": 1000,
+      "megapixels": 1,
+      "paletteSize": 8,
+      "components": 4033,
+      "outputPaths": 1951,
+      "outputHash": "b65f6ca3495c4c2dcab5dd13d8aeef9152e37f4e31f1392f33f874b0acd98432",
+      "heapDeltaMB": 65.87296295166016,
+      "stages": {
+        "paletteSeeds": 6.295421000000033,
+        "precomputePixelLabs": 9.712895000000003,
+        "refinePalette": 2.7476030000000264,
+        "labelPixels": 4.357873999999924,
+        "mergeComponentsToBudget": 15.512644000000137,
+        "traceBoundaries": 7.753327000000127
+      },
+      "quantizationMs": 16.818371999999954,
+      "quantizationShare": 0.28442626615932587,
+      "totalColorMs": 59.130867999999964,
+      "totalBwMs": 87.4816209999999,
+      "totalCenterlineMs": 140.47334
+    },
+    {
+      "name": "color-bicycle",
+      "width": 1254,
+      "height": 1254,
+      "megapixels": 1.572516,
+      "paletteSize": 8,
+      "components": 60160,
+      "outputPaths": 2175,
+      "outputHash": "11c3079a43a77481ac0ed69a6a4269d5443b4a687a7263ef6553780b07a4e992",
+      "heapDeltaMB": 82.95263671875,
+      "stages": {
+        "paletteSeeds": 6.094563999999991,
+        "precomputePixelLabs": 26.924778000000515,
+        "refinePalette": 50.119173000000046,
+        "labelPixels": 11.810693999999785,
+        "mergeComponentsToBudget": 81.67780399999992,
+        "traceBoundaries": 13.271625000000313
+      },
+      "quantizationMs": 88.85464500000035,
+      "quantizationShare": 0.3718067694401529,
+      "totalColorMs": 238.9807079999996,
+      "totalBwMs": 181.15875400000004,
+      "totalCenterlineMs": 156.930703
+    },
+    {
+      "name": "realistic-still-life",
+      "width": 1254,
+      "height": 1254,
+      "megapixels": 1.572516,
+      "paletteSize": 8,
+      "components": 61335,
+      "outputPaths": 1896,
+      "outputHash": "ed671eec575177ea0045810e902381d843bd67501402ec248e733f017f7f648b",
+      "heapDeltaMB": 103.14558410644531,
+      "stages": {
+        "paletteSeeds": 10.56550100000095,
+        "precomputePixelLabs": 47.819994999999835,
+        "refinePalette": 96.45106599999963,
+        "labelPixels": 23.032891999999265,
+        "mergeComponentsToBudget": 101.341633,
+        "traceBoundaries": 24.377402000000075
+      },
+      "quantizationMs": 167.30395299999873,
+      "quantizationShare": 0.48110540410314134,
+      "totalColorMs": 347.7490620000008,
+      "totalBwMs": 150.16988499999934,
+      "totalCenterlineMs": 864.1209839999974
+    },
+    {
+      "name": "centerline-mechanism",
+      "width": 1254,
+      "height": 1254,
+      "megapixels": 1.572516,
+      "paletteSize": 8,
+      "components": 31468,
+      "outputPaths": 2014,
+      "outputHash": "ac782404b23652881648e385db61ade3e094e90529ce213a1f787d13917fa5db",
+      "heapDeltaMB": 63.54216766357422,
+      "stages": {
+        "paletteSeeds": 9.223588999997446,
+        "precomputePixelLabs": 14.858165999998164,
+        "refinePalette": 21.267251999997825,
+        "labelPixels": 7.422545000001264,
+        "mergeComponentsToBudget": 51.76852399999916,
+        "traceBoundaries": 12.742059000000154
+      },
+      "quantizationMs": 43.54796299999725,
+      "quantizationShare": 0.32669304719513104,
+      "totalColorMs": 133.2993260000003,
+      "totalBwMs": 60.391470999999,
+      "totalCenterlineMs": 26.877733999997872
+    }
+  ]
+}

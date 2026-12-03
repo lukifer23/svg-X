@@ -1,0 +1,123 @@
+{
+  "baselineCommit": "ef81b07",
+  "node": "v24.19.0",
+  "method": "Two warmups and five alternating trials in one process. Trace only. Exact JSON vector-document equality checked before timing.",
+  "result": [
+    {
+      "case": "translucent-inverted-left",
+      "width": 80,
+      "height": 80,
+      "hashes": {
+        "baseline": "b3f5d2b716bdbfc437b72b1fb66d73a3f9451112c539b73d5b80c65f3121464d",
+        "refactor": "b3f5d2b716bdbfc437b72b1fb66d73a3f9451112c539b73d5b80c65f3121464d"
+      },
+      "samplesMs": {
+        "baseline": [
+          0.5965040000000101,
+          0.8911290000000065,
+          0.9874300000000176,
+          0.8290120000000059,
+          0.4987199999999916
+        ],
+        "refactor": [
+          0.46434499999998025,
+          0.3190009999999859,
+          0.30100699999999847,
+          0.3487570000000062,
+          0.2442399999999907
+        ]
+      },
+      "mediansMs": {
+        "baseline": 0.8290120000000059,
+        "refactor": 0.3190009999999859
+      }
+    },
+    {
+      "case": "color-bicycle.png",
+      "width": 1254,
+      "height": 1254,
+      "hashes": {
+        "baseline": "a280b382801a5ca29122bc3e161f7364bdccd71a154131f3c11f5f995cae9069",
+        "refactor": "a280b382801a5ca29122bc3e161f7364bdccd71a154131f3c11f5f995cae9069"
+      },
+      "samplesMs": {
+        "baseline": [
+          135.17276400000014,
+          135.89002600000003,
+          135.607663,
+          152.682372,
+          147.9175650000002
+        ],
+        "refactor": [
+          129.1749450000002,
+          128.87096099999985,
+          127.37775899999997,
+          127.06915700000013,
+          128.96220300000004
+        ]
+      },
+      "mediansMs": {
+        "baseline": 135.89002600000003,
+        "refactor": 128.87096099999985
+      }
+    },
+    {
+      "case": "realistic-still-life.png",
+      "width": 1254,
+      "height": 1254,
+      "hashes": {
+        "baseline": "bc61dcacb0205bdbc6a3bd12c9f241aad91aa4ab7b7c32904d5b2546852ec51e",
+        "refactor": "bc61dcacb0205bdbc6a3bd12c9f241aad91aa4ab7b7c32904d5b2546852ec51e"
+      },
+      "samplesMs": {
+        "baseline": [
+          140.02707899999996,
+          131.82981599999994,
+          135.4176050000001,
+          130.45264100000077,
+          134.70562299999983
+        ],
+        "refactor": [
+          155.55173799999966,
+          122.94381399999975,
+          124.81206399999974,
+          122.26506600000084,
+          158.27818300000035
+        ]
+      },
+      "mediansMs": {
+        "baseline": 134.70562299999983,
+        "refactor": 124.81206399999974
+      }
+    },
+    {
+      "case": "centerline-mechanism.png",
+      "width": 1254,
+      "height": 1254,
+      "hashes": {
+        "baseline": "eb1a640cd8748ed6dfd31a9ab62351f0b5de75caa2a084fda2f29fc449c7508b",
+        "refactor": "eb1a640cd8748ed6dfd31a9ab62351f0b5de75caa2a084fda2f29fc449c7508b"
+      },
+      "samplesMs": {
+        "baseline": [
+          57.516741000000366,
+          61.67046600000049,
+          65.92244699999992,
+          61.52217700000074,
+          63.833300999999665
+        ],
+        "refactor": [
+          41.29775400000017,
+          40.917357000000266,
+          47.39613300000019,
+          47.13956999999937,
+          47.50321499999973
+        ]
+      },
+      "mediansMs": {
+        "baseline": 61.67046600000049,
+        "refactor": 47.13956999999937
+      }
+    }
+  ]
+}

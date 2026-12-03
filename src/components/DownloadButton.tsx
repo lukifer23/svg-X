@@ -1,39 +1,27 @@
 import { desktopHost } from "../platform/desktop";
 import React, { useState, useEffect, useId, useRef } from "react";
 import { Download, Copy, Check, ChevronDown } from "lucide-react";
-import {
-  serializeDxf,
-  serializeEps,
-  serializePathJson,
-} from "../core/vectorExport";
+import { serializeExport } from "../core/vectorExport";
 import type { ExportFormat, VectorDocument } from "../core/vectorDocument";
 
 interface FormatInfo {
   label: string;
   mime: string;
-  ext: string;
-  generate: (svg: string, document: VectorDocument) => string;
 }
 
 const FORMAT_INFO: Record<ExportFormat, FormatInfo> = {
-  svg: { label: "SVG", mime: "image/svg+xml", ext: "svg", generate: (s) => s },
+  svg: { label: "SVG", mime: "image/svg+xml" },
   eps: {
     label: "EPS",
     mime: "application/postscript",
-    ext: "eps",
-    generate: (_svg, document) => serializeEps(document),
   },
   dxf: {
     label: "DXF",
     mime: "application/dxf",
-    ext: "dxf",
-    generate: (_svg, document) => serializeDxf(document),
   },
   json: {
     label: "JSON Paths",
     mime: "application/json",
-    ext: "json",
-    generate: (_svg, document) => serializePathJson(document),
   },
 };
 
@@ -86,14 +74,17 @@ const DownloadButton: React.FC<DownloadButtonProps> = ({
     saveErrorTimer.current = setTimeout(() => setSaveError(null), 5000);
   };
 
+  const contentFor = (format: ExportFormat) =>
+    format === "svg" ? svg : serializeExport(vectorDocument, format);
+
   const browserDownload = (format: ExportFormat) => {
     const info = FORMAT_INFO[format];
-    const content = info.generate(svg, vectorDocument);
+    const content = contentFor(format);
     const blob = new Blob([content], { type: info.mime });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `${filename}.${info.ext}`;
+    a.download = `${filename}.${format}`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -109,9 +100,9 @@ const DownloadButton: React.FC<DownloadButtonProps> = ({
 
     if (desktopHost.canSave()) {
       try {
-        const content = FORMAT_INFO[format].generate(svg, vectorDocument);
+        const content = contentFor(format);
         await desktopHost.saveExport({
-          defaultName: `${filename}.${FORMAT_INFO[format].ext}`,
+          defaultName: `${filename}.${format}`,
           format,
           content,
         });

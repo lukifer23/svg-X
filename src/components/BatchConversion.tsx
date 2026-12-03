@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { memo, useState, useEffect, useRef, useCallback } from "react";
 import {
   FolderInput,
   FolderOutput,
@@ -19,7 +19,6 @@ import {
   TracingParams,
   getOptimizedFilename,
   processImageBatch,
-  type RawImageInput,
 } from "../utils/imageProcessor";
 import type { ExportFormat } from "../core/vectorDocument";
 import ModalFrame from "./ModalFrame";
@@ -29,17 +28,10 @@ interface BatchConversionProps {
   onClose: () => void;
 }
 
-interface BatchStats {
-  total: number;
-  completed: number;
-  failed: number;
-  skipped: number;
-}
-
 interface ProcessingItem {
   fileId: string;
   fileName: string;
-  status: "pending" | "processing" | "completed" | "failed" | "skipped";
+  status: "pending" | "processing" | "completed" | "failed";
   error?: string;
   outputName?: string;
   retryCount: number;
@@ -57,21 +49,6 @@ interface ResizeOptions {
 interface DirectoryGrant {
   grantId: string;
   displayPath: string;
-}
-
-async function readFileAsPixels(
-  runId: string,
-  fileId: string,
-  resizeOptions: ResizeOptions,
-  highestQuality: boolean,
-): Promise<RawImageInput> {
-  if (!window.electronAPI) throw new Error("Electron API unavailable");
-  return window.electronAPI.readBatchInput({
-    runId,
-    fileId,
-    resize: resizeOptions,
-    highestQuality,
-  });
 }
 
 const ConfirmDialog: React.FC<{
@@ -110,6 +87,68 @@ function formatDuration(ms: number): string {
   return `${m}m ${s}s`;
 }
 
+const BatchItemRow = memo(function BatchItemRow({
+  item,
+}: {
+  item: ProcessingItem;
+}) {
+  return (
+    <div
+      className={`flex justify-between items-center px-3 py-2 text-sm ${
+        item.status === "processing"
+          ? "bg-blue-50"
+          : "bg-white hover:bg-gray-50"
+      }`}
+    >
+      <div className="truncate max-w-xs text-gray-700" title={item.fileName}>
+        {item.fileName}
+        {item.retryCount > 0 && (
+          <span className="ml-1 text-xs text-gray-400">
+            (retry {item.retryCount})
+          </span>
+        )}
+        {item.outputName && (
+          <span
+            className="block truncate text-xs text-gray-600"
+            title={item.outputName}
+          >
+            {item.outputName}
+          </span>
+        )}
+      </div>
+      <div className="flex items-center gap-1 shrink-0 ml-2">
+        {item.status === "pending" && (
+          <span className="text-gray-400 text-xs">Pending</span>
+        )}
+        {item.status === "processing" && (
+          <span className="flex items-center text-blue-600 text-xs gap-1">
+            <Loader2 className="w-3.5 h-3.5 animate-spin" /> Processing
+          </span>
+        )}
+        {item.status === "completed" && (
+          <span className="flex items-center text-green-700 text-xs gap-1">
+            <CheckCircle2 className="w-3.5 h-3.5" /> Done
+          </span>
+        )}
+        {item.status === "failed" && (
+          <span
+            className="flex items-center text-red-600 text-xs gap-1 cursor-help"
+            title={item.error}
+          >
+            <AlertCircle className="w-3.5 h-3.5" />
+            <span>Failed</span>
+            {item.error && (
+              <span className="hidden sm:inline text-red-400 truncate max-w-[120px]">
+                : {item.error}
+              </span>
+            )}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+});
+
 const BatchConversion: React.FC<BatchConversionProps> = ({
   potraceParams,
   onClose,
@@ -120,20 +159,16 @@ const BatchConversion: React.FC<BatchConversionProps> = ({
   const [outputDirectory, setOutputDirectory] = useState<DirectoryGrant | null>(
     null,
   );
-  const [isProcessing, setIsProcessing] = useState(false);
-  const [isCancelling, setIsCancelling] = useState(false);
+  const [phase, setPhase] = useState<"idle" | "processing" | "cancelling">(
+    "idle",
+  );
+  const isProcessing = phase !== "idle";
+  const isCancelling = phase === "cancelling";
   const [isSelectingInput, setIsSelectingInput] = useState(false);
   const [outputFormat, setOutputFormat] = useState<ExportFormat>("svg");
   const [isSavingReport, setIsSavingReport] = useState(false);
   const [savedReport, setSavedReport] = useState<string | null>(null);
   const [processingItems, setProcessingItems] = useState<ProcessingItem[]>([]);
-  const [stats, setStats] = useState<BatchStats>({
-    total: 0,
-    completed: 0,
-    failed: 0,
-    skipped: 0,
-  });
-  const [currentFileIndex, setCurrentFileIndex] = useState<number>(-1);
   const isElectronEnvironment = !!window.electronAPI;
   const [errorMessage, setErrorMessage] = useState<string | null>(() =>
     window.electronAPI
@@ -155,25 +190,17 @@ const BatchConversion: React.FC<BatchConversionProps> = ({
   const [autoOpenOutput, setAutoOpenOutput] = useState(false);
   // ETA tracking
   const [avgMsPerFile, setAvgMsPerFile] = useState<number | null>(null);
-  const [etaMs, setEtaMs] = useState<number | null>(null);
+  const [concurrency, setConcurrency] = useState(1);
 
   const resizeOptionsRef = useRef<ResizeOptions>(resizeOptions);
-  const skipFailedRef = useRef(skipFailed);
   const isCancelled = useRef(false);
   const activeRun = useRef<string | null>(null);
-  const activeAbortControllers = useRef(new Map<number, AbortController>());
-  const processingItemsRef = useRef<ProcessingItem[]>([]);
+  const activeController = useRef<AbortController | null>(null);
   const completedTimes = useRef<number[]>([]);
 
   useEffect(() => {
-    processingItemsRef.current = processingItems;
-  }, [processingItems]);
-  useEffect(() => {
     resizeOptionsRef.current = resizeOptions;
   }, [resizeOptions]);
-  useEffect(() => {
-    skipFailedRef.current = skipFailed;
-  }, [skipFailed]);
   const updateItemAtIndex = useCallback(
     (idx: number, update: Partial<ProcessingItem>) => {
       setProcessingItems((prev) => {
@@ -217,10 +244,8 @@ const BatchConversion: React.FC<BatchConversionProps> = ({
 
       setProcessingItems(items);
       setSavedReport(null);
-      setStats({ total: items.length, completed: 0, failed: 0, skipped: 0 });
       completedTimes.current = [];
       setAvgMsPerFile(null);
-      setEtaMs(null);
     } catch (error) {
       setErrorMessage(
         `Error selecting directory: ${error instanceof Error ? error.message : String(error)}`,
@@ -246,54 +271,56 @@ const BatchConversion: React.FC<BatchConversionProps> = ({
   };
 
   const executeBatch = useCallback(
-    async (items: ProcessingItem[], indices: number[]) => {
+    async (
+      items: ProcessingItem[],
+      indices: number[],
+      controller: AbortController,
+    ) => {
       const electronApi = window.electronAPI;
       if (!electronApi || !inputDirectory || !outputDirectory) return;
       let nextIndex = 0;
-      let halted = false;
-      const concurrency = Math.max(
+      const { signal } = controller;
+      const workerCount = Math.max(
         1,
         Math.min(4, (navigator.hardwareConcurrency || 2) - 1, indices.length),
       );
+      setConcurrency(workerCount);
 
       const worker = async (runId: string) => {
-        while (!isCancelled.current && !halted) {
+        while (!signal.aborted) {
           const queuePosition = nextIndex++;
           if (queuePosition >= indices.length) return;
           const itemIndex = indices[queuePosition];
           const item = items[itemIndex];
           const started = performance.now();
-          const abortController = new AbortController();
-          activeAbortControllers.current.set(itemIndex, abortController);
           updateItemAtIndex(itemIndex, {
             status: "processing",
             error: undefined,
           });
           try {
-            const fileData = await readFileAsPixels(
+            const fileData = await electronApi.readBatchInput({
               runId,
-              item.fileId,
-              resizeOptionsRef.current,
-              potraceParams.highestQuality,
-            );
-            if (abortController.signal.aborted)
-              throw new DOMException("Conversion cancelled", "AbortError");
+              fileId: item.fileId,
+              resize: resizeOptionsRef.current,
+              highestQuality: potraceParams.highestQuality,
+            });
+            signal.throwIfAborted();
             const content = await processImageBatch(
               fileData,
               potraceParams,
-              abortController.signal,
+              signal,
               outputFormat,
             );
-            if (abortController.signal.aborted)
-              throw new DOMException("Conversion cancelled", "AbortError");
+            signal.throwIfAborted();
             const output = await electronApi.writeBatchOutput({
               runId,
               baseName: getOptimizedFilename(item.fileName),
               content,
             });
             const elapsed = performance.now() - started;
-            completedTimes.current.push(elapsed);
-            const recent = completedTimes.current.slice(-8);
+            const recent = completedTimes.current;
+            if (recent.length === 8) recent.shift();
+            recent.push(elapsed);
             const average =
               recent.reduce((sum, value) => sum + value, 0) / recent.length;
             setAvgMsPerFile(average);
@@ -301,20 +328,9 @@ const BatchConversion: React.FC<BatchConversionProps> = ({
               status: "completed",
               outputName: output.name,
             });
-            setStats((previous) => {
-              const completed = previous.completed + 1;
-              const remaining = Math.max(
-                0,
-                previous.total - completed - previous.failed,
-              );
-              setEtaMs(
-                remaining > 0 ? (remaining / concurrency) * average : null,
-              );
-              return { ...previous, completed };
-            });
           } catch (error) {
             if (
-              abortController.signal.aborted ||
+              signal.aborted ||
               (error instanceof DOMException && error.name === "AbortError")
             ) {
               updateItemAtIndex(itemIndex, {
@@ -326,18 +342,10 @@ const BatchConversion: React.FC<BatchConversionProps> = ({
             const message =
               error instanceof Error ? error.message : String(error);
             updateItemAtIndex(itemIndex, { status: "failed", error: message });
-            setStats((previous) => ({
-              ...previous,
-              failed: previous.failed + 1,
-            }));
-            if (!skipFailedRef.current) {
-              halted = true;
-              for (const controller of activeAbortControllers.current.values())
-                controller.abort();
+            if (!skipFailed) {
+              controller.abort();
               await electronApi.cancelBatch(runId).catch(() => undefined);
             }
-          } finally {
-            activeAbortControllers.current.delete(itemIndex);
           }
         }
       };
@@ -350,9 +358,9 @@ const BatchConversion: React.FC<BatchConversionProps> = ({
         });
         activeRun.current = runId;
         try {
-          if (!isCancelled.current)
+          if (!signal.aborted)
             await Promise.all(
-              Array.from({ length: concurrency }, () => worker(runId)),
+              Array.from({ length: workerCount }, () => worker(runId)),
             );
         } finally {
           await electronApi.finishBatch(runId);
@@ -361,10 +369,8 @@ const BatchConversion: React.FC<BatchConversionProps> = ({
         setErrorMessage(error instanceof Error ? error.message : String(error));
       } finally {
         activeRun.current = null;
-        setIsProcessing(false);
-        setIsCancelling(false);
-        setEtaMs(null);
-        setCurrentFileIndex(-1);
+        activeController.current = null;
+        setPhase("idle");
       }
     },
     [
@@ -372,6 +378,7 @@ const BatchConversion: React.FC<BatchConversionProps> = ({
       outputDirectory,
       outputFormat,
       potraceParams,
+      skipFailed,
       updateItemAtIndex,
     ],
   );
@@ -395,44 +402,38 @@ const BatchConversion: React.FC<BatchConversionProps> = ({
     );
     setConfirm(null);
     if (!confirmed) return;
-    setSavedReport(null);
-    isCancelled.current = false;
-    completedTimes.current = [];
-    setAvgMsPerFile(null);
-    setEtaMs(null);
     if (resuming) {
-      setIsProcessing(true);
-      setCurrentFileIndex(pendingIndices[0]);
-      void executeBatch(processingItems, pendingIndices);
+      startRun(processingItems, pendingIndices);
       return;
     }
-    setStats({
-      total: processingItems.length,
-      completed: 0,
-      failed: 0,
-      skipped: 0,
-    });
     const resetItems = processingItems.map((item) => ({
       ...item,
       status: "pending" as const,
       error: undefined,
       outputName: undefined,
     }));
-    processingItemsRef.current = resetItems;
-    setProcessingItems(resetItems);
-    setIsProcessing(true);
-    setCurrentFileIndex(0);
-    void executeBatch(
+    startRun(
       resetItems,
       resetItems.map((_item, index) => index),
     );
   };
 
+  const startRun = (items: ProcessingItem[], indices: number[]) => {
+    isCancelled.current = false;
+    completedTimes.current = [];
+    setAvgMsPerFile(null);
+    setSavedReport(null);
+    setProcessingItems(items);
+    setPhase("processing");
+    const controller = new AbortController();
+    activeController.current = controller;
+    void executeBatch(items, indices, controller);
+  };
+
   const cancelProcessing = useCallback(() => {
     isCancelled.current = true;
-    setIsCancelling(true);
-    for (const controller of activeAbortControllers.current.values())
-      controller.abort();
+    setPhase("cancelling");
+    activeController.current?.abort();
     if (activeRun.current)
       void window.electronAPI
         ?.cancelBatch(activeRun.current)
@@ -443,33 +444,20 @@ const BatchConversion: React.FC<BatchConversionProps> = ({
         );
   }, []);
 
-  const retryFailed = useCallback(() => {
-    const failedIndices = processingItemsRef.current
-      .map((item, index) => (item.status === "failed" ? index : -1))
-      .filter((index) => index >= 0);
-    if (failedIndices.length === 0) return;
-    isCancelled.current = false;
-    completedTimes.current = [];
-    setAvgMsPerFile(null);
-    setEtaMs(null);
-    const retryItems = processingItemsRef.current.map((item, index) =>
-      failedIndices.includes(index)
-        ? {
-            ...item,
-            status: "pending" as const,
-            error: undefined,
-            retryCount: item.retryCount + 1,
-          }
-        : item,
-    );
-    processingItemsRef.current = retryItems;
-    setProcessingItems(retryItems);
-    setSavedReport(null);
-    setStats((previous) => ({ ...previous, failed: 0 }));
-    setIsProcessing(true);
-    setCurrentFileIndex(failedIndices[0]);
-    void executeBatch(retryItems, failedIndices);
-  }, [executeBatch]);
+  const retryFailed = () => {
+    const indices: number[] = [];
+    const items = processingItems.map((item, index) => {
+      if (item.status !== "failed") return item;
+      indices.push(index);
+      return {
+        ...item,
+        status: "pending" as const,
+        error: undefined,
+        retryCount: item.retryCount + 1,
+      };
+    });
+    if (indices.length) startRun(items, indices);
+  };
 
   const openOutputDirectory = useCallback(async () => {
     if (!outputDirectory || !window.electronAPI?.openGrantedDirectory) return;
@@ -487,31 +475,35 @@ const BatchConversion: React.FC<BatchConversionProps> = ({
       prevIsProcessing.current &&
       !isProcessing &&
       autoOpenOutput &&
-      !isCancelled.current &&
-      currentFileIndex === -1
+      !isCancelled.current
     ) {
       openOutputDirectory();
     }
     prevIsProcessing.current = isProcessing;
-  }, [isProcessing, autoOpenOutput, currentFileIndex, openOutputDirectory]);
+  }, [isProcessing, autoOpenOutput, openOutputDirectory]);
 
-  const percentage =
-    stats.total > 0
-      ? Math.round(
-          ((stats.completed + stats.failed + stats.skipped) / stats.total) *
-            100,
-        )
-      : 0;
-
-  const batchDone =
-    !isProcessing &&
-    currentFileIndex === -1 &&
-    stats.total > 0 &&
-    stats.completed + stats.failed + stats.skipped === stats.total;
-  const failures = processingItems.filter((item) => item.status === "failed");
-  const hasFailed = failures.length > 0;
+  const total = processingItems.length;
+  const failures: ProcessingItem[] = [];
+  let completed = 0;
+  let currentlyProcessing: ProcessingItem | undefined;
+  for (const item of processingItems) {
+    if (item.status === "completed") completed += 1;
+    if (item.status === "failed") failures.push(item);
+    if (item.status === "processing") currentlyProcessing ??= item;
+  }
+  const failed = failures.length;
+  const hasFailed = failed > 0;
+  const remaining = total - completed - failed;
+  const percentage = total
+    ? Math.round(((completed + failed) / total) * 100)
+    : 0;
+  const batchDone = !isProcessing && total > 0 && remaining === 0;
+  const etaMs =
+    isProcessing && avgMsPerFile && remaining
+      ? (remaining / concurrency) * avgMsPerFile
+      : null;
   const formatLocked =
-    isProcessing || hasFailed || (!batchDone && stats.completed > 0);
+    isProcessing || hasFailed || (!batchDone && completed > 0);
   const saveFailureReport = async () => {
     const electronApi = window.electronAPI;
     if (!electronApi || !outputDirectory || !hasFailed || isSavingReport)
@@ -545,14 +537,6 @@ const BatchConversion: React.FC<BatchConversionProps> = ({
       setIsSavingReport(false);
     }
   };
-  const currentlyProcessing = isProcessing
-    ? processingItems.find((i) => i.status === "processing")
-    : null;
-  const remaining = Math.max(
-    0,
-    stats.total - stats.completed - stats.failed - stats.skipped,
-  );
-
   const settingsSummary = [
     potraceParams.mode === "color"
       ? `Color (${potraceParams.colorSteps} steps, ${potraceParams.fillStrategy})`
@@ -831,7 +815,7 @@ const BatchConversion: React.FC<BatchConversionProps> = ({
               <div className="p-3 bg-gray-50 border-b">
                 <div className="flex justify-between items-baseline mb-2">
                   <div className="font-medium text-sm">
-                    {stats.total} file{stats.total !== 1 ? "s" : ""}
+                    {total} file{total !== 1 ? "s" : ""}
                     {currentlyProcessing && (
                       <span
                         className="ml-2 text-xs text-blue-600 font-normal truncate max-w-[160px]"
@@ -858,23 +842,13 @@ const BatchConversion: React.FC<BatchConversionProps> = ({
                   <span>
                     Done:{" "}
                     <span className="text-green-700 font-medium">
-                      {stats.completed}
+                      {completed}
                     </span>
                   </span>
                   <span>
                     Failed:{" "}
-                    <span className="text-red-600 font-medium">
-                      {stats.failed}
-                    </span>
+                    <span className="text-red-600 font-medium">{failed}</span>
                   </span>
-                  {stats.skipped > 0 && (
-                    <span>
-                      Skipped:{" "}
-                      <span className="text-amber-600 font-medium">
-                        {stats.skipped}
-                      </span>
-                    </span>
-                  )}
                   <span>
                     Remaining:{" "}
                     <span className="text-blue-600 font-medium">
@@ -891,72 +865,7 @@ const BatchConversion: React.FC<BatchConversionProps> = ({
 
               <div className="max-h-60 overflow-y-auto divide-y divide-gray-100">
                 {processingItems.map((item) => (
-                  <div
-                    key={item.fileId}
-                    className={`flex justify-between items-center px-3 py-2 text-sm ${
-                      item.status === "processing"
-                        ? "bg-blue-50"
-                        : "bg-white hover:bg-gray-50"
-                    }`}
-                  >
-                    <div
-                      className="truncate max-w-xs text-gray-700"
-                      title={item.fileName}
-                    >
-                      {item.fileName}
-                      {item.retryCount > 0 && (
-                        <span className="ml-1 text-xs text-gray-400">
-                          (retry {item.retryCount})
-                        </span>
-                      )}
-                      {item.outputName && (
-                        <span
-                          className="block truncate text-xs text-gray-600"
-                          title={item.outputName}
-                        >
-                          {item.outputName}
-                        </span>
-                      )}
-                    </div>
-                    <div className="flex items-center gap-1 shrink-0 ml-2">
-                      {item.status === "pending" && (
-                        <span className="text-gray-400 text-xs">Pending</span>
-                      )}
-                      {item.status === "processing" && (
-                        <span className="flex items-center text-blue-600 text-xs gap-1">
-                          <Loader2 className="w-3.5 h-3.5 animate-spin" />{" "}
-                          Processing
-                        </span>
-                      )}
-                      {item.status === "completed" && (
-                        <span className="flex items-center text-green-700 text-xs gap-1">
-                          <CheckCircle2 className="w-3.5 h-3.5" /> Done
-                        </span>
-                      )}
-                      {item.status === "skipped" && (
-                        <span
-                          className="flex items-center text-amber-600 text-xs gap-1 cursor-help"
-                          title={item.error}
-                        >
-                          <SkipForward className="w-3.5 h-3.5" /> Skipped
-                        </span>
-                      )}
-                      {item.status === "failed" && (
-                        <span
-                          className="flex items-center text-red-600 text-xs gap-1 cursor-help"
-                          title={item.error}
-                        >
-                          <AlertCircle className="w-3.5 h-3.5" />
-                          <span>Failed</span>
-                          {item.error && (
-                            <span className="hidden sm:inline text-red-400 truncate max-w-[120px]">
-                              : {item.error}
-                            </span>
-                          )}
-                        </span>
-                      )}
-                    </div>
-                  </div>
+                  <BatchItemRow key={item.fileId} item={item} />
                 ))}
               </div>
             </div>
@@ -993,11 +902,11 @@ const BatchConversion: React.FC<BatchConversionProps> = ({
                 disabled={isSelectingInput || isSavingReport}
                 className="btn btn-secondary flex items-center gap-2"
               >
-                <RotateCw className="w-4 h-4" /> Retry Failed ({stats.failed})
+                <RotateCw className="w-4 h-4" /> Retry Failed ({failed})
               </button>
             )}
 
-            {(batchDone || (!isProcessing && stats.completed > 0)) &&
+            {(batchDone || (!isProcessing && completed > 0)) &&
               outputDirectory &&
               typeof window.electronAPI?.openGrantedDirectory ===
                 "function" && (
@@ -1032,7 +941,7 @@ const BatchConversion: React.FC<BatchConversionProps> = ({
               >
                 <Play className="w-4 h-4" />{" "}
                 {processingItems.some((item) => item.status === "pending") &&
-                stats.completed + stats.failed > 0
+                completed + failed > 0
                   ? "Resume Pending Files"
                   : "Start Batch Processing"}
               </button>

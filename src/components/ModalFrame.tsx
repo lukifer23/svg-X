@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useRef, type ReactNode } from "react";
 
 interface ModalFrameProps {
   label: string;
@@ -19,6 +19,7 @@ export default function ModalFrame({
   children,
 }: ModalFrameProps) {
   const panelRef = useRef<HTMLDivElement>(null);
+  const close = useEffectEvent(onClose);
 
   useEffect(() => {
     const previous =
@@ -30,11 +31,20 @@ export default function ModalFrame({
         panelRef.current?.querySelectorAll<HTMLElement>(focusableSelector) ??
           [],
       );
-    focusable()[0]?.focus();
+    const initialFocus = panelRef.current?.querySelector<HTMLElement>(
+      "[data-initial-focus]",
+    );
+    (initialFocus ?? focusable()[0])?.focus();
     const keydown = (event: KeyboardEvent) => {
+      const activeDialog = document.activeElement?.closest('[role="dialog"]');
+      if (
+        event.defaultPrevented ||
+        (activeDialog && activeDialog !== panelRef.current)
+      )
+        return;
       if (event.key === "Escape") {
         event.preventDefault();
-        onClose();
+        close();
         return;
       }
       if (event.key !== "Tab") return;
@@ -55,7 +65,7 @@ export default function ModalFrame({
       document.removeEventListener("keydown", keydown);
       previous?.focus();
     };
-  }, [onClose]);
+  }, []);
 
   return (
     <div

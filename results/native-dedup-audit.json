@@ -1,0 +1,239 @@
+{
+  "baselineCommit": "ef81b07",
+  "cpu": "AMD Ryzen 5 7535HS",
+  "platform": "Linux x86_64",
+  "input": "tests/fixtures/review/color-bicycle.png",
+  "method": "Five paired fresh processes per mode with alternating baseline/refactor order. Default CLI settings on the Qt offscreen platform. Includes decode, preview render, export, and process startup. The operating system reports peak process RSS.",
+  "modes": {
+    "bw": {
+      "baseline": {
+        "medianSeconds": 2.850223518034909,
+        "medianPeakRssKiB": 248572,
+        "samples": [
+          {
+            "seconds": 2.839031759009231,
+            "peakRssKiB": 248536,
+            "sha256": "13b41ef6c9e0e67b435f1165214837b31d650e6aae87213a43effc2903e50202",
+            "stagesMs": {
+              "cache": 17,
+              "svg": 20,
+              "trace": 1766
+            }
+          },
+          {
+            "seconds": 2.7991177100338973,
+            "peakRssKiB": 248572,
+            "sha256": "13b41ef6c9e0e67b435f1165214837b31d650e6aae87213a43effc2903e50202",
+            "stagesMs": {
+              "cache": 16,
+              "svg": 21,
+              "trace": 1745
+            }
+          },
+          {
+            "seconds": 2.850223518034909,
+            "peakRssKiB": 248316,
+            "sha256": "13b41ef6c9e0e67b435f1165214837b31d650e6aae87213a43effc2903e50202",
+            "stagesMs": {
+              "cache": 17,
+              "svg": 22,
+              "trace": 1743
+            }
+          },
+          {
+            "seconds": 2.8593609380186535,
+            "peakRssKiB": 248584,
+            "sha256": "13b41ef6c9e0e67b435f1165214837b31d650e6aae87213a43effc2903e50202",
+            "stagesMs": {
+              "cache": 17,
+              "svg": 20,
+              "trace": 1788
+            }
+          },
+          {
+            "seconds": 2.8505200300132856,
+            "peakRssKiB": 248916,
+            "sha256": "13b41ef6c9e0e67b435f1165214837b31d650e6aae87213a43effc2903e50202",
+            "stagesMs": {
+              "cache": 17,
+              "svg": 20,
+              "trace": 1772
+            }
+          }
+        ]
+      },
+      "refactor": {
+        "medianSeconds": 2.8398524249787442,
+        "medianPeakRssKiB": 248992,
+        "samples": [
+          {
+            "seconds": 2.8399869040003978,
+            "peakRssKiB": 248960,
+            "sha256": "13b41ef6c9e0e67b435f1165214837b31d650e6aae87213a43effc2903e50202",
+            "stagesMs": {
+              "cache": 18,
+              "svg": 28,
+              "trace": 1772
+            }
+          },
+          {
+            "seconds": 2.839937456010375,
+            "peakRssKiB": 249320,
+            "sha256": "13b41ef6c9e0e67b435f1165214837b31d650e6aae87213a43effc2903e50202",
+            "stagesMs": {
+              "cache": 17,
+              "svg": 26,
+              "trace": 1768
+            }
+          },
+          {
+            "seconds": 2.8398524249787442,
+            "peakRssKiB": 248848,
+            "sha256": "13b41ef6c9e0e67b435f1165214837b31d650e6aae87213a43effc2903e50202",
+            "stagesMs": {
+              "cache": 17,
+              "svg": 26,
+              "trace": 1762
+            }
+          },
+          {
+            "seconds": 2.8189369959873147,
+            "peakRssKiB": 249084,
+            "sha256": "13b41ef6c9e0e67b435f1165214837b31d650e6aae87213a43effc2903e50202",
+            "stagesMs": {
+              "cache": 18,
+              "svg": 26,
+              "trace": 1757
+            }
+          },
+          {
+            "seconds": 2.81890121800825,
+            "peakRssKiB": 248992,
+            "sha256": "13b41ef6c9e0e67b435f1165214837b31d650e6aae87213a43effc2903e50202",
+            "stagesMs": {
+              "cache": 18,
+              "svg": 26,
+              "trace": 1744
+            }
+          }
+        ]
+      },
+      "byteIdentical": true
+    },
+    "color": {
+      "baseline": {
+        "medianSeconds": 4.911526265961584,
+        "medianPeakRssKiB": 155992,
+        "samples": [
+          {
+            "seconds": 4.882784290006384,
+            "peakRssKiB": 155876,
+            "sha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c",
+            "stagesMs": {
+              "cache": 164,
+              "svg": 296,
+              "trace": 4246
+            }
+          },
+          {
+            "seconds": 4.912184032029472,
+            "peakRssKiB": 155708,
+            "sha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c",
+            "stagesMs": {
+              "cache": 165,
+              "svg": 298,
+              "trace": 4270
+            }
+          },
+          {
+            "seconds": 4.88156764395535,
+            "peakRssKiB": 155992,
+            "sha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c",
+            "stagesMs": {
+              "cache": 166,
+              "svg": 312,
+              "trace": 4222
+            }
+          },
+          {
+            "seconds": 4.922634842980187,
+            "peakRssKiB": 156572,
+            "sha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c",
+            "stagesMs": {
+              "cache": 166,
+              "svg": 304,
+              "trace": 4265
+            }
+          },
+          {
+            "seconds": 4.911526265961584,
+            "peakRssKiB": 156624,
+            "sha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c",
+            "stagesMs": {
+              "cache": 164,
+              "svg": 301,
+              "trace": 4266
+            }
+          }
+        ]
+      },
+      "refactor": {
+        "medianSeconds": 4.853698287974112,
+        "medianPeakRssKiB": 155228,
+        "samples": [
+          {
+            "seconds": 4.873263004992623,
+            "peakRssKiB": 155228,
+            "sha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c",
+            "stagesMs": {
+              "cache": 166,
+              "svg": 292,
+              "trace": 4235
+            }
+          },
+          {
+            "seconds": 4.900649652001448,
+            "peakRssKiB": 155388,
+            "sha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c",
+            "stagesMs": {
+              "cache": 166,
+              "svg": 301,
+              "trace": 4257
+            }
+          },
+          {
+            "seconds": 4.83140835899394,
+            "peakRssKiB": 155072,
+            "sha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c",
+            "stagesMs": {
+              "cache": 169,
+              "svg": 304,
+              "trace": 4181
+            }
+          },
+          {
+            "seconds": 4.853698287974112,
+            "peakRssKiB": 155068,
+            "sha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c",
+            "stagesMs": {
+              "cache": 163,
+              "svg": 299,
+              "trace": 4204
+            }
+          },
+          {
+            "seconds": 4.7932195870089345,
+            "peakRssKiB": 155568,
+            "sha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c",
+            "stagesMs": {
+              "cache": 165,
+              "svg": 291,
+              "trace": 4157
+            }
+          }
+        ]
+      },
+      "byteIdentical": true
+    }
+  }
+}
