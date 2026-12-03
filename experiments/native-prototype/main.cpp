@@ -1015,6 +1015,14 @@ int main(int argc, char **argv) {
         engine.load(QUrl("qrc:/Main.qml"));
         if (engine.rootObjects().isEmpty()) return failUi("load the window");
         QObject *root = engine.rootObjects().first();
+        auto *window = qobject_cast<QQuickWindow *>(root);
+        QElapsedTimer exposure;
+        exposure.start();
+        while (window && !window->isExposed() && exposure.elapsed() < 5000) {
+            QCoreApplication::processEvents();
+            QThread::msleep(5);
+        }
+        if (!window || !window->isExposed()) return failUi("expose the window");
         const auto settle = [] {
             QElapsedTimer timer; timer.start();
             while (timer.elapsed() < 350) { QCoreApplication::processEvents(); QThread::msleep(5); }
@@ -1023,14 +1031,18 @@ int main(int argc, char **argv) {
             const QString folder = qEnvironmentVariable("SVGX_UI_SCREENSHOT_DIR");
             if (folder.isEmpty()) return true;
             settle();
-            auto *window = qobject_cast<QQuickWindow *>(root);
-            return window && window->grabWindow().save(QDir(folder).filePath(QString::fromLatin1(fileName)));
+            return window->grabWindow().save(QDir(folder).filePath(QString::fromLatin1(fileName)));
         };
         QObject *dialog = root->findChild<QObject *>("settingsDialog");
         QObject *threshold = root->findChild<QObject *>("thresholdControl");
         if (!dialog || !threshold || !QMetaObject::invokeMethod(dialog, "open")) return failUi("open settings");
         settle();
-        if (threshold->property("value").toInt() != 128) return failUi("read default threshold");
+        if (threshold->property("value").toInt() != 128) {
+            QTextStream(stderr) << "Threshold control: " << threshold->property("value").toInt()
+                                << ". Backend threshold: " << backend.settings().value("threshold").toInt()
+                                << ". Dialog visible: " << dialog->property("visible").toBool() << Qt::endl;
+            return failUi("read default threshold");
+        }
         if (!dialog->property("visible").toBool() || !threshold->setProperty("value", 77)) return failUi("edit settings");
         if (!QMetaObject::invokeMethod(dialog, "applied")) return failUi("apply settings");
         settle();
@@ -1041,8 +1053,7 @@ int main(int argc, char **argv) {
         if (!batch->property("visible").toBool()) return failUi("show batch");
         if (!capture("02-batch-after.png")) return failUi("capture the batch dialog");
         if (!qEnvironmentVariableIsEmpty("SVGX_UI_SCREENSHOT")) {
-            auto *window = qobject_cast<QQuickWindow *>(root);
-            if (!window || !window->grabWindow().save(qEnvironmentVariable("SVGX_UI_SCREENSHOT"))) return failUi("save the requested window screenshot");
+            if (!window->grabWindow().save(qEnvironmentVariable("SVGX_UI_SCREENSHOT"))) return failUi("save the requested window screenshot");
         }
         if (!QMetaObject::invokeMethod(batch, "close")) return failUi("close batch");
         const QString input = config.filePath("input"), output = config.filePath("output");

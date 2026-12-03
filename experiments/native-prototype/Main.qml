@@ -114,7 +114,7 @@ ApplicationWindow {
         property url inputFolder
         property url outputFolder
         property string validationError: ""
-        onOpened: {
+        onAboutToShow: {
             validationError = ""
             batchMode.currentIndex = ["bw", "color", "centerline"].indexOf(selectedMode)
             batchFormat.currentIndex = ["svg", "eps", "dxf", "json"].indexOf(selectedFormat)
@@ -181,7 +181,7 @@ ApplicationWindow {
         anchors.centerIn: parent; width: Math.min(parent.width - 48, 560); height: Math.min(parent.height - 48, 700)
         background: Rectangle { implicitWidth: 560; implicitHeight: 700; color: "white"; radius: 12; border.color: "#d9dfec" }
         standardButtons: Dialog.Apply | Dialog.Cancel
-        onOpened: {
+        onAboutToShow: {
             const s = backend.settings
             threshold.value = s.threshold; speckles.value = s.turdSize; palette.value = s.colorSteps; paths.value = s.maxPaths
             alpha.text = String(s.alphaMax); tolerance.text = String(s.optTolerance); stroke.text = String(s.strokeWidth)
