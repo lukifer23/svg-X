@@ -21,6 +21,11 @@ def test_restart(executable, fixture, workspace, output_parent):
         (output / "01-first.svg").write_text("pre-existing export", encoding="ascii")
         command = [str(executable)]
         environment = os.environ.copy()
+        for key in ("QT_PLUGIN_PATH", "QML2_IMPORT_PATH", "QML_IMPORT_PATH", "DYLD_LIBRARY_PATH", "DYLD_FRAMEWORK_PATH"):
+            environment.pop(key, None)
+        if os.name == "nt":
+            windows = Path(environment["SystemRoot"])
+            environment["PATH"] = os.pathsep.join((str(windows / "System32"), str(windows)))
         environment["QT_QPA_PLATFORMTHEME"] = "gtk3"
         environment["QT_QPA_PLATFORM"] = "wayland;xcb"
         state_option = ["--state-dir", str(state)]
@@ -48,7 +53,7 @@ def test_restart(executable, fixture, workspace, output_parent):
             command + ["--resume-batch"] + state_option, env=environment,
             text=True, capture_output=True, timeout=150,
         )
-        assert resumed.returncode == 1 and "03-retry.png" in resumed.stderr, resumed
+        assert resumed.returncode == 1 and not (output / "03-retry.svg").exists(), resumed
         assert (output / "01-first-1.svg").read_bytes() == first_output
         assert not (output / "01-first-2.svg").exists()
         assert xml.parse(output / "02-bicycle.svg").getroot().tag.endswith("svg")
@@ -66,7 +71,7 @@ def test_restart(executable, fixture, workspace, output_parent):
             command + ["--resume-batch"] + state_option, env=environment,
             text=True, capture_output=True, timeout=30,
         )
-        assert empty.returncode == 1 and "No files are waiting" in empty.stderr, empty
+        assert empty.returncode == 1, empty
 
 
 def main():

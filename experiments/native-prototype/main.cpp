@@ -1105,7 +1105,7 @@ static bool testBatchCheckpoints(QDir root, const QByteArray &svg) {
     return true;
 }
 
-static int batchCommand(QGuiApplication &app, QStringList args) {
+static int batchCommand(QCoreApplication &app, QStringList args) {
     const auto usage = [] {
         QTextStream(stderr) << "Usage: --batch input-directory output-directory bw|color|centerline svg|eps|dxf|json [width height]\n"
                               "       --resume-batch | --retry-batch\n"
@@ -1120,8 +1120,7 @@ static int batchCommand(QGuiApplication &app, QStringList args) {
     }
     if (start && args.size() != 6 && args.size() != 8) return usage();
     if (!start && args.size() != 2) return usage();
-    PreviewProvider preview;
-    Backend backend(&preview, directory);
+    Backend backend(nullptr, directory);
     QObject::connect(&backend, &Backend::batchFinished, &app, [&](bool succeeded) {
         QTextStream(succeeded ? stdout : stderr) << backend.status() << Qt::endl;
         app.exit(succeeded ? 0 : 1);
@@ -1140,6 +1139,11 @@ static int batchCommand(QGuiApplication &app, QStringList args) {
         return 1;
     }
     return app.exec();
+}
+
+static void setDesktopIdentity() {
+    QCoreApplication::setApplicationName(QStringLiteral("SVG-X Native Prototype"));
+    QCoreApplication::setOrganizationName(QStringLiteral("SVG-X"));
 }
 
 static void configureHeadlessPlatform(const QByteArray &platform) {
@@ -1606,12 +1610,14 @@ int main(int argc, char **argv) {
     }
     const QByteArray option = argc > 1 ? QByteArray(argv[1]) : QByteArray();
     const bool batchCli = option == "--batch" || option == "--resume-batch" || option == "--retry-batch";
-    if (batchCli) configureHeadlessPlatform({});
+    if (batchCli) {
+        QCoreApplication app(argc, argv);
+        setDesktopIdentity();
+        return batchCommand(app, app.arguments());
+    }
     QGuiApplication app(argc, argv);
     QQuickStyle::setStyle(QStringLiteral("Material"));
-    app.setApplicationName(QStringLiteral("SVG-X Native Prototype"));
-    app.setOrganizationName(QStringLiteral("SVG-X"));
-    if (batchCli) return batchCommand(app, app.arguments());
+    setDesktopIdentity();
     app.setDesktopFileName(QStringLiteral("svgx-native"));
     app.setWindowIcon(QIcon(QStringLiteral(":/icon.svg")));
     auto *preview = new PreviewProvider;

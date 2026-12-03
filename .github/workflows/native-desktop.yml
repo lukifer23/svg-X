@@ -97,7 +97,6 @@ jobs:
           "$SVGX_NATIVE_EXECUTABLE" --self-test tests/fixtures/review/color-bicycle.png
           "$SVGX_NATIVE_EXECUTABLE" --ui-test
           python3 experiments/native-prototype/test-lan.py
-          python3 experiments/native-prototype/test-batch-restart.py "$SVGX_NATIVE_EXECUTABLE" tests/fixtures/review/color-bicycle.png
       - name: Test macOS
         if: runner.os == 'macOS'
         shell: bash
@@ -109,7 +108,6 @@ jobs:
           "$SVGX_NATIVE_EXECUTABLE" --self-test tests/fixtures/review/color-bicycle.png
           "$SVGX_NATIVE_EXECUTABLE" --ui-test
           python3 experiments/native-prototype/test-lan.py
-          python3 experiments/native-prototype/test-batch-restart.py "$SVGX_NATIVE_EXECUTABLE" tests/fixtures/review/color-bicycle.png
       - name: Test Windows
         if: runner.os == 'Windows'
         shell: pwsh
@@ -126,13 +124,12 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python experiments/native-prototype/test-lan.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python experiments/native-prototype/test-batch-restart.py "$env:SVGX_NATIVE_EXECUTABLE" tests/fixtures/review/color-bicycle.png
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Exercise macOS Qt deployment
         if: runner.os == 'macOS'
         shell: bash
         run: |
           experiments/native-prototype/packaging/package-macos.sh
+          python3 experiments/native-prototype/test-batch-restart.py "experiments/native-prototype/build/package-macos/SVG-X Native Development.app/Contents/MacOS/svgx-native-prototype" tests/fixtures/review/color-bicycle.png
       - name: Stage Linux package and test staged binary
         if: runner.os == 'Linux'
         shell: bash
@@ -142,6 +139,7 @@ jobs:
           tar -xzf experiments/native-prototype/build/package-linux/svgx-native-stage.tar.gz -C experiments/native-prototype/build/package-linux/extracted
           experiments/native-prototype/build/package-linux/extracted/usr/bin/svgx-native-prototype --ui-test
           experiments/native-prototype/build/package-linux/extracted/usr/bin/svgx-native-prototype --self-test tests/fixtures/review/color-bicycle.png
+          python3 experiments/native-prototype/test-batch-restart.py experiments/native-prototype/build/package-linux/extracted/usr/bin/svgx-native-prototype tests/fixtures/review/color-bicycle.png
       - name: Build Windows GUI executable
         if: runner.os == 'Windows'
         shell: cmd
@@ -159,6 +157,8 @@ jobs:
         shell: pwsh
         run: |
           ./experiments/native-prototype/packaging/package-windows.ps1
+          python experiments/native-prototype/test-batch-restart.py "experiments/native-prototype/build/package-windows/SVG-X Native Development/svgx-native-prototype.exe" tests/fixtures/review/color-bicycle.png
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Upload development packages
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:

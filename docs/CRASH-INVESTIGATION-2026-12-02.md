@@ -150,9 +150,11 @@ or macOS packaging and does not attribute the recorded crashes to those advisori
 A Qt batch CLI benchmark reproduced a SIGABRT before the queue or conversion
 engine started. The core reached `QGuiApplicationPrivate::createPlatformIntegration`.
 The command inherited the desktop's `QT_QPA_PLATFORM=wayland;xcb` in a process
-with no display access. Batch CLI commands now select offscreen directly and
-clear the desktop-only theme. The regression starts the real batch process
-with both desktop variables present and checks restart and retry.
+with no display access. Batch CLI commands now create a Qt core application
+and never initialize a display platform. The packaged regression starts the
+real batch process with both desktop variables present and checks restart
+and retry. The development GUI smoke tests still exercise the target
+window system.
 
 An Electron shutdown test also reproduced a separate startup hang. The
 unfixed Linux package hung in eight of eight Wayland runs when sent SIGTERM

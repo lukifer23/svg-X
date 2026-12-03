@@ -278,3 +278,8 @@ startup, decode, resize, conversion, filesystem publication, and checkpoints.
 Every SVG parsed and contained paths. All output hashes matched across trials
 within each mode. The runs measure serial execution on one Linux host.
 [Photo inputs, timings, and output hashes](../results/native-batch-recovery-photos.json).
+
+A separate instrumented build read Linux's process high-water mark after
+contour discovery, tracing, and SVGO. The still-life input raised the batch
+high-water mark from about 350 MiB before optimization to about 880 MiB
+during SVGO. This locates the high-water mark in the optimizer stage.

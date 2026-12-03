@@ -14,7 +14,7 @@ Run `./experiments/native-prototype/check.sh` after installing the prerequisites
 
 The [December review](SVGX-END-TO-END-AUDIT.md) links before-and-after output hashes, native resource usage, browser preview timings, and real scan measurements. The native CI matrix runs development builds and staging scripts for Linux, Windows, and macOS. Treat installer, codec, and accessibility checks as target-platform acceptance work.
 
-The native matrix also runs `test-batch-restart.py` with the built executable
+The native matrix also runs `test-batch-restart.py` with the deployed executable
 and `tests/fixtures/review/color-bicycle.png`. It kills a real color batch,
 then starts new app processes to resume pending work and retry a repaired
 input. The native self-test separately checks both sides of the exclusive
