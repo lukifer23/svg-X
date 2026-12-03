@@ -270,10 +270,10 @@ Two fresh-process Linux trials per mode processed the same four real images
 at an explicit 1,800-pixel aspect-preserving resize. The measurement includes
 startup, decode, resize, conversion, filesystem publication, and checkpoints.
 
-| Mode | Four-file wall time | Peak process RSS |
-| --- | ---: | ---: |
-| B&W | 18.44–18.83 s | 881.1–881.5 MiB |
-| Color | 57.40–57.49 s | 265.6–266.0 MiB |
+| Mode  | Four-file wall time | Peak process RSS |
+| ----- | ------------------: | ---------------: |
+| B&W   |       18.44–18.83 s |  881.1–881.5 MiB |
+| Color |       57.40–57.49 s |  265.6–266.0 MiB |
 
 Every SVG parsed and contained paths. All output hashes matched across trials
 within each mode. The runs measure serial execution on one Linux host.
