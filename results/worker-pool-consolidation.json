@@ -318,5 +318,83 @@
   "transferFailureReproduction": {
     "baseline": "DataCloneError, next conversion stalled",
     "candidate": "DataCloneError, next conversion completed"
+  },
+  "hostedComparisons": {
+    "Linux": {
+      "order": "baseline-first",
+      "workflowRun": 47024600122,
+      "matchingPreviewSvgAndRasterCases": 16,
+      "measurements": {
+        "baseline": {
+          "warmPreviewMedianMs": 505.8,
+          "batchSequentialMs": 116.3,
+          "batchPooledMs": 76.4,
+          "batchSpeedup": 1.52
+        },
+        "candidate": {
+          "warmPreviewMedianMs": 487.65,
+          "batchSequentialMs": 117.0,
+          "batchPooledMs": 75.3,
+          "batchSpeedup": 1.55
+        }
+      }
+    },
+    "Windows": {
+      "order": "baseline-first",
+      "workflowRun": 47024600122,
+      "matchingPreviewSvgAndRasterCases": 16,
+      "measurements": {
+        "baseline": {
+          "warmPreviewMedianMs": 629.25,
+          "batchSequentialMs": 127.7,
+          "batchPooledMs": 75.3,
+          "batchSpeedup": 1.7
+        },
+        "candidate": {
+          "warmPreviewMedianMs": 579.7,
+          "batchSequentialMs": 130.0,
+          "batchPooledMs": 80.6,
+          "batchSpeedup": 1.61
+        }
+      }
+    },
+    "macOS": {
+      "order": "baseline-first",
+      "workflowRun": 47024600122,
+      "matchingPreviewSvgAndRasterCases": 16,
+      "measurements": {
+        "baseline": {
+          "warmPreviewMedianMs": 312.85,
+          "batchSequentialMs": 99.1,
+          "batchPooledMs": 41.4,
+          "batchSpeedup": 2.39
+        },
+        "candidate": {
+          "warmPreviewMedianMs": 343.95,
+          "batchSequentialMs": 109.1,
+          "batchPooledMs": 46.4,
+          "batchSpeedup": 2.35
+        }
+      }
+    },
+    "macOS-reversed": {
+      "order": "candidate-first",
+      "workflowRun": 47025214639,
+      "matchingPreviewSvgAndRasterCases": 16,
+      "measurements": {
+        "baseline": {
+          "warmPreviewMedianMs": 579.3,
+          "batchSequentialMs": 186.6,
+          "batchPooledMs": 83.8,
+          "batchSpeedup": 2.23
+        },
+        "candidate": {
+          "warmPreviewMedianMs": 568.9,
+          "batchSequentialMs": 166.1,
+          "batchPooledMs": 85.1,
+          "batchSpeedup": 1.95
+        }
+      }
+    }
   }
 }

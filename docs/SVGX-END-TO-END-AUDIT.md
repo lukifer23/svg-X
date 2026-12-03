@@ -343,3 +343,26 @@ remains open.
 All 16 color preview cases matched SVG and raster hashes. The three real
 native conversions also matched their prior SVG bytes. These timings are
 paired local measurements. [Timings and hashes](../results/worker-pool-consolidation.json).
+
+### Hosted performance and SVG parity
+
+Each runner built and tested the baseline and candidate with the same
+Chromium version. All 16 preview SVGs and rendered pixel hashes matched
+within every pair. Median warm preview and pooled eight-image batch times
+are in milliseconds.
+
+| Host and run order     | Preview before → after | Batch before → after |
+| ---------------------- | ---------------------: | -------------------: |
+| Linux                  |          505.8 → 487.6 |          76.4 → 75.3 |
+| Windows                |          629.2 → 579.7 |          75.3 → 80.6 |
+| macOS, baseline first  |          312.9 → 343.9 |          41.4 → 46.4 |
+| macOS, candidate first |          579.3 → 568.9 |          83.8 → 85.1 |
+
+The macOS preview difference reversed with measurement order. Both macOS
+pooled readings were slower with the candidate, with a 5.0 ms difference
+in the baseline-first run and a 1.3 ms difference in the candidate-first
+run. Each platform cleared the hosted batch throughput floor. The
+packaged Electron duplicate-profile check and the native package suites
+passed on all three operating systems.
+[Paired runs](https://github.com/lukifer23/svg-X/actions/runs/47024600122) ·
+[Reversed macOS run](https://github.com/lukifer23/svg-X/actions/runs/47025214639).
