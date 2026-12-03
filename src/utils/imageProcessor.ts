@@ -256,7 +256,7 @@ const executeConversion = async (
         : new Uint8ClampedArray(decoded.pixels).buffer;
     return getVectorWorkerPool().run(
       {
-        kind: "convert",
+        type: "convert",
         width: decoded.width,
         height: decoded.height,
         pixels: pixelBuffer,
@@ -289,10 +289,10 @@ const executeConversion = async (
       const quantizeWallMs = now() - quantizeStart;
       result = await getVectorWorkerPool().run(
         {
-          kind: "assemble-color",
+          type: "assemble-color",
           width: decoded.width,
           height: decoded.height,
-          labels: quantization.labels,
+          labels: quantization.labels.buffer as ArrayBuffer,
           palette: quantization.palette,
           options,
           includeDocument,

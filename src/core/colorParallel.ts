@@ -4,7 +4,7 @@ import {
   parallelQuantize,
   planBands,
 } from "./parallelQuantize";
-import { getQuantizeWorkerPool, type PooledBand } from "./quantizePool";
+import { getQuantizeWorkerPool } from "./quantizePool";
 import type { WorkerConversionOptions } from "./vectorDocument";
 
 const maxWorkers = (): number =>
@@ -40,24 +40,14 @@ export const quantizeColorInParallel = async (
   if (count === 1) return pool.quantizeImage(pixels, options, signal);
   const seeds = colorSeeds(pixels, options);
   const ranges = planBands(height, count);
-  const bands: PooledBand[] = [];
-  try {
-    const slices: Uint8ClampedArray[] = [];
-    for (const range of ranges) {
-      if (signal?.aborted) throw cancelled();
-      slices.push(
-        pixels.subarray(range.start * width * 4, range.end * width * 4),
-      );
-    }
-    bands.push(...(await pool.createBands(slices, signal)));
-    if (signal?.aborted) throw cancelled();
-    const quantization = await parallelQuantize(
-      seeds,
-      bands.map((band) => band.quantizer),
-    );
-    if (signal?.aborted) throw cancelled();
-    return quantization;
-  } finally {
-    for (const band of bands) band.release();
-  }
+  const slices = ranges.map(({ start, end }) =>
+    pixels.subarray(start * width * 4, end * width * 4),
+  );
+  const quantization = await pool.withBands(
+    slices,
+    (bands) => parallelQuantize(seeds, bands),
+    signal,
+  );
+  if (signal?.aborted) throw cancelled();
+  return quantization;
 };

@@ -136,12 +136,6 @@ export type AssembleColorWorkerRequest = {
   outputFormat: ExportFormat;
 };
 
-export type VectorWorkerCancelRequest = {
-  type: "cancel";
-  version: 1;
-  jobId: string;
-};
-
 export type VectorWorkerResponse =
   | {
       type: "progress";

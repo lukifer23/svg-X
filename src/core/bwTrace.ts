@@ -1,3 +1,4 @@
+import { paintedTrace } from "./paintedTrace";
 import {
   getPaths,
   Bitmap,
@@ -53,54 +54,13 @@ export const makeBlackAndWhiteDocument = (
     .map((path) => toSubpath(path, width, mirrored))
     .filter((path): path is VectorSubpath => path !== null);
 
-  const background =
-    options.backgroundColor === "transparent"
-      ? []
-      : [
-          {
-            id: "bw-background",
-            fill: options.backgroundColor,
-            stroke: "none",
-            strokeWidth: 0,
-            opacity: 1,
-            fillRule: "nonzero" as const,
-            subpaths: [
-              {
-                closed: true,
-                commands: [
-                  { type: "M" as const, x: 0, y: 0 },
-                  { type: "L" as const, x: width, y: 0 },
-                  { type: "L" as const, x: width, y: height },
-                  { type: "L" as const, x: 0, y: height },
-                  { type: "Z" as const },
-                ],
-              },
-            ],
-          },
-        ];
-
-  return {
-    version: 1,
-    width,
-    height,
-    mode: "bw",
-    shapes: [
-      ...background,
-      ...(subpaths.length === 0
-        ? []
-        : [
-            {
-              id: "bw-foreground",
-              fill: options.foregroundColor,
-              stroke: "none",
-              strokeWidth: 0,
-              opacity: 1,
-              fillRule: "evenodd" as const,
-              subpaths,
-            },
-          ]),
-    ],
-  };
+  return paintedTrace("bw", width, height, options.backgroundColor, {
+    fill: options.foregroundColor,
+    stroke: "none",
+    strokeWidth: 0,
+    fillRule: "evenodd",
+    subpaths,
+  });
 };
 
 export const potraceOptions = (options: WorkerConversionOptions) => ({

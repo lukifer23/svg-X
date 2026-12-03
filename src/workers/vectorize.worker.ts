@@ -18,7 +18,6 @@ import type {
 } from "../core/vectorDocument";
 
 const workerScope = self as unknown as DedicatedWorkerGlobalScope;
-const cancelled = new Set<string>();
 
 const post = (message: VectorWorkerResponse): void =>
   workerScope.postMessage(message);
@@ -55,7 +54,6 @@ const complete = async (
     const optimizeStart = performance.now();
     try {
       const { optimize } = await import("svgo");
-      if (cancelled.delete(request.jobId)) return;
       content = optimize(content, {
         plugins: [
           {
@@ -79,7 +77,6 @@ const complete = async (
     pathBudgetExceeded: false,
     warnings: [],
   };
-  if (cancelled.delete(request.jobId)) return;
   const publishedAt = performance.timeOrigin + performance.now();
   post({
     type: "complete",
@@ -104,18 +101,9 @@ const complete = async (
 };
 
 workerScope.onmessage = async (
-  event: MessageEvent<
-    | VectorWorkerRequest
-    | AssembleColorWorkerRequest
-    | { type: "cancel"; version: 1; jobId: string }
-  >,
+  event: MessageEvent<VectorWorkerRequest | AssembleColorWorkerRequest>,
 ) => {
   const request = event.data;
-  if (request.type === "cancel") {
-    cancelled.add(request.jobId);
-    return;
-  }
-
   const started = performance.now();
   try {
     if (request.type === "assemble-color") {
@@ -192,7 +180,6 @@ workerScope.onmessage = async (
           );
     await complete(request, document, started);
   } catch (error) {
-    if (cancelled.delete(request.jobId)) return;
     post({
       type: "error",
       version: 1,

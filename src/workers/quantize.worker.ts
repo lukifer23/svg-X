@@ -1,23 +1,13 @@
 /// <reference lib="webworker" />
 
 import { createBandQuantizer, type BandQuantizer } from "../core/bandQuantize";
-import {
-  colorSeeds,
-  quantizeColor,
-  type PaletteColor,
-} from "../core/colorTrace";
-import type { WorkerConversionOptions } from "../core/vectorDocument";
+import { colorSeeds, quantizeColor } from "../core/colorTrace";
+import type { QuantizeCommand } from "../core/quantizePool";
 
 const workerScope = self as unknown as DedicatedWorkerGlobalScope;
 let band: BandQuantizer | null = null;
 
-type QuantizeMessage = { id: number } & (
-  | { type: "init"; pixels: ArrayBuffer }
-  | { type: "round" | "finish"; palette: PaletteColor[] }
-  | { type: "quantize"; pixels: ArrayBuffer; options: WorkerConversionOptions }
-);
-
-workerScope.onmessage = (event: MessageEvent<QuantizeMessage>) => {
+workerScope.onmessage = (event: MessageEvent<QuantizeCommand>) => {
   const message = event.data;
   try {
     if (message.type === "quantize") {

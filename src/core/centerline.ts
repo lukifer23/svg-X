@@ -1,3 +1,4 @@
+import { paintedTrace } from "./paintedTrace";
 import { findCircularPerimeters } from "./circularPerimeters";
 import {
   recoverCircularStrokes,
@@ -730,51 +731,11 @@ export const traceCenterlines = (
         : pointsToSubpath(geometry, true),
     );
   }
-  const background =
-    options.backgroundColor === "transparent"
-      ? []
-      : [
-          {
-            id: "centerline-background",
-            fill: options.backgroundColor,
-            stroke: "none",
-            strokeWidth: 0,
-            opacity: 1,
-            fillRule: "nonzero" as const,
-            subpaths: [
-              {
-                closed: true,
-                commands: [
-                  { type: "M" as const, x: 0, y: 0 },
-                  { type: "L" as const, x: width, y: 0 },
-                  { type: "L" as const, x: width, y: height },
-                  { type: "L" as const, x: 0, y: height },
-                  { type: "Z" as const },
-                ],
-              },
-            ],
-          },
-        ];
-  return {
-    version: 1,
-    width,
-    height,
-    mode: "centerline",
-    shapes: [
-      ...background,
-      ...(subpaths.length === 0
-        ? []
-        : [
-            {
-              id: "centerline-foreground",
-              fill: "none",
-              stroke: options.foregroundColor,
-              strokeWidth: Math.max(0.1, options.strokeWidth),
-              opacity: 1,
-              fillRule: "nonzero" as const,
-              subpaths,
-            },
-          ]),
-    ],
-  };
+  return paintedTrace("centerline", width, height, options.backgroundColor, {
+    fill: "none",
+    stroke: options.foregroundColor,
+    strokeWidth: Math.max(0.1, options.strokeWidth),
+    fillRule: "nonzero",
+    subpaths,
+  });
 };
