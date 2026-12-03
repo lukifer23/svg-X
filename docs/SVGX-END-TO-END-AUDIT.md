@@ -168,3 +168,37 @@ largest targets are the JS and C++ color-component implementations, the two
 desktop batch services, and independent SVG evaluation tools in the ML
 experiments. Unifying the production implementations requires benchmarks on both
 hosts and guarantees for cancellation, collision-safe writes, and output parity.
+
+## Color-component follow-up
+
+The browser and Qt now share palette distance calculation and color conversion
+dispatch. The portable component engine uses compact ordered adjacency,
+indexed lookup for high-degree regions, and stable integer area ordering. It
+skips adjacency construction when the image is already within budget and small
+component cleanup is disabled. Raster component IDs and the first-seen order
+used for equal merge scores are preserved.
+
+The portable engine is faster than the previous TypeScript engine on Qt and
+Node. The dedicated C++ graph still gives lower Qt wall times on detailed
+images, so Qt continues to use it by default. `--reference` explicitly selects
+the portable engine for comparison. Conversion tests cover equal-score ties,
+transparency, high-degree neighbors, complexity bounds, and Qt cancellation.
+
+The [paired Node benchmark](../results/color-components-node.json) used the
+same quantized labels in both implementations. On four real inputs, median
+component discovery and merge times fell 24–33%. The candidate matched every
+label and all three component counts on those inputs and 1,000 additional
+seeded label maps. Those timings exclude decoding, quantization, and export.
+
+The [Qt A/B runs](../results/color-components-qt.json) produced byte-identical
+SVGs on the bicycle, still-life, and produce fixtures. In three fresh bicycle
+runs per variant, median CLI time was 4.85 s on the previous native build,
+4.83 s with the updated C++ path, and 6.89 s with the portable path. All three
+timings include process startup, preview render, and export. The follow-up adds
+100 application source lines for the portable graph and retains the native
+kernel to preserve Linux conversion performance.
+
+The Chromium eight-image worker check passed at 2.19× pooled throughput
+relative to sequential processing, with exact SVG parity and peak JS heap
+growth of 74.8 MiB. The shared release suite passed all 138 tests, and all
+eight Chromium functional workflows passed.

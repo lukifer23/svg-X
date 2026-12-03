@@ -1,0 +1,121 @@
+{
+  "baseCommit": "669ac27",
+  "platform": "Linux x86_64, Qt 6.12",
+  "cpu": "AMD Ryzen 5 7535HS",
+  "method": "Fresh offscreen Qt CLI processes. Screening compares the old native and portable engines to the new portable candidate. The bicycle repeat alternates baseline C++, current C++, and current portable TypeScript. Includes startup, decoding, tracing, preview render and file write. SVG SHA-256 checked for every sample.",
+  "screening": {
+    "color-bicycle": {
+      "nativeBaseline": {
+        "seconds": 4.78914301795885,
+        "peakRssKiB": 155008,
+        "svgSha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c"
+      },
+      "portableBaseline": {
+        "seconds": 8.109459761995822,
+        "peakRssKiB": 136960,
+        "svgSha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c"
+      },
+      "portableCandidate": {
+        "seconds": 7.1359779959893785,
+        "peakRssKiB": 129240,
+        "svgSha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c"
+      }
+    },
+    "realistic-still-life": {
+      "nativeBaseline": {
+        "seconds": 6.3343535820022225,
+        "peakRssKiB": 154280,
+        "svgSha256": "98a49a422d5b3feac3b357d38cd508984fec38ba5d6bafb795d31b1889fce995"
+      },
+      "portableBaseline": {
+        "seconds": 7.614787211001385,
+        "peakRssKiB": 134280,
+        "svgSha256": "98a49a422d5b3feac3b357d38cd508984fec38ba5d6bafb795d31b1889fce995"
+      },
+      "portableCandidate": {
+        "seconds": 7.194153274002019,
+        "peakRssKiB": 125548,
+        "svgSha256": "98a49a422d5b3feac3b357d38cd508984fec38ba5d6bafb795d31b1889fce995"
+      }
+    },
+    "usda-fresh-produce": {
+      "nativeBaseline": {
+        "seconds": 7.850764701957814,
+        "peakRssKiB": 143784,
+        "svgSha256": "a67342ec1149aaba73ae880f69da7febefbe041c3b296e051d901dfeb5ad4d06"
+      },
+      "portableBaseline": {
+        "seconds": 9.00185517204227,
+        "peakRssKiB": 123716,
+        "svgSha256": "a67342ec1149aaba73ae880f69da7febefbe041c3b296e051d901dfeb5ad4d06"
+      },
+      "portableCandidate": {
+        "seconds": 8.42543146997923,
+        "peakRssKiB": 124860,
+        "svgSha256": "a67342ec1149aaba73ae880f69da7febefbe041c3b296e051d901dfeb5ad4d06"
+      }
+    }
+  },
+  "pairedBicycle": {
+    "baseline": {
+      "medianSeconds": 4.851734320982359,
+      "samples": [
+        {
+          "seconds": 4.851734320982359,
+          "peakRssKiB": 155324,
+          "svgSha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c"
+        },
+        {
+          "seconds": 4.790461889002472,
+          "peakRssKiB": 155016,
+          "svgSha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c"
+        },
+        {
+          "seconds": 4.8793836870463565,
+          "peakRssKiB": 155016,
+          "svgSha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c"
+        }
+      ]
+    },
+    "native": {
+      "medianSeconds": 4.831963836972136,
+      "samples": [
+        {
+          "seconds": 4.8010438900091685,
+          "peakRssKiB": 148828,
+          "svgSha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c"
+        },
+        {
+          "seconds": 4.922371450054925,
+          "peakRssKiB": 148688,
+          "svgSha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c"
+        },
+        {
+          "seconds": 4.831963836972136,
+          "peakRssKiB": 148748,
+          "svgSha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c"
+        }
+      ]
+    },
+    "portable": {
+      "medianSeconds": 6.889851367974188,
+      "samples": [
+        {
+          "seconds": 6.889502408972476,
+          "peakRssKiB": 129644,
+          "svgSha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c"
+        },
+        {
+          "seconds": 6.950359802984167,
+          "peakRssKiB": 129516,
+          "svgSha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c"
+        },
+        {
+          "seconds": 6.889851367974188,
+          "peakRssKiB": 130124,
+          "svgSha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c"
+        }
+      ]
+    }
+  }
+}

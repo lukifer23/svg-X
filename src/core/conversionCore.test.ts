@@ -280,6 +280,30 @@ describe("color region topology", () => {
     expect([...result.labels]).toEqual([1, 1, 2, 255]);
   });
 
+  test("keeps boundary order when a large region gains indexed neighbors", () => {
+    const width = 51;
+    const height = 7;
+    const labels = new Uint8Array(width * height);
+    for (let x = 1; x < width - 1; x += 2) labels[width * 3 + x] = 1;
+    const { components } = findLabelComponents(labels, width, height);
+    expect(components[0].area).toBe(width * height - 25);
+    expect([...components[0].neighbors]).toEqual(
+      Array.from({ length: 25 }, (_, index) => [index + 1, 4]),
+    );
+    const merged = mergeComponentsToBudget(
+      labels,
+      width,
+      height,
+      [
+        { l: 0, a: 0, b: 0 },
+        { l: 1, a: 0, b: 0 },
+      ],
+      1,
+    );
+    expect(merged).toMatchObject({ initial: 26, remaining: 1, merged: 25 });
+    expect(merged.labels).toEqual(new Uint8Array(width * height));
+  });
+
   test("reports a soft path-budget warning instead of deleting disconnected art", () => {
     const pixels = rgba(5, 1, (x) =>
       x % 2 === 0 ? [220, 30, 30, 255] : [0, 0, 0, 0],

@@ -169,19 +169,12 @@ public:
         if (int(result.size()) <= budget && minimumArea <= 1)
             return ComponentGraph{{}, std::move(result), 0};
         size_t links = 0;
-        bool excessiveLinks = false;
-        const auto add = [&](int source, int target) {
-            Component &component = result[source];
-            const auto it = component.index.constFind(target);
-            if (it == component.index.cend()) {
-                ++links;
-                if (links > linkLimit || 8 + length64 * 4 + qint64(result.size()) * 12 + qint64(links) * 8 > graphSizeLimit) {
-                    excessiveLinks = true;
-                    return;
-                }
-                component.index.insert(target, int(component.neighbors.size()));
-                component.neighbors.emplace_back(target, 1);
-            } else ++component.neighbors[it.value()].second;
+        const size_t maximumLinks = size_t(qBound<qint64>(0,
+            (graphSizeLimit - 8 - length64 * 4 - qint64(result.size()) * 12) / 8, linkLimit));
+        const auto connect = [&](int left, int right) {
+            return left == right ||
+                (addBoundary(result[left], right, 1, links, maximumLinks) &&
+                 addBoundary(result[right], left, 1, links, maximumLinks));
         };
         for (int y = 0; y < height; ++y) {
             if (m_cancellation->requested.load()) return {};
@@ -192,16 +185,14 @@ public:
                 const int source = finalIds[provisional]; at[pixel] = source;
                 if (pixel + 1 < end && at[pixel + 1] >= 0) {
                     const int right = finalIds[at[pixel + 1]];
-                    if (right != source) { add(source, right); add(right, source); }
+                    if (!connect(source, right)) return {};
                 }
                 if (y + 1 < height && at[pixel + width] >= 0) {
                     const int below = finalIds[at[pixel + width]];
-                    if (below != source) { add(source, below); add(below, source); }
+                    if (!connect(source, below)) return {};
                 }
-                if (excessiveLinks) return {};
             }
         }
-        if (excessiveLinks) return {};
         return ComponentGraph{std::move(at), std::move(result), links};
     }
     // Preserve JS Map insertion order and stable area ordering: both are
@@ -233,15 +224,6 @@ public:
             while (parent[id] != id) { parent[id] = parent[parent[id]]; id = parent[id]; }
             return id;
         };
-        bool excessiveLinks = false;
-        const auto add = [&](int source, int target, double boundary) {
-            Component &entry = entries[source]; const auto it = entry.index.constFind(target);
-            if (it == entry.index.cend()) {
-                if (++links > linkLimit) { excessiveLinks = true; return; }
-                entry.index.insert(target, int(entry.neighbors.size())); entry.neighbors.emplace_back(target, boundary);
-            }
-            else entry.neighbors[it.value()].second += boundary;
-        };
         int remaining = count;
         bool changed = true;
         std::vector<std::pair<int, double>> neighbors;
@@ -267,9 +249,8 @@ public:
                 parent[source] = target; entries[target].area += entries[source].area;
                 for (const auto &neighbor : neighbors) {
                     if (neighbor.first == target) continue;
-                    add(target, neighbor.first, neighbor.second);
-                    add(neighbor.first, target, neighbor.second);
-                    if (excessiveLinks) return {};
+                    if (!addBoundary(entries[target], neighbor.first, neighbor.second, links, linkLimit) ||
+                        !addBoundary(entries[neighbor.first], target, neighbor.second, links, linkLimit)) return {};
                 }
                 --remaining; changed = true;
             }
@@ -289,6 +270,20 @@ public:
         return out.status() == QDataStream::Ok ? output : QByteArray();
     }
 private:
+    static bool addBoundary(Component &component, int neighbor, double boundary,
+                            size_t &links, size_t maximumLinks) {
+        const auto existing = component.index.constFind(neighbor);
+        if (existing != component.index.cend()) {
+            component.neighbors[existing.value()].second += boundary;
+            return true;
+        }
+        if (links >= maximumLinks) return false;
+        ++links;
+        component.index.insert(neighbor, int(component.neighbors.size()));
+        component.neighbors.emplace_back(neighbor, boundary);
+        return true;
+    }
+
     std::shared_ptr<Cancellation> m_cancellation;
 };
 

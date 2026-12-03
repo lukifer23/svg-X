@@ -3,7 +3,8 @@ import { Path, Point } from "@cadit-app/potrace-ts";
 import processPath from "../../node_modules/@cadit-app/potrace-ts/dist/processPath.js";
 import { compositeOverWhite } from "../../src/core/composite";
 import { traceCenterlines } from "../../src/core/centerline";
-import { traceColorDocument, colorSeeds, quantizeColor, assembleColorDocument, type ComponentMerger } from "../../src/core/colorTrace";
+import { traceColorDocument } from "../../src/core/colorTrace";
+import { paletteDifferences, type ComponentMerger } from "../../src/core/colorComponents";
 import { serializeExport } from "../../src/core/vectorExport";
 import type { ExportFormat, VectorDocument, WorkerConversionOptions } from "../../src/core/vectorDocument";
 type NativeOptions = WorkerConversionOptions & { optimizeSvg?: boolean };
@@ -14,10 +15,7 @@ const nativeMerge: ComponentMerger = (labels, width, height, palette, budget, mi
   const buffer = (labels.byteOffset === 0 && labels.byteLength === labels.buffer.byteLength
     ? labels.buffer
     : labels.slice().buffer) as ArrayBuffer;
-  const differences: number[] = [];
-  for (const source of palette) for (const target of palette)
-    differences.push((source.l - target.l) ** 2 + (source.a - target.a) ** 2 + (source.b - target.b) ** 2);
-  const packed = svgxNative.merge(buffer, width, height, differences, palette.length, budget, minimumArea);
+  const packed = svgxNative.merge(buffer, width, height, paletteDifferences(palette), palette.length, budget, minimumArea);
   if (packed.byteLength === 0) throw new Error("Image exceeds the safe color complexity limit or conversion was cancelled");
   if (packed.byteLength !== labels.length + 12) throw new Error("Invalid native component data");
   const header = new DataView(packed);
@@ -30,14 +28,17 @@ function trace(buffer: ArrayBuffer, width: number, height: number, options: Work
   if (width < 1 || height < 1 || buffer.byteLength !== width * height * 4) throw new Error("Invalid image pixels");
   const pixels = new Uint8ClampedArray(buffer);
   compositeOverWhite(pixels);
-  if (options.mode === "color" && typeof svgxNative !== "undefined") {
-    const quantization = quantizeColor(pixels, colorSeeds(pixels, options));
-    return assembleColorDocument(quantization.labels, quantization.palette, width, height, options, undefined, nativeMerge);
+  switch (options.mode) {
+    case "bw":
+      return traceBlackAndWhite(pixels, width, height, options);
+    case "centerline":
+      return traceCenterlines(pixels, width, height, options);
+    case "color":
+      return traceColorDocument(pixels, width, height, options, undefined,
+        typeof svgxNative === "undefined" ? undefined : nativeMerge);
+    default:
+      throw new Error("Invalid conversion mode");
   }
-  return options.mode === "bw" ? traceBlackAndWhite(pixels, width, height, options)
-    : options.mode === "centerline" ? traceCenterlines(pixels, width, height, options)
-    : options.mode === "color" ? traceColorDocument(pixels, width, height, options)
-    : (() => { throw new Error("Invalid conversion mode"); })();
 }
 
 type Input = "rgba" | "mask" | "contours";
