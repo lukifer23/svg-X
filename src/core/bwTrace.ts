@@ -1,5 +1,7 @@
 import {
   getPaths,
+  Bitmap,
+  traceBitmap,
   traceImageData,
   type PathSegment,
   type PotraceOptions,
@@ -83,27 +85,15 @@ const toSubpath = (
   return { commands, closed: true };
 };
 
-export const traceBlackAndWhite = (
-  source: Uint8ClampedArray,
+export const makeBlackAndWhiteDocument = (
+  traced: ReturnType<typeof traceBitmap>,
   width: number,
   height: number,
   options: WorkerConversionOptions,
+  mirrored: boolean,
 ): VectorDocument => {
-  const prepared = preparePixels(source, width, height, options);
-  const potraceOptions: Partial<PotraceOptions> = {
-    turnpolicy: options.turnPolicy === "left" ? "right" : options.turnPolicy,
-    turdsize: options.turdSize,
-    optcurve: options.optCurve,
-    alphamax: options.alphaMax,
-    opttolerance: options.optTolerance,
-  };
-  const traced = traceImageData(
-    { data: prepared.pixels, width, height },
-    potraceOptions,
-    options.threshold,
-  );
   const subpaths = getPaths(traced)
-    .map((path) => toSubpath(path, width, prepared.mirrored))
+    .map((path) => toSubpath(path, width, mirrored))
     .filter((path): path is VectorSubpath => path !== null);
 
   const background =
@@ -154,4 +144,54 @@ export const traceBlackAndWhite = (
           ]),
     ],
   };
+};
+
+const potraceOptions = (
+  options: WorkerConversionOptions,
+): Partial<PotraceOptions> => ({
+  turnpolicy: options.turnPolicy === "left" ? "right" : options.turnPolicy,
+  turdsize: options.turdSize,
+  optcurve: options.optCurve,
+  alphamax: options.alphaMax,
+  opttolerance: options.optTolerance,
+});
+
+export const traceBlackAndWhite = (
+  source: Uint8ClampedArray,
+  width: number,
+  height: number,
+  options: WorkerConversionOptions,
+): VectorDocument => {
+  const prepared = preparePixels(source, width, height, options);
+  const traced = traceImageData(
+    { data: prepared.pixels, width, height },
+    potraceOptions(options),
+    options.threshold,
+  );
+  return makeBlackAndWhiteDocument(
+    traced,
+    width,
+    height,
+    options,
+    prepared.mirrored,
+  );
+};
+
+/** Trace a thresholded mask whose pixels have already been mirrored for left turns. */
+export const traceBlackAndWhiteMask = (
+  mask: Uint8Array,
+  width: number,
+  height: number,
+  options: WorkerConversionOptions,
+): VectorDocument => {
+  if (mask.length !== width * height) throw new Error("Invalid B&W mask size");
+  const bitmap = new Bitmap(width, height);
+  bitmap.data.set(mask);
+  return makeBlackAndWhiteDocument(
+    traceBitmap(bitmap, potraceOptions(options)),
+    width,
+    height,
+    options,
+    options.turnPolicy === "left",
+  );
 };

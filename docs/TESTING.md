@@ -8,6 +8,14 @@ Hosted browser functional tests use the official Playwright image pinned by
 digest. Update its version and digest alongside `@playwright/test` so the
 preinstalled Chromium, Firefox, and WebKit builds match the lockfile.
 
+## Native Qt validation
+
+Run `./experiments/native-prototype/check.sh` after installing the prerequisites in the [Qt guide](../experiments/native-prototype/README.md). It builds the app, compares Node and Qt export bytes, checks B&W and centerline SVG raster equivalence, and runs the UI, converter, batch, and LAN tests. The batch check cancels and resumes a 40-file queue and checks one output per input. To exercise the actual Linux desktop, launch the staged executable with `SVGX_TEST_PLATFORM=wayland` and `--ui-test` from your Wayland session.
+
+The [December review](SVGX-END-TO-END-AUDIT.md) links before-and-after output hashes, native resource usage, browser preview timings, and real scan measurements. The native CI matrix runs development builds and staging scripts for Linux, Windows, and macOS. Treat installer, codec, and accessibility checks as target-platform acceptance work.
+
+## Shared and Electron validation
+
 Native batch tests use the production run and real Sharp and filesystem operations. They cancel at three observed boundaries: after submitting an archival JPEG decode, after closing a fully written staging file, and after submitting an exclusive publication under a collision suffix. They check that the run drains, an unpublished file leaves no output, and a successful publication retains its exact bytes alongside the pre-existing file.
 
 `npm run bench:pipeline` measures core stages on representative fixtures and records serialized-SVG SHA-256 values in `results/pipeline-<label>.json`. Its test checks that all fixtures produced a report. The historical measurements live in `results/PERFORMANCE.md`. `src/core/parallelQuantize.test.ts` proves the band-parallel quantizer produces bit-identical labels, palette, and SVG across two to eight bands.

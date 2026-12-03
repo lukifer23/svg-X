@@ -1,0 +1,6 @@
+picosvg==0.23.0
+numpy==2.5.5
+Pillow==13.0.0
+# Install a PyTorch build compatible with the local GPU separately.
+
+CairoSVG==2.8.2

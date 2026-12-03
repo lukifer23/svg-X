@@ -1,0 +1,1 @@
+<RCC><qresource prefix="/"><file>Main.qml</file><file>orientation-test.jpg</file><file>gif-test.gif</file><file>avif-test.avif</file><file>heic-test.heic</file><file alias="icon.svg">../../icon.svg</file><file alias="core.js">build-core/core.js</file><file alias="svgo.js">build-core/svgo/svgo.js</file></qresource></RCC>

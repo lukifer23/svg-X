@@ -1,0 +1,167 @@
+{
+  "cases": {
+    "bf16_local_circle": {
+      "structural_audit": {
+        "valid": true,
+        "reason": "passed_structural_checks",
+        "bytes": 251
+      },
+      "root_tag": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1024\" height=\"1024\" viewBox=\"0 0 1024 1024\">",
+      "raw_bytes": 255,
+      "longest_repeated_512_tokens": 0
+    },
+    "bf16_local_bicycle": {
+      "structural_audit": {
+        "valid": false,
+        "reason": "incomplete_svg"
+      },
+      "root_tag": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1024\" height=\"1024\" viewBox=\"0 0 1024 1024\">",
+      "raw_bytes": 10966,
+      "longest_repeated_512_tokens": 0
+    },
+    "iq4_cpu_circle": {
+      "structural_audit": {
+        "valid": true,
+        "reason": "passed_structural_checks",
+        "bytes": 251
+      },
+      "root_tag": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1024\" height=\"1024\" viewBox=\"0 0 1024 1024\">",
+      "raw_bytes": 255,
+      "longest_repeated_512_tokens": 0
+    },
+    "iq4_gpu_circle": {
+      "structural_audit": {
+        "valid": true,
+        "reason": "passed_structural_checks",
+        "bytes": 251
+      },
+      "root_tag": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1024\" height=\"1024\" viewBox=\"0 0 1024 1024\">",
+      "raw_bytes": 255,
+      "longest_repeated_512_tokens": 0
+    },
+    "iq4_gpu_bicycle": {
+      "structural_audit": {
+        "valid": false,
+        "reason": "incomplete_svg"
+      },
+      "root_tag": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1024\" height=\"1024\" viewBox=\"0 0 1024 1024\">",
+      "raw_bytes": 10720,
+      "longest_repeated_512_tokens": 0
+    },
+    "iq4_gpu_bicycle_penalty_8192": {
+      "structural_audit": {
+        "valid": false,
+        "reason": "incomplete_svg"
+      },
+      "root_tag": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1024\" height=\"1024\" viewBox=\"0 0 1024 1024\">",
+      "raw_bytes": 22671,
+      "longest_repeated_512_tokens": 0
+    },
+    "iq4_gpu_patent": {
+      "structural_audit": {
+        "valid": true,
+        "reason": "passed_structural_checks",
+        "bytes": 5727
+      },
+      "root_tag": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\">",
+      "raw_bytes": 5731,
+      "longest_repeated_512_tokens": 0
+    },
+    "iq4_gpu_shapes": {
+      "structural_audit": {
+        "valid": true,
+        "reason": "passed_structural_checks",
+        "bytes": 440
+      },
+      "root_tag": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1024\" height=\"1024\" viewBox=\"0 0 1024 1024\">",
+      "raw_bytes": 444,
+      "longest_repeated_512_tokens": 0
+    },
+    "demo_bf16_circle": {
+      "structural_audit": {
+        "valid": true,
+        "reason": "passed_structural_checks",
+        "bytes": 251
+      },
+      "root_tag": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1024\" height=\"1024\" viewBox=\"0 0 1024 1024\">",
+      "raw_bytes": 251,
+      "longest_repeated_512_tokens": 0
+    },
+    "q2_cpu_circle": {
+      "structural_audit": {
+        "valid": false,
+        "reason": "invalid_root_dimension",
+        "attribute": "width",
+        "value": "0 1024"
+      },
+      "root_tag": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"0 1024\" viewBox=\"0 0 1024 1024\">",
+      "raw_bytes": 281,
+      "longest_repeated_512_tokens": 0
+    },
+    "q2_gpu_circle": {
+      "structural_audit": {
+        "valid": false,
+        "reason": "invalid_root_dimension",
+        "attribute": "width",
+        "value": "0 1024"
+      },
+      "root_tag": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"0 1024\" viewBox=\"0 0 1024 1024\">",
+      "raw_bytes": 281,
+      "longest_repeated_512_tokens": 0
+    },
+    "q2_gpu_jpeg_circle": {
+      "structural_audit": {
+        "valid": false,
+        "reason": "invalid_xml",
+        "detail": "duplicate attribute: line 1, column 62"
+      },
+      "root_tag": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"0 0 1024 1024\" width=\"1024\" height=\"1024\">",
+      "raw_bytes": 283,
+      "longest_repeated_512_tokens": 0
+    },
+    "q2_gpu_shapes": {
+      "structural_audit": {
+        "valid": true,
+        "reason": "passed_structural_checks",
+        "bytes": 369
+      },
+      "root_tag": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1024\" height=\"1024\" viewBox=\"0 0 1024 1024\">",
+      "raw_bytes": 373,
+      "longest_repeated_512_tokens": 0
+    },
+    "q2_gpu_bicycle": {
+      "structural_audit": {
+        "valid": false,
+        "reason": "incomplete_svg"
+      },
+      "root_tag": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1024\" width=\"1024\" height=\"1024\" viewBox=\"0 0 1024 1024\">",
+      "raw_bytes": 12333,
+      "longest_repeated_512_tokens": 0
+    },
+    "q2_gpu_patent": {
+      "structural_audit": {
+        "valid": false,
+        "reason": "incomplete_svg"
+      },
+      "root_tag": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1024\" height=\"1024\" viewBox=\"0 0 1024 1024\">",
+      "raw_bytes": 8871,
+      "longest_repeated_512_tokens": 893
+    },
+    "q2_gpu_patent_penalty": {
+      "structural_audit": {
+        "valid": false,
+        "reason": "incomplete_svg"
+      },
+      "root_tag": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1024\" height=\"1024\" viewBox=\"0 0 1024 1024\">",
+      "raw_bytes": 9997,
+      "longest_repeated_512_tokens": 0
+    }
+  },
+  "interpretation": [
+    "Q2 raw CPU and GPU outputs both contain an invalid width; the evaluator did not introduce it.",
+    "The public BF16 demo produced structurally complete SVG for the same original circle. JPEG preprocessing was approximated for a separate local run; runtime, backend and exact implementation still differ.",
+    "On the circle, local BF16 GGUF and derived Q2 used the same CPU runtime, image, projector and generation settings: BF16 was valid and Q2 was invalid. The quant representation or its execution path therefore matters for this case; this does not distinguish quantization error from a quantized kernel defect.",
+    "The 1.1 repetition-penalty trial removed the observed long run of 512 values but remained incomplete at 4096 tokens; this does not prove all repetition is gone.",
+    "GPU vision allocation crash and benchmark shutdown crash have separate reproduced framework causes and fixes."
+  ]
+}

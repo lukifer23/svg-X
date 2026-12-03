@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=SVG-X Native (Development)
+Comment=Convert images to vector artwork
+Exec=svgx-native-prototype
+Icon=svgx-native
+Terminal=false
+Categories=Graphics;2DGraphics;VectorGraphics;

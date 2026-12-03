@@ -1,0 +1,70 @@
+diff --git i/ggml/src/ggml-cuda/ggml-cuda.cu w/ggml/src/ggml-cuda/ggml-cuda.cu
+index 8bae601..bbe3c59 100644
+--- i/ggml/src/ggml-cuda/ggml-cuda.cu
++++ w/ggml/src/ggml-cuda/ggml-cuda.cu
+@@ -660,6 +660,9 @@ struct ggml_cuda_pool_leg : public ggml_cuda_pool {
+     }
+ };
+ 
++// Pool allocation failure is returned through the backend status API.
++struct ggml_cuda_pool_out_of_memory {};
++
+ // pool with virtual memory
+ #if defined(GGML_USE_VMM)
+ struct ggml_cuda_pool_vmm : public ggml_cuda_pool {
+@@ -730,7 +733,11 @@ struct ggml_cuda_pool_vmm : public ggml_cuda_pool {
+             prop.location.type = CU_MEM_LOCATION_TYPE_DEVICE;
+             prop.location.id = physical_device;
+             CUmemGenericAllocationHandle handle;
+-            CU_CHECK(cuMemCreate(&handle, reserve_size, &prop, 0));
++            const CUresult alloc_result = cuMemCreate(&handle, reserve_size, &prop, 0);
++            if (alloc_result == CUDA_ERROR_OUT_OF_MEMORY) {
++                throw ggml_cuda_pool_out_of_memory{};
++            }
++            CU_CHECK(alloc_result);
+ 
+             // map at the end of the pool
+             CUdeviceptr start_ptr = (CUdeviceptr)((char *)(pool_addr) + pool_size);
+@@ -3580,7 +3587,41 @@ static enum ggml_status ggml_backend_cuda_graph_compute(ggml_backend_t backend,
+         CUDA_CHECK(cudaStreamBeginCapture(cuda_ctx->stream(), cudaStreamCaptureModeRelaxed));
+     }
+ 
+-    ggml_cuda_graph_evaluate_and_capture(cuda_ctx, cgraph, use_cuda_graph, cuda_graph_update_required, graph_key);
++    try {
++        ggml_cuda_graph_evaluate_and_capture(cuda_ctx, cgraph, use_cuda_graph, cuda_graph_update_required, graph_key);
++    } catch (const ggml_cuda_pool_out_of_memory &) {
++        GGML_LOG_ERROR("%s: CUDA temporary pool allocation ran out of device memory\n", __func__);
++#ifdef USE_CUDA_GRAPH
++        if (use_cuda_graph && cuda_graph_update_required) {
++            // Unwind any in-progress capture and invalidate partially built chunks.
++            cudaGraph_t abandoned = nullptr;
++            const cudaError_t capture_status = cudaStreamEndCapture(cuda_ctx->stream(), &abandoned);
++            if (capture_status == cudaSuccess && abandoned != nullptr) {
++                (void) cudaGraphDestroy(abandoned);
++            } else if (capture_status != cudaSuccess) {
++                (void) cudaGetLastError();
++            }
++            {
++                std::lock_guard<std::mutex> lock(ggml_cuda_lock);
++                if (ggml_cuda_lock_counter.fetch_sub(1, std::memory_order_relaxed) == 1) {
++                    ggml_cuda_lock_cv.notify_all();
++                }
++            }
++            (void) cudaDeviceSynchronize();
++            ggml_cuda_graph * failed_graph = cuda_ctx->cuda_graph(graph_key);
++            for (cudaGraphExec_t instance : failed_graph->instances) {
++                (void) cudaGraphExecDestroy(instance);
++            }
++            failed_graph->instances.clear();
++            failed_graph->warmup_complete = false;
++            failed_graph->uid = 0;
++        } else
++#endif
++        {
++            (void) cudaDeviceSynchronize();
++        }
++        return GGML_STATUS_ALLOC_FAILED;
++    }
+ 
+     return GGML_STATUS_SUCCESS;
+ }

@@ -1,5 +1,9 @@
 import { createRequire } from "node:module";
 import path from "node:path";
+import { mkdtemp, rm, symlink, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { channel } from "node:diagnostics_channel";
+import { unlinkSync, symlinkSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 
 const require = createRequire(import.meta.url);
@@ -8,6 +12,11 @@ const security = require("../../desktop/security.cjs") as {
   isSafeExternalUrl: (candidate: string) => boolean;
   safeChild: (root: string, name: string) => string;
   validateText: (content: unknown, maximumBytes: number) => void;
+  readBatchFile: (
+    root: string,
+    name: string,
+    maximumBytes: number,
+  ) => Promise<Buffer>;
 };
 
 describe("desktop trust boundaries", () => {
@@ -51,5 +60,39 @@ describe("desktop trust boundaries", () => {
     expect(() => security.validateText("é", 2)).not.toThrow();
     expect(() => security.validateText("é", 1)).toThrow(/limit/);
     expect(() => security.validateText(new Uint8Array(), 10)).toThrow(/limit/);
+  });
+
+  test("reads only bounded regular files and rejects symlinks", async () => {
+    const root = await mkdtemp(path.join(tmpdir(), "svgx-secure-read-"));
+    try {
+      await writeFile(path.join(root, "image.png"), "12345");
+      expect(
+        (await security.readBatchFile(root, "image.png", 5)).toString(),
+      ).toBe("12345");
+      await expect(
+        security.readBatchFile(root, "image.png", 4),
+      ).rejects.toThrow(/limit/);
+      if (process.platform !== "win32") {
+        await symlink("image.png", path.join(root, "link.png"));
+        await expect(
+          security.readBatchFile(root, "link.png", 10),
+        ).rejects.toThrow();
+        const checkpoint = channel("svg-x:batch:input-checked");
+        const swap = () => {
+          unlinkSync(path.join(root, "image.png"));
+          symlinkSync("/etc/passwd", path.join(root, "image.png"));
+        };
+        checkpoint.subscribe(swap);
+        try {
+          await expect(
+            security.readBatchFile(root, "image.png", 10),
+          ).rejects.toThrow();
+        } finally {
+          checkpoint.unsubscribe(swap);
+        }
+      }
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
   });
 });

@@ -1,0 +1,6 @@
+{
+  "identifier": "main",
+  "description": "SVG-X application window",
+  "windows": ["main"],
+  "permissions": []
+}

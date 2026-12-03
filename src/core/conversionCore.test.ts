@@ -1,7 +1,8 @@
 import { describe, expect, test } from "vitest";
-import { traceBlackAndWhite } from "./bwTrace";
+import { traceBlackAndWhite, traceBlackAndWhiteMask } from "./bwTrace";
 import {
   accumulatePaletteSums,
+  assembleColorDocument,
   deduplicateShapes,
   findLabelComponents,
   labelPixels,
@@ -13,6 +14,7 @@ import {
   wuVarianceSeeds,
 } from "./colorTrace";
 import { thinBinaryMask, walkSkeleton } from "./centerline";
+import { serializeVectorDocument } from "./serialize";
 import type { VectorShape, WorkerConversionOptions } from "./vectorDocument";
 
 const options = (
@@ -50,6 +52,87 @@ const rgba = (
 };
 
 describe("color region topology", () => {
+  test("collapses adjacent labels with identical exported paint before budgeting", () => {
+    const swatch = (r: number, count: number) => ({
+      ...rgbToOklab(r, 45, 70),
+      r,
+      g: 45,
+      blue: 70,
+      count,
+    });
+    const palette = [swatch(119.9, 2), swatch(120.1, 2), swatch(121, 2)];
+    const labels = Uint8Array.of(0, 1, 2, 0, 1, 2);
+    const document = assembleColorDocument(
+      labels,
+      palette,
+      3,
+      2,
+      options({ mode: "color", maxPaths: 2, optCurve: false }),
+    );
+    expect(document.shapes.map((shape) => shape.fill)).toEqual([
+      "rgb(120,45,70)",
+      "rgb(121,45,70)",
+    ]);
+    expect(document.diagnostics).toMatchObject({
+      initialColorComponents: 2,
+      outputPaths: 2,
+      pathBudgetExceeded: false,
+    });
+    expect(labels).toEqual(Uint8Array.of(0, 1, 2, 0, 1, 2));
+    expect(palette.map((entry) => entry.count)).toEqual([2, 2, 2]);
+  });
+
+  test("optimized color SVG replaces a disc and its matching background hole with one circle", () => {
+    const pixels = rgba(128, 128, (x, y) =>
+      (x + 0.5 - 64) ** 2 + (y + 0.5 - 64) ** 2 <= 40 ** 2
+        ? [220, 25, 40, 255]
+        : [255, 255, 255, 255],
+    );
+    const doc = traceColorDocument(
+      pixels,
+      128,
+      128,
+      options({ mode: "color", optCurve: false }),
+    );
+    const plain = serializeVectorDocument(doc);
+    const optimized = serializeVectorDocument(doc, { compact: true });
+    const disc = optimized.match(
+      /<circle cx="64" cy="64" r="([\d.]+)" fill="#dc1928"\/>/,
+    );
+    expect(disc).not.toBeNull();
+    expect(Number(disc?.[1])).toBeCloseTo(40, 1);
+    expect(optimized.match(/<path /g)).toHaveLength(1);
+    expect(optimized).toContain('d="M0 0H128V128H0V0Z"');
+    expect(optimized.length).toBeLessThan(plain.length / 4);
+    expect(serializeVectorDocument(doc)).toBe(plain);
+  });
+
+  test.each(["ring", "ellipse", "touching-color", "clipped"])(
+    "optimized color SVG retains traced geometry for a %s",
+    (kind) => {
+      const pixels = rgba(96, 96, (x, y) => {
+        const dx = x + 0.5 - (kind === "clipped" ? 14 : 48);
+        const dy = y + 0.5 - 48;
+        if (kind === "touching-color" && x >= 69 && x <= 74 && Math.abs(dy) < 7)
+          return [0, 100, 210, 255];
+        const distance =
+          (dx / 24) ** 2 + (dy / (kind === "ellipse" ? 20 : 24)) ** 2;
+        return distance <= 1 && (kind !== "ring" || distance >= 0.3)
+          ? [220, 25, 40, 255]
+          : [255, 255, 255, 255];
+      });
+      const doc = traceColorDocument(
+        pixels,
+        96,
+        96,
+        options({ mode: "color", optCurve: false }),
+      );
+      expect(serializeVectorDocument(doc, { compact: true })).not.toContain(
+        "<circle ",
+      );
+    },
+  );
+
   test("Wu seeds select the split that leaves the least within-group variance", () => {
     const grays = [16, 24, 200, 208];
     const pixels = rgba(grays.length, 1, (x) => {
@@ -366,6 +449,38 @@ describe("centerline graph walking", () => {
 });
 
 describe("black and white tracing", () => {
+  test.each(["minority", "left"] as const)(
+    "traces a prepared mask identically with %s turns",
+    (turnPolicy) => {
+      const width = 12;
+      const height = 10;
+      const dark = (x: number, y: number) =>
+        x >= 2 &&
+        x < 9 &&
+        y >= 1 &&
+        y < 8 &&
+        !(x >= 4 && x < 6 && y >= 3 && y < 6);
+      const pixels = rgba(width, height, (x, y) =>
+        dark(x, y) ? [0, 0, 0, 255] : [255, 255, 255, 255],
+      );
+      const mask = new Uint8Array(width * height);
+      for (let y = 0; y < height; y++)
+        for (let x = 0; x < width; x++)
+          mask[y * width + x] = dark(
+            turnPolicy === "left" ? width - 1 - x : x,
+            y,
+          )
+            ? 1
+            : 0;
+      const config = options({ turnPolicy, backgroundColor: "#ffffff" });
+      expect(traceBlackAndWhiteMask(mask, width, height, config)).toEqual(
+        traceBlackAndWhite(pixels, width, height, config),
+      );
+      expect(() =>
+        traceBlackAndWhiteMask(mask.subarray(1), width, height, config),
+      ).toThrow(/mask size/);
+    },
+  );
   test("returns compound even-odd geometry for a dark ring", () => {
     const pixels = rgba(12, 12, (x, y) => {
       const dark =

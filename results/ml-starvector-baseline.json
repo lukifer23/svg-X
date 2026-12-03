@@ -1,0 +1,24 @@
+{
+  "runtime": "oxide-lab/starvector-rs",
+  "runtime_commit": "8e73aee4a13e205c6b732dbb08f0327ccc4f8dd6",
+  "model": "oxide-lab/starvector-1b-im2svg-GGUF q4_0, revision f10f5fc",
+  "weight_sha256": "17ead5bac11bf7ef42d115a21d28b1ae7e00dc79287a249e2963d715bcd63739",
+  "device": "cpu",
+  "rayon_threads": 4,
+  "simple": {
+    "max_new_tokens": 256,
+    "exit_code": 0,
+    "xml_valid": false,
+    "contains_embedded_raster": true,
+    "output": "simple-output.svg"
+  },
+  "bicycle": {
+    "max_new_tokens": 512,
+    "timeout_seconds": 120,
+    "exit_code": 124,
+    "output_file_written": false
+  },
+  "limits": "Quantized third-party CPU runtime; no CUDA results. CLI writes output only after generation, so timeout does not establish how much it generated internally.",
+  "weight_hash_matches_publisher_lfs_metadata": true,
+  "weight_metadata_url": "https://huggingface.co/api/models/oxide-lab/starvector-1b-im2svg-GGUF/tree/f10f5fc?recursive=true&expand=true"
+}

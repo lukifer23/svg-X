@@ -4,6 +4,11 @@
 
 This work is intentionally unreleased. No tag or downloadable binary is implied.
 
+- Added the no-webview Qt desktop development build, with B&W, Color, and Centerline conversion, settings, export, batch recovery, and opt-in LAN sharing. Linux development packaging and the Wayland workflow passed local checks.
+- Preserved the last successful Qt preview after a failed or cancelled import. Invalid batch setup preserves the previous job, and stop-on-error stops publication after the first failure.
+- Consolidated color palette entries that export to the same RGB before tracing. The December review found byte-identical SVGs for seven native benchmark fixtures, with bicycle median time of 4.785 seconds before and 4.754 seconds after.
+- Bounded Electron batch reads against the opened file, fixed opacity for 32-bit BI_RGB BMPs, and checked single-image dimensions before browser preview and decode.
+- Fixed Electron development startup and shutdown handling and isolated Qt tracing and SVG optimization engines. See the [crash investigation](docs/CRASH-INVESTIGATION-2026-12-02.md).
 - Replaced nested-threshold color painting with a disjoint OKLab-refined label map and shared-grid region topology.
 - Replaced skeleton contouring with endpoint/junction/cycle graph traversal and open centerline paths.
 - Added the typed `VectorDocument` contract and direct SVG/EPS/DXF/JSON serialization.
@@ -12,7 +17,7 @@ This work is intentionally unreleased. No tag or downloadable binary is implied.
 - Removed all network-specific conversion degradation.
 - Added opaque Electron directory grants, validated IPC payloads, exclusive batch output creation, sandboxing, and navigation restrictions.
 - Versioned and validated stored settings, with one-time migration from the legacy key.
-- Updated the supported runtime and application stack to Node 24, npm 12, Electron 44, React 19, Vite 8, Vitest 4, Tailwind 4, Sharp 0.35, Express 5, SVGO 4, and electron-builder 26.
+- Updated the supported runtime and application stack to Node 24, npm 12, Electron 45, React 19, Vite 8, Vitest 5, Tailwind 4, Sharp 0.35, Express 5, SVGO 4, and electron-builder 26.
 - Removed the compromised `axios@1.14.1` dependency chain captured by the previous lockfile and replaced the vulnerable legacy Potrace/Jimp stack. `npm audit` currently reports zero known vulnerabilities.
 - Removed tracked build output, installer logs, and machine-specific builder diagnostics.
 - Added deterministic topology, graph, export, migration, and deduplication tests plus generated realistic review fixtures.

@@ -255,6 +255,7 @@ const createWindow = async () => {
     width: 1200,
     height: 800,
     title: "SVG-X",
+    show: false,
     icon: iconPath,
     webPreferences: {
       nodeIntegration: false,
@@ -263,6 +264,7 @@ const createWindow = async () => {
       preload: path.join(__dirname, "preload.cjs"),
     },
   });
+  mainWindow.once("ready-to-show", () => mainWindow?.show());
   const electronSession = mainWindow.webContents.session;
   electronSession.setPermissionCheckHandler(() => false);
   electronSession.setPermissionRequestHandler(
@@ -309,7 +311,7 @@ app.whenReady().then(async () => {
   } catch (error) {
     console.error("SVG-X failed to start", error);
     dialog.showErrorBox("SVG-X failed to start", error.message);
-    app.quit();
+    app.exit(1);
   }
 });
 

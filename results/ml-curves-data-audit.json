@@ -1,0 +1,7 @@
+{
+  "images": 992,
+  "threshold_mse": 0.001,
+  "resolution": 16,
+  "cross_split_matches": 0,
+  "examples": []
+}

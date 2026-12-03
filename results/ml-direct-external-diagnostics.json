@@ -1,0 +1,57 @@
+{
+  "kind": "external",
+  "count": 5,
+  "cases": [
+    {
+      "id": "02",
+      "source": "tests/fixtures/review/usda-fresh-produce.jpg",
+      "model_mse": 0.3037280620734843,
+      "native_mse": 0.006097306825099323,
+      "mse_gap": 0.29763075524838495,
+      "model_shape_count": 4,
+      "coarse_color_bins": 104,
+      "edge_density": 0.4460565476190476
+    },
+    {
+      "id": "03",
+      "source": "tests/fixtures/review/usfws-rufous-hummingbird.jpg",
+      "model_mse": 0.14726194051966982,
+      "native_mse": 0.005666651898708924,
+      "mse_gap": 0.14159528862096088,
+      "model_shape_count": 4,
+      "coarse_color_bins": 152,
+      "edge_density": 0.30617559523809523
+    },
+    {
+      "id": "01",
+      "source": "tests/fixtures/review/realistic-still-life.png",
+      "model_mse": 0.13878465213699703,
+      "native_mse": 0.007663998171776727,
+      "mse_gap": 0.1311206539652203,
+      "model_shape_count": 4,
+      "coarse_color_bins": 133,
+      "edge_density": 0.4011656746031746
+    },
+    {
+      "id": "00",
+      "source": "tests/fixtures/review/color-bicycle.png",
+      "model_mse": 0.08489037794958583,
+      "native_mse": 0.009826816909361387,
+      "mse_gap": 0.07506356104022444,
+      "model_shape_count": 4,
+      "coarse_color_bins": 162,
+      "edge_density": 0.4986359126984127
+    },
+    {
+      "id": "04",
+      "source": "tests/fixtures/review/velocipede-patent-scan.png",
+      "model_mse": 0.06274275519031265,
+      "native_mse": 0.0005813356541554264,
+      "mse_gap": 0.062161419536157225,
+      "model_shape_count": 2,
+      "coarse_color_bins": 26,
+      "edge_density": 0.1267361111111111
+    }
+  ],
+  "interpretation": "Ranks are based on raster MSE at 64x64. Color bins and edge density describe inputs, not causes; shape vocabulary and the four-slot cap are known model limitations. Related source families must stay in one split."
+}

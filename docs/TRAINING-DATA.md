@@ -49,6 +49,22 @@ near-duplicates in the same group. The stable group hash assigns about
 80% of groups to train, 10% to validation, and 10% to test. The augmentation
 seed changes pixels without reassigning the splits. Exact duplicate sources
 and identical rendered targets submitted across different groups are rejected.
+Source SVGs and license notices must resolve within the manifest directory;
+escaping parent paths and symlinks are rejected. Reads are capped even if a
+file grows while it is being read.
+
+The experimental `scripts/import-open-icons.mjs` imports clean local Lucide
+and Maki Git checkouts, validates SVGs before rendering, skips exact source
+and rendered-pixel duplicates, and records each source repository and commit.
+The notices travel with the generated dataset. An optional audit argument,
+`--similarity-graph new-file.json`, records all silhouette pairs above the
+audit threshold, including pairs initially in the same split. The graph is
+capped at one million edges. `scripts/group-similar-sources.mjs` assigns each
+connected family to one group while retaining its original `sourceGroup`;
+rebuild the dataset from the resulting manifest and audit it again. Similarity
+is only a 32×32 silhouette heuristic and does not rule out all semantic or
+transformed duplicates. Graph generation and the audit compare target pairs
+quadratically, so they are not yet suitable for a genuinely massive corpus.
 
 `manifest.jsonl` version 2 contains one row per variant with relative input,
 clean target, and source SVG paths, raster dimensions, input and target pixel

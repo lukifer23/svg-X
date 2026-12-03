@@ -1,0 +1,14 @@
+QT += core gui qml quick quickcontrols2 concurrent svg
+CONFIG += c++17 release
+TEMPLATE = app
+TARGET = svgx-native-prototype
+SOURCES += main.cpp
+RESOURCES += resources.qrc build-core/lan.qrc
+win32:RC_ICONS = ../../src-tauri/icons/icon.ico
+macx:ICON = ../../src-tauri/icons/icon.icns
+macx:QMAKE_TARGET_BUNDLE_PREFIX = com.svg-x.native
+unix:!macx:packagesExist(libheif) {
+    CONFIG += link_pkgconfig
+    PKGCONFIG += libheif
+    DEFINES += SVGX_HAVE_LIBHEIF
+}

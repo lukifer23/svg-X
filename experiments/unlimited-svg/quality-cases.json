@@ -1,0 +1,98 @@
+[
+  {
+    "id": "circle",
+    "category": "flat color",
+    "input": "artifacts/unlimited-svg/red-circle.png",
+    "mode": "color"
+  },
+  {
+    "id": "shapes",
+    "category": "flat color",
+    "input": "artifacts/unlimited-svg/three-shapes.png",
+    "mode": "color"
+  },
+  {
+    "id": "camera",
+    "category": "monochrome icon",
+    "input": "artifacts/open-icons-dataset-v3/target/ebbb3178dd80dfd942770a2237fe7bfc3515c55c7daa9d3666933a656d2790e3.png",
+    "mode": "bw"
+  },
+  {
+    "id": "flower-2",
+    "category": "monochrome icon",
+    "input": "artifacts/open-icons-dataset-v3/target/692f8bf23db876d6b9526b6e4335cfec6a3227a32bdc52db2704a01a0f259a9e.png",
+    "mode": "bw"
+  },
+  {
+    "id": "qr-code",
+    "category": "monochrome icon",
+    "input": "artifacts/open-icons-dataset-v3/target/920cb79ab4b2fd23c36a16de3ca533c4896cb989adb823eb7dec97fd840d30f5.png",
+    "mode": "bw"
+  },
+  {
+    "id": "pencil",
+    "category": "monochrome icon",
+    "input": "artifacts/open-icons-dataset-v3/target/7e1ca7a6f5c1eb949671df762f2baadd32f5bd841d43153c3a15279af7d78d0c.png",
+    "mode": "bw"
+  },
+  {
+    "id": "mechanism",
+    "category": "line drawing",
+    "input": "tests/fixtures/review/centerline-mechanism.png",
+    "mode": "bw"
+  },
+  {
+    "id": "bicycle",
+    "category": "illustration",
+    "input": "tests/fixtures/review/color-bicycle.png",
+    "mode": "color"
+  },
+  {
+    "id": "artwork",
+    "category": "illustration",
+    "input": "tests/fixtures/formats/artwork.jpg",
+    "mode": "color"
+  },
+  {
+    "id": "still-life",
+    "category": "illustration",
+    "input": "tests/fixtures/review/realistic-still-life.png",
+    "mode": "color"
+  },
+  {
+    "id": "velocipede",
+    "category": "archival scan",
+    "input": "tests/fixtures/review/velocipede-patent-scan.png",
+    "mode": "color"
+  },
+  {
+    "id": "wright",
+    "category": "archival scan",
+    "input": "tests/fixtures/review/wright-patent-scan.png",
+    "mode": "color"
+  },
+  {
+    "id": "marconi",
+    "category": "archival scan",
+    "input": "tests/fixtures/review/marconi-patent-scan.png",
+    "mode": "color"
+  },
+  {
+    "id": "photophone",
+    "category": "archival scan",
+    "input": "tests/fixtures/qualification/photophone.jpg",
+    "mode": "color"
+  },
+  {
+    "id": "hummingbird",
+    "category": "photo",
+    "input": "tests/fixtures/review/usfws-rufous-hummingbird.jpg",
+    "mode": "color"
+  },
+  {
+    "id": "produce",
+    "category": "photo",
+    "input": "tests/fixtures/review/usda-fresh-produce.jpg",
+    "mode": "color"
+  }
+]

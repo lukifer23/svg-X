@@ -1,0 +1,152 @@
+name: Native desktop development checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24.19.0
+          cache: npm
+      - uses: jurplel/install-qt-action@bcb88e3bed2e992f5f9e24c0f9e364a231d278eb # v4.4.0
+        with:
+          version: "6.8.3"
+          modules: qtimageformats
+          cache: true
+      - run: npm install --global npm@12.0.2
+      - run: npm ci
+      - name: Install Linux AVIF and HEIF development libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libheif-dev libheif-plugin-aomdec libheif-plugin-libde265
+      - run: npx tsc --ignoreConfig --noEmit --skipLibCheck --module ESNext --moduleResolution bundler --target ES2022 --lib es2023,dom,webworker experiments/native-prototype/core.ts experiments/native-prototype/svgo.ts
+      - run: npm run build
+      - run: npx vite build --config experiments/native-prototype/vite.core.config.mjs
+      - run: node experiments/native-prototype/build-core.mjs
+      - run: npx vite build --config experiments/native-prototype/vite.svgo.config.mjs
+      - run: node experiments/native-prototype/build-svgo.mjs
+      - run: node experiments/native-prototype/build-lan.mjs
+      - name: Build on Linux and macOS
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          mkdir -p experiments/native-prototype/build experiments/native-prototype/build-probe
+          cd experiments/native-prototype/build
+          qmake ../native.pro
+          make -j2
+          cd ../build-probe
+          qmake ../core-probe.pro
+          make -j2
+      - name: Build on Windows
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          if errorlevel 1 exit /b %errorlevel%
+          mkdir experiments\native-prototype\build
+          mkdir experiments\native-prototype\build-probe
+          cd experiments\native-prototype\build
+          qmake ..\native.pro "CONFIG+=console"
+          if errorlevel 1 exit /b %errorlevel%
+          nmake
+          if errorlevel 1 exit /b %errorlevel%
+          cd ..\build-probe
+          qmake ..\core-probe.pro
+          if errorlevel 1 exit /b %errorlevel%
+          nmake
+          if errorlevel 1 exit /b %errorlevel%
+      - name: Test Linux
+        if: runner.os == 'Linux'
+        shell: bash
+        env:
+          SVGX_NATIVE_EXECUTABLE: experiments/native-prototype/build/svgx-native-prototype
+        run: |
+          node experiments/native-prototype/check-core-parity.mjs experiments/native-prototype/build-probe/core-probe experiments/native-prototype/build-core/core.js
+          node experiments/native-prototype/check-svgo.mjs experiments/native-prototype/build-probe/core-probe experiments/native-prototype/build-core/core.js experiments/native-prototype/build-core/svgo/svgo.js
+          "$SVGX_NATIVE_EXECUTABLE" --self-test tests/fixtures/review/color-bicycle.png
+          "$SVGX_NATIVE_EXECUTABLE" --ui-test
+          python3 experiments/native-prototype/test-lan.py
+      - name: Test macOS
+        if: runner.os == 'macOS'
+        shell: bash
+        env:
+          SVGX_NATIVE_EXECUTABLE: experiments/native-prototype/build/svgx-native-prototype.app/Contents/MacOS/svgx-native-prototype
+        run: |
+          node experiments/native-prototype/check-core-parity.mjs experiments/native-prototype/build-probe/core-probe experiments/native-prototype/build-core/core.js
+          node experiments/native-prototype/check-svgo.mjs experiments/native-prototype/build-probe/core-probe experiments/native-prototype/build-core/core.js experiments/native-prototype/build-core/svgo/svgo.js
+          "$SVGX_NATIVE_EXECUTABLE" --self-test tests/fixtures/review/color-bicycle.png
+          "$SVGX_NATIVE_EXECUTABLE" --ui-test
+          python3 experiments/native-prototype/test-lan.py
+      - name: Test Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          SVGX_NATIVE_EXECUTABLE: experiments/native-prototype/build/release/svgx-native-prototype.exe
+        run: |
+          node experiments/native-prototype/check-core-parity.mjs experiments/native-prototype/build-probe/release/core-probe.exe experiments/native-prototype/build-core/core.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node experiments/native-prototype/check-svgo.mjs experiments/native-prototype/build-probe/release/core-probe.exe experiments/native-prototype/build-core/core.js experiments/native-prototype/build-core/svgo/svgo.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & "$env:SVGX_NATIVE_EXECUTABLE" --self-test tests/fixtures/review/color-bicycle.png
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & "$env:SVGX_NATIVE_EXECUTABLE" --ui-test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python experiments/native-prototype/test-lan.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Exercise macOS Qt deployment
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          experiments/native-prototype/packaging/package-macos.sh
+      - name: Stage Linux package and test staged binary
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          experiments/native-prototype/packaging/package-linux.sh
+          mkdir -p experiments/native-prototype/build/package-linux/extracted
+          tar -xzf experiments/native-prototype/build/package-linux/svgx-native-stage.tar.gz -C experiments/native-prototype/build/package-linux/extracted
+          experiments/native-prototype/build/package-linux/extracted/usr/bin/svgx-native-prototype --ui-test
+          experiments/native-prototype/build/package-linux/extracted/usr/bin/svgx-native-prototype --self-test tests/fixtures/review/color-bicycle.png
+      - name: Build Windows GUI executable
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          if errorlevel 1 exit /b %errorlevel%
+          mkdir experiments\native-prototype\build-gui
+          cd experiments\native-prototype\build-gui
+          qmake ..\native.pro "CONFIG-=console"
+          if errorlevel 1 exit /b %errorlevel%
+          nmake
+          if errorlevel 1 exit /b %errorlevel%
+      - name: Exercise Windows Qt deployment
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          ./experiments/native-prototype/packaging/package-windows.ps1
+      - name: Upload development packages
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: svgx-native-development-${{ runner.os }}
+          path: |
+            experiments/native-prototype/build/package-linux/svgx-native-stage.tar.gz
+            experiments/native-prototype/build/package-linux/PKGBUILD
+            experiments/native-prototype/build/package-macos/*.zip
+            experiments/native-prototype/build/package-windows/*.zip
+            experiments/native-prototype/build/package-windows/*-setup.exe
+          if-no-files-found: error

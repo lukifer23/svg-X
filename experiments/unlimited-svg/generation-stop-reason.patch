@@ -1,0 +1,45 @@
+diff --git i/tools/mtmd/mtmd-cli.cpp w/tools/mtmd/mtmd-cli.cpp
+index 8fc8d1b..b5d2497 100644
+--- i/tools/mtmd/mtmd-cli.cpp
++++ w/tools/mtmd/mtmd-cli.cpp
+@@ -221,8 +221,10 @@ struct mtmd_cli_context {
+ 
+ static int generate_response(mtmd_cli_context & ctx, int n_predict) {
+     llama_tokens generated_tokens;
++    const char * stop_reason = "token_limit";
+     for (int i = 0; i < n_predict; i++) {
+-        if (i > n_predict || !g_is_generating || g_is_interrupted) {
++        if (!g_is_generating || g_is_interrupted) {
++            stop_reason = "interrupted";
+             LOG("\n");
+             break;
+         }
+@@ -231,7 +233,9 @@ static int generate_response(mtmd_cli_context & ctx, int n_predict) {
+         generated_tokens.push_back(token_id);
+         common_sampler_accept(ctx.smpl, token_id, true);
+ 
+-        if (llama_vocab_is_eog(ctx.vocab, token_id) || ctx.check_antiprompt(generated_tokens)) {
++        const bool eog = llama_vocab_is_eog(ctx.vocab, token_id);
++        if (eog || ctx.check_antiprompt(generated_tokens)) {
++            stop_reason = eog ? "end_of_generation_token" : "antiprompt";
+             LOG("\n");
+             break; // end of generation
+         }
+@@ -240,6 +244,7 @@ static int generate_response(mtmd_cli_context & ctx, int n_predict) {
+         fflush(stdout);
+ 
+         if (g_is_interrupted) {
++            stop_reason = "interrupted";
+             LOG("\n");
+             break;
+         }
+@@ -253,6 +258,9 @@ static int generate_response(mtmd_cli_context & ctx, int n_predict) {
+         }
+     }
+ 
++    LOG_INF("generation stopped: %s, sampled tokens: %zu, token limit: %d\n",
++            stop_reason, generated_tokens.size(), n_predict);
++
+     std::string generated_text = common_detokenize(ctx.lctx, generated_tokens);
+     common_chat_msg msg;
+     msg.role    = "assistant";

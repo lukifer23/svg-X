@@ -47,3 +47,7 @@ release/win-unpacked
 
 # Runtime data
 electron.cjs
+
+# Rust desktop build artifacts
+src-tauri/target/
+src-tauri/gen/

@@ -48,7 +48,7 @@ const decodeToRgba = async (source, resizeOptions, signal) => {
           channels: 4,
         },
       })
-    : sharp(source.path, {
+    : sharp(source.bytes ?? source.path, {
         limitInputPixels: MAX_INPUT_PIXELS,
         failOn: "error",
       });

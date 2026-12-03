@@ -1,0 +1,2467 @@
+{
+  "records": [
+    {
+      "id": "circle",
+      "input": "artifacts/unlimited-svg/red-circle.png",
+      "model_run": "artifacts/unlimited-svg/local/q2-circle-hybrid",
+      "native_run": "artifacts/unlimited-svg/native/circle-final",
+      "model": {
+        "valid": false,
+        "rendered": true,
+        "validation_issues": [
+          "Invalid SVG width: 0 1024"
+        ],
+        "mse": 0.004061566794911691,
+        "psnr_db": 23.913064001366333,
+        "bytes": 277,
+        "vector_elements": 2,
+        "resources": {
+          "command": [
+            "artifacts/unlimited-svg/llama-xyl-cuda/bin/llama-mtmd-cli",
+            "-m",
+            "artifacts/unlimited-svg/weights/Unlimited-SVG-Q2_K-local.gguf",
+            "--mmproj",
+            "artifacts/unlimited-svg/weights/mmproj-Unlimited-SVG-BF16.gguf",
+            "--image",
+            "artifacts/unlimited-svg/prepared/circle.png",
+            "-p",
+            " SVG:",
+            "--chat-template",
+            "deepseek-ocr",
+            "--temp",
+            "0",
+            "-t",
+            "6",
+            "-n",
+            "512",
+            "-c",
+            "4096",
+            "--flash-attn",
+            "off",
+            "-ngl",
+            "99",
+            "--no-mmproj-offload",
+            "--no-warmup"
+          ],
+          "elapsed_seconds": 39.016126033006,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 4571692,
+          "child_user_seconds": 189.910367,
+          "child_system_seconds": 3.749537,
+          "gpu_sample_peak_mib": 1786,
+          "gpu_samples": [
+            {
+              "elapsed_seconds": 0.5849993269948754,
+              "mib": 70
+            },
+            {
+              "elapsed_seconds": 1.1138092059991322,
+              "mib": 1742
+            },
+            {
+              "elapsed_seconds": 1.6473448569886386,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 2.1824311270029284,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 2.7158912669983692,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 3.252901697997004,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 3.7866253549873363,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 4.315911171986954,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 4.8530006729997694,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 5.386524695000844,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 5.9258297749911435,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 6.467268020001939,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 7.009725893003633,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 7.549605125008384,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 8.087734244007152,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 8.62427559599746,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 9.157132435007952,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 9.694088187010493,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 10.228724815999158,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 10.764249186002417,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 11.298396614991361,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 11.830894470011117,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 12.368078503990546,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 12.905941155011533,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 13.444335606996901,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 13.982170976989437,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 14.514516136987368,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 15.056853638991015,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 15.601297916000476,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 16.14841259800596,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 16.69341142900521,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 17.238204994006082,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 17.776572828995995,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 18.310639640985755,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 18.849035429011565,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 19.388552707008785,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 19.927870701008942,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 20.466788902995177,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 21.018007539998507,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 21.568642619997263,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 22.116118275007466,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 22.659980641998118,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 23.20039160401211,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 23.739584314986132,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 24.289392259990564,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 24.841188577003777,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 25.39172991301166,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 25.935039742005756,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 26.47357548799482,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 27.016926504991716,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 27.556452335003996,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 28.096121654991293,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 28.635323766997317,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 29.185173162986757,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 29.73504351900192,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 30.27710077399388,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 30.820900116988923,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 31.363096815010067,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 31.900647159985965,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 32.44717017898802,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 32.99651671200991,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 33.54675882999436,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 34.08871893401374,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 34.62880768798641,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 35.167242179013556,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 35.705316301988205,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 36.2440722080064,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 36.78453860399895,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 37.32352821101085,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 37.85346596498857,
+              "mib": 1784
+            },
+            {
+              "elapsed_seconds": 38.38376080201124,
+              "mib": 1786
+            }
+          ],
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "svgx": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.0007599673625003294,
+        "psnr_db": 31.192050584960107,
+        "bytes": 1159,
+        "vector_elements": 2,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "artifacts/unlimited-svg/red-circle.png",
+            "color",
+            "artifacts/unlimited-svg/native/circle-final/output.svg"
+          ],
+          "elapsed_seconds": 0.14215565600898117,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 57664,
+          "child_user_seconds": 0.107401,
+          "child_system_seconds": 0.023829,
+          "gpu_sample_peak_mib": null,
+          "gpu_samples": [],
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      }
+    },
+    {
+      "id": "shapes",
+      "input": "artifacts/unlimited-svg/three-shapes.png",
+      "model_run": "artifacts/unlimited-svg/local/q2-shapes-hybrid",
+      "native_run": "artifacts/unlimited-svg/native/shapes-final",
+      "model": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.005362349660152583,
+        "psnr_db": 22.70644870598623,
+        "bytes": 369,
+        "vector_elements": 3,
+        "resources": {
+          "command": [
+            "artifacts/unlimited-svg/llama-xyl-cuda/bin/llama-mtmd-cli",
+            "-m",
+            "artifacts/unlimited-svg/weights/Unlimited-SVG-Q2_K-local.gguf",
+            "--mmproj",
+            "artifacts/unlimited-svg/weights/mmproj-Unlimited-SVG-BF16.gguf",
+            "--image",
+            "artifacts/unlimited-svg/prepared/three-shapes.png",
+            "-p",
+            " SVG:",
+            "--chat-template",
+            "deepseek-ocr",
+            "--temp",
+            "0",
+            "-t",
+            "6",
+            "-n",
+            "2048",
+            "-c",
+            "4096",
+            "--flash-attn",
+            "off",
+            "-ngl",
+            "99",
+            "--no-mmproj-offload",
+            "--fit",
+            "off",
+            "--no-warmup"
+          ],
+          "elapsed_seconds": 42.85643590398831,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 4554380,
+          "child_user_seconds": 202.814868,
+          "child_system_seconds": 3.5951079999999997,
+          "gpu_sample_peak_mib": 1786,
+          "gpu_samples": [
+            {
+              "elapsed_seconds": 2.5261699949915055,
+              "mib": 1742
+            },
+            {
+              "elapsed_seconds": 3.0540907609974965,
+              "mib": 1742
+            },
+            {
+              "elapsed_seconds": 3.5897841559781227,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 4.124271470995154,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 4.660293112974614,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 5.198546756990254,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 5.731441113981418,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 6.270436192979105,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 6.811704590974841,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 7.356343671999639,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 7.901803978980752,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 8.441080077987863,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 8.983889275987167,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 9.526144731993554,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 10.06157093498041,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 10.597274861996993,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 11.13317934598308,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 11.66919920698274,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 12.202778985985788,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 12.735700365999946,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 13.2707128309994,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 13.80128848698223,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 14.33413693998591,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 14.866043479996733,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 15.406005040975288,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 15.94667902198853,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 16.481901863997336,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 17.021582135988865,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 17.561786062986357,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 18.09956310299458,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 18.642163790995255,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 19.187351959000807,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 19.73434168798849,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 20.28192950200173,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 20.827349226980004,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 21.365148789976956,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 21.916279322002083,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 22.45992341497913,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 22.99995995798963,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 23.548149226000533,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 24.09111388999736,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 24.632754011981888,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 25.172606109001208,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 25.70923557097558,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 26.246097299997928,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 26.7828534609871,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 27.328747609979473,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 27.873354014998768,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 28.417923140979838,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 28.966484829987166,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 29.51481436297763,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 30.052578060975065,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 30.59035333097563,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 31.12883635199978,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 31.675150191993453,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 32.2154722159903,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 32.75890482298564,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 33.30133335100254,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 33.83794147497974,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 34.37326392898103,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 34.9084672589961,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 35.44661579298554,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 35.986206069996115,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 36.53255804197397,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 37.07740308900247,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 37.62581984899589,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 38.175736029981636,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 38.71228013400105,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 39.25043523099157,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 39.79133240898955,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 40.32812185498187,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 40.86637730099028,
+              "mib": 1752
+            },
+            {
+              "elapsed_seconds": 41.39597858997877,
+              "mib": 1772
+            },
+            {
+              "elapsed_seconds": 41.92530341798556,
+              "mib": 1786
+            },
+            {
+              "elapsed_seconds": 42.45291479199659,
+              "mib": 86
+            }
+          ],
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "svgx": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.0012470308426296877,
+        "psnr_db": 29.041228050473325,
+        "bytes": 1620,
+        "vector_elements": 4,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "artifacts/unlimited-svg/three-shapes.png",
+            "color",
+            "artifacts/unlimited-svg/native/shapes-final/output.svg"
+          ],
+          "elapsed_seconds": 0.1520398370048497,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 58136,
+          "child_user_seconds": 0.122517,
+          "child_system_seconds": 0.021911,
+          "gpu_sample_peak_mib": null,
+          "gpu_samples": [],
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      }
+    },
+    {
+      "id": "bicycle",
+      "input": "tests/fixtures/review/color-bicycle.png",
+      "model_run": "artifacts/unlimited-svg/local/q2-bicycle-hybrid",
+      "native_run": "artifacts/unlimited-svg/native/bicycle-final",
+      "model": {
+        "valid": false,
+        "reason": "No complete SVG element in output",
+        "resources": {
+          "command": [
+            "artifacts/unlimited-svg/llama-xyl-cuda/bin/llama-mtmd-cli",
+            "-m",
+            "artifacts/unlimited-svg/weights/Unlimited-SVG-Q2_K-local.gguf",
+            "--mmproj",
+            "artifacts/unlimited-svg/weights/mmproj-Unlimited-SVG-BF16.gguf",
+            "--image",
+            "artifacts/unlimited-svg/prepared/bicycle.png",
+            "-p",
+            " SVG:",
+            "--chat-template",
+            "deepseek-ocr",
+            "--temp",
+            "0",
+            "-t",
+            "6",
+            "-n",
+            "4096",
+            "-c",
+            "8192",
+            "--flash-attn",
+            "off",
+            "-ngl",
+            "99",
+            "--no-mmproj-offload",
+            "--fit",
+            "off",
+            "--no-warmup"
+          ],
+          "elapsed_seconds": 67.28324067400536,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 4562840,
+          "child_user_seconds": 227.596677,
+          "child_system_seconds": 3.719469,
+          "gpu_sample_peak_mib": 2016,
+          "gpu_samples": [
+            {
+              "elapsed_seconds": 2.5213122080022004,
+              "mib": 1972
+            },
+            {
+              "elapsed_seconds": 3.050349549012026,
+              "mib": 1972
+            },
+            {
+              "elapsed_seconds": 3.5838851660082582,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 4.115908898005728,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 4.6519695869938005,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 5.1854918700119015,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 5.718009581993101,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 6.246642333018826,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 6.778176182997413,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 7.310958995018154,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 7.848987297998974,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 8.391039784997702,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 8.932337562000612,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 9.475018312019529,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 10.010300727997674,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 10.552935031009838,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 11.096028967993334,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 11.639426448004087,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 12.183668687008321,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 12.71485778101487,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 13.24871820199769,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 13.792127563996473,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 14.324926178000169,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 14.860491989005823,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 15.397071439016145,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 15.928460650000488,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 16.46068657701835,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 16.997549149004044,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 17.533437348000007,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 18.06500808201963,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 18.597654020006303,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 19.129744472011225,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 19.663161570992088,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 20.20353357901331,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 20.750950996996835,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 21.28901909000706,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 21.83167285300442,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 22.38032829100848,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 22.919907286996022,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 23.458160339010647,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 24.011667478014715,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 24.56321063201176,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 25.11261116300011,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 25.66323167999508,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 26.213640770001803,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 26.75777799601201,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 27.300665070011746,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 27.84359087701887,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 28.385966649017064,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 28.92933564001578,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 29.471393443993293,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 30.010804035991896,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 30.566992083011428,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 31.106337342003826,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 31.648259200999746,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 32.18758983301814,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 32.73638485799893,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 33.28528311601258,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 33.83609539701138,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 34.385014875995694,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 34.92758077799226,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 35.46938437499921,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 36.01296502701007,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 36.553843283007154,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 37.095692758011864,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 37.63928128499538,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 38.183736944018165,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 38.72281187801855,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 39.26257631901535,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 39.80112159499549,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 40.34100026200758,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 40.879950870992616,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 41.41777682499378,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 41.947389570996165,
+              "mib": 2014
+            },
+            {
+              "elapsed_seconds": 42.476706971996464,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 43.00694896400091,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 43.53510355600156,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 44.06482966701151,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 44.5944517920143,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 45.124272660992574,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 45.65336269501131,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 46.18336957501015,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 46.71353647601791,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 47.243779020005604,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 47.77299835800659,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 48.30296895999345,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 48.83351374199265,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 49.36287877499126,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 49.891501431004144,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 50.42200940501061,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 50.951032595010474,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 51.48143247500411,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 52.01011328099412,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 52.54114916999242,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 53.07287162999273,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 53.60144524401403,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 54.12981134900474,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 54.659426393016474,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 55.18947430301341,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 55.71899572201073,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 56.24859426601324,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 56.7781088030024,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 57.3076793240034,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 57.83926023999811,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 58.369453663995955,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 58.902119562000735,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 59.434647250018315,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 59.96419651200995,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 60.493759331002366,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 61.02406699099811,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 61.55446574301459,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 62.08641996199731,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 62.6173800000106,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 63.14771508300328,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 63.67863659901195,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 64.20935925201047,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 64.7395029340114,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 65.27020138100488,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 65.79932871100027,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 66.32950070800143,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 66.8597103249922,
+              "mib": 2016
+            }
+          ],
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "svgx": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.005740846044568229,
+        "psnr_db": 22.410240996906467,
+        "bytes": 335314,
+        "vector_elements": 8,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "tests/fixtures/review/color-bicycle.png",
+            "color",
+            "artifacts/unlimited-svg/native/bicycle-final/output.svg"
+          ],
+          "elapsed_seconds": 4.702970398997422,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 153740,
+          "child_user_seconds": 4.476925,
+          "child_system_seconds": 0.207788,
+          "gpu_sample_peak_mib": null,
+          "gpu_samples": [],
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      }
+    },
+    {
+      "id": "patent-bw",
+      "input": "tests/fixtures/review/velocipede-patent-scan.png",
+      "model_run": "artifacts/unlimited-svg/local/q2-patent-hybrid",
+      "native_run": "artifacts/unlimited-svg/native/patent-final",
+      "model": {
+        "valid": false,
+        "reason": "No complete SVG element in output",
+        "resources": {
+          "command": [
+            "artifacts/unlimited-svg/llama-xyl-cuda/bin/llama-mtmd-cli",
+            "-m",
+            "artifacts/unlimited-svg/weights/Unlimited-SVG-Q2_K-local.gguf",
+            "--mmproj",
+            "artifacts/unlimited-svg/weights/mmproj-Unlimited-SVG-BF16.gguf",
+            "--image",
+            "artifacts/unlimited-svg/prepared/patent.png",
+            "-p",
+            " SVG:",
+            "--chat-template",
+            "deepseek-ocr",
+            "--temp",
+            "0",
+            "-t",
+            "6",
+            "-n",
+            "4096",
+            "-c",
+            "8192",
+            "--flash-attn",
+            "off",
+            "-ngl",
+            "99",
+            "--no-mmproj-offload",
+            "--fit",
+            "off",
+            "--no-warmup"
+          ],
+          "elapsed_seconds": 66.43262605302152,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 4562768,
+          "child_user_seconds": 231.055635,
+          "child_system_seconds": 3.743001,
+          "gpu_sample_peak_mib": 2016,
+          "gpu_samples": [
+            {
+              "elapsed_seconds": 0.5591774960048497,
+              "mib": 1208
+            },
+            {
+              "elapsed_seconds": 1.0867154400038999,
+              "mib": 1972
+            },
+            {
+              "elapsed_seconds": 1.6183928950049449,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 2.157810636010254,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 2.690254854009254,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 3.2304795140225906,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 3.7632629510189872,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 4.292157589021372,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 4.830880885012448,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 5.367795286001638,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 5.904901308007538,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 6.44135616501444,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 6.976920016022632,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 7.513255427998956,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 8.050876050023362,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 8.58861011499539,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 9.126347266021185,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 9.664956068008905,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 10.203738487005467,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 10.73795093499939,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 11.271284030022798,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 11.805638757010456,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 12.338493882009061,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 12.871409590996336,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 13.411110740009462,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 13.951547523000045,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 14.48949665602413,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 15.028786581009626,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 15.568505585019011,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 16.109694495011354,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 16.64581729102065,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 17.18712260000757,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 17.723903555015568,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 18.263394731009612,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 18.79908826999599,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 19.338098572014133,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 19.87702963402262,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 20.417203605000395,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 20.955115210002987,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 21.493241829011822,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 22.040325905021746,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 22.58967939199647,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 23.134373792010592,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 23.677661875000922,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 24.219154168997193,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 24.761563349020435,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 25.302160819002893,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 25.84404446100234,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 26.386108652019175,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 26.92846678601927,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 27.470737406023545,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 28.012369914999,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 28.55220365000423,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 29.08921728801215,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 29.63067819501157,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 30.169034138001734,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 30.708306367014302,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 31.243852494022576,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 31.78162205501576,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 32.318905491003534,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 32.85587425599806,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 33.39227405001293,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 33.92865098101902,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 34.46397072300897,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 34.99949438800104,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 35.535722850996535,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 36.072733495995635,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 36.60881396001787,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 37.14422561600804,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 37.68974090600386,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 38.228601452021394,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 38.76806628701161,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 39.304201084014494,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 39.84248564700829,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 40.37942095199833,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 40.90814827999566,
+              "mib": 2014
+            },
+            {
+              "elapsed_seconds": 41.437377392023336,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 41.96658244999708,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 42.495620964007685,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 43.02551801400841,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 43.55428318399936,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 44.08302152401302,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 44.6122230150213,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 45.142140034004115,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 45.67235395099851,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 46.2022386790195,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 46.732901712006424,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 47.263415234017884,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 47.79337964201113,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 48.323144616006175,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 48.8546943179972,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 49.384898098011035,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 49.91404718300328,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 50.44457078501,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 50.9740035640134,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 51.503237509023165,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 52.03294105801615,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 52.563125212007435,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 53.09274730802281,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 53.62883279900416,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 54.15933790701092,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 54.68926930602174,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 55.218515034008306,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 55.747469905996695,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 56.27739102600026,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 56.809279619017616,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 57.33868013002211,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 57.86932729699765,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 58.40014475499629,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 58.929852374014445,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 59.46037149100448,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 59.990185321017634,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 60.523189964995254,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 61.0533020660223,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 61.584247757011326,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 62.11636167601682,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 62.647174106008606,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 63.178400354023324,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 63.70809533199645,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 64.23821194301127,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 64.76802899999893,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 65.29795538302278,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 65.8277560500137,
+              "mib": 2016
+            }
+          ],
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "svgx": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.06653576528363354,
+        "psnr_db": 11.769448435705176,
+        "bytes": 16444,
+        "vector_elements": 1,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "tests/fixtures/review/velocipede-patent-scan.png",
+            "bw",
+            "artifacts/unlimited-svg/native/patent-final/output.svg"
+          ],
+          "elapsed_seconds": 0.35410421699634753,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 109044,
+          "child_user_seconds": 0.269721,
+          "child_system_seconds": 0.075653,
+          "gpu_sample_peak_mib": null,
+          "gpu_samples": [],
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      }
+    },
+    {
+      "id": "patent-color",
+      "input": "tests/fixtures/review/velocipede-patent-scan.png",
+      "model_run": "artifacts/unlimited-svg/local/q2-patent-hybrid",
+      "native_run": "artifacts/unlimited-svg/native/patent-color",
+      "model": {
+        "valid": false,
+        "reason": "No complete SVG element in output",
+        "resources": {
+          "command": [
+            "artifacts/unlimited-svg/llama-xyl-cuda/bin/llama-mtmd-cli",
+            "-m",
+            "artifacts/unlimited-svg/weights/Unlimited-SVG-Q2_K-local.gguf",
+            "--mmproj",
+            "artifacts/unlimited-svg/weights/mmproj-Unlimited-SVG-BF16.gguf",
+            "--image",
+            "artifacts/unlimited-svg/prepared/patent.png",
+            "-p",
+            " SVG:",
+            "--chat-template",
+            "deepseek-ocr",
+            "--temp",
+            "0",
+            "-t",
+            "6",
+            "-n",
+            "4096",
+            "-c",
+            "8192",
+            "--flash-attn",
+            "off",
+            "-ngl",
+            "99",
+            "--no-mmproj-offload",
+            "--fit",
+            "off",
+            "--no-warmup"
+          ],
+          "elapsed_seconds": 66.43262605302152,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 4562768,
+          "child_user_seconds": 231.055635,
+          "child_system_seconds": 3.743001,
+          "gpu_sample_peak_mib": 2016,
+          "gpu_samples": [
+            {
+              "elapsed_seconds": 0.5591774960048497,
+              "mib": 1208
+            },
+            {
+              "elapsed_seconds": 1.0867154400038999,
+              "mib": 1972
+            },
+            {
+              "elapsed_seconds": 1.6183928950049449,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 2.157810636010254,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 2.690254854009254,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 3.2304795140225906,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 3.7632629510189872,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 4.292157589021372,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 4.830880885012448,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 5.367795286001638,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 5.904901308007538,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 6.44135616501444,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 6.976920016022632,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 7.513255427998956,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 8.050876050023362,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 8.58861011499539,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 9.126347266021185,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 9.664956068008905,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 10.203738487005467,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 10.73795093499939,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 11.271284030022798,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 11.805638757010456,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 12.338493882009061,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 12.871409590996336,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 13.411110740009462,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 13.951547523000045,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 14.48949665602413,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 15.028786581009626,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 15.568505585019011,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 16.109694495011354,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 16.64581729102065,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 17.18712260000757,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 17.723903555015568,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 18.263394731009612,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 18.79908826999599,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 19.338098572014133,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 19.87702963402262,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 20.417203605000395,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 20.955115210002987,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 21.493241829011822,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 22.040325905021746,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 22.58967939199647,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 23.134373792010592,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 23.677661875000922,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 24.219154168997193,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 24.761563349020435,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 25.302160819002893,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 25.84404446100234,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 26.386108652019175,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 26.92846678601927,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 27.470737406023545,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 28.012369914999,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 28.55220365000423,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 29.08921728801215,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 29.63067819501157,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 30.169034138001734,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 30.708306367014302,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 31.243852494022576,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 31.78162205501576,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 32.318905491003534,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 32.85587425599806,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 33.39227405001293,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 33.92865098101902,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 34.46397072300897,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 34.99949438800104,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 35.535722850996535,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 36.072733495995635,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 36.60881396001787,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 37.14422561600804,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 37.68974090600386,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 38.228601452021394,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 38.76806628701161,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 39.304201084014494,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 39.84248564700829,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 40.37942095199833,
+              "mib": 1982
+            },
+            {
+              "elapsed_seconds": 40.90814827999566,
+              "mib": 2014
+            },
+            {
+              "elapsed_seconds": 41.437377392023336,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 41.96658244999708,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 42.495620964007685,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 43.02551801400841,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 43.55428318399936,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 44.08302152401302,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 44.6122230150213,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 45.142140034004115,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 45.67235395099851,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 46.2022386790195,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 46.732901712006424,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 47.263415234017884,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 47.79337964201113,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 48.323144616006175,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 48.8546943179972,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 49.384898098011035,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 49.91404718300328,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 50.44457078501,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 50.9740035640134,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 51.503237509023165,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 52.03294105801615,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 52.563125212007435,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 53.09274730802281,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 53.62883279900416,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 54.15933790701092,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 54.68926930602174,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 55.218515034008306,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 55.747469905996695,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 56.27739102600026,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 56.809279619017616,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 57.33868013002211,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 57.86932729699765,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 58.40014475499629,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 58.929852374014445,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 59.46037149100448,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 59.990185321017634,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 60.523189964995254,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 61.0533020660223,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 61.584247757011326,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 62.11636167601682,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 62.647174106008606,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 63.178400354023324,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 63.70809533199645,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 64.23821194301127,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 64.76802899999893,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 65.29795538302278,
+              "mib": 2016
+            },
+            {
+              "elapsed_seconds": 65.8277560500137,
+              "mib": 2016
+            }
+          ],
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "svgx": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.003060409856811771,
+        "psnr_db": 25.142204079523374,
+        "bytes": 84731,
+        "vector_elements": 8,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "tests/fixtures/review/velocipede-patent-scan.png",
+            "color",
+            "artifacts/unlimited-svg/native/patent-color/output.svg"
+          ],
+          "elapsed_seconds": 0.5853284640179481,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 76984,
+          "child_user_seconds": 0.525639,
+          "child_system_seconds": 0.044789999999999996,
+          "gpu_sample_peak_mib": null,
+          "gpu_samples": [],
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      }
+    }
+  ],
+  "note": "RGB MSE/PSNR against the original raster at 512x512 on white. Model failures count as failures and are not assigned invented images. CPU cold runs include model loading; SVG-X cold runs include Qt startup."
+}

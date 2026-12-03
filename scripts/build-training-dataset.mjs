@@ -2,69 +2,19 @@ import {
   mkdir,
   open,
   readFile,
+  realpath,
   rename,
-  stat,
   writeFile,
 } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
-import { optimize } from "svgo";
+import { validateSvg } from "./training-svg-validation.mjs";
 import { rasterSha256, sha256 } from "./training-dataset-hashes.mjs";
 
 const MAX_SVG_BYTES = 2 * 1024 * 1024;
 const MAX_RASTER_PIXELS = 16_000_000;
 const requiredText = (value) =>
   typeof value === "string" && value.trim() === value && value.length > 0;
-
-const validateSvg = (svg, source) => {
-  if (/<!\s*(?:DOCTYPE|ENTITY)\b/i.test(svg))
-    throw new Error(`XML declarations are forbidden in ${source}`);
-  if (/<\?xml-stylesheet\b/i.test(svg))
-    throw new Error(`External stylesheets are forbidden in ${source}`);
-  let root = false;
-  optimize(svg, {
-    path: source,
-    plugins: [
-      {
-        name: "self-contained-svg",
-        fn: () => ({
-          element: {
-            enter(node) {
-              if (node.name === "svg") root = true;
-              if (
-                [
-                  "script",
-                  "foreignobject",
-                  "image",
-                  "feimage",
-                  "style",
-                ].includes(node.name.toLowerCase())
-              )
-                throw new Error(
-                  `Unsupported SVG element in ${source}: ${node.name}`,
-                );
-              for (const [name, value] of Object.entries(node.attributes)) {
-                const attribute = name.toLowerCase();
-                if (
-                  attribute.startsWith("on") ||
-                  ((attribute === "href" || attribute.endsWith(":href")) &&
-                    !/^#[\w.-]+$/.test(value)) ||
-                  attribute === "style" ||
-                  (/url\s*\(/i.test(value) &&
-                    !/^url\(\s*#[\w.-]+\s*\)$/.test(value))
-                )
-                  throw new Error(
-                    `Unsupported SVG reference or style in ${source}: ${name}`,
-                  );
-              }
-            },
-          },
-        }),
-      },
-    ],
-  });
-  if (!root) throw new Error(`Missing SVG root in ${source}`);
-};
 
 const randomGenerator = (key) => {
   let state = Number.parseInt(sha256(key).slice(0, 8), 16);
@@ -136,7 +86,52 @@ if (
     "Invalid manifest limits (1–10000 SVGs, 1–32 variants, 16–2048 px, nonempty seed)",
   );
 
-const manifestDirectory = path.dirname(manifestPath);
+const manifestDirectory = await realpath(path.dirname(manifestPath));
+const sourceFile = async (relative, limit, description) => {
+  const source = path.resolve(manifestDirectory, relative);
+  const within = path.relative(manifestDirectory, source);
+  if (
+    !within ||
+    within === ".." ||
+    within.startsWith(`..${path.sep}`) ||
+    path.isAbsolute(within)
+  )
+    throw new Error(
+      `${description} must be inside the manifest directory: ${relative}`,
+    );
+  const actual = await realpath(source);
+  const actualWithin = path.relative(manifestDirectory, actual);
+  if (
+    !actualWithin ||
+    actualWithin === ".." ||
+    actualWithin.startsWith(`..${path.sep}`) ||
+    path.isAbsolute(actualWithin)
+  )
+    throw new Error(
+      `${description} must be inside the manifest directory: ${relative}`,
+    );
+  const file = await open(actual, "r");
+  try {
+    const info = await file.stat();
+    if (!info.isFile() || info.size === 0 || info.size > limit)
+      throw new Error(`Invalid ${description} size: ${relative}`);
+    // Bound the read itself, not just the initial stat of a file that can grow.
+    const chunks = [];
+    let length = 0;
+    while (length <= limit) {
+      const chunk = Buffer.allocUnsafe(Math.min(65536, limit + 1 - length));
+      const { bytesRead } = await file.read(chunk, 0, chunk.length, null);
+      if (!bytesRead) break;
+      length += bytesRead;
+      chunks.push(chunk.subarray(0, bytesRead));
+    }
+    if (length > limit)
+      throw new Error(`Invalid ${description} size: ${relative}`);
+    return Buffer.concat(chunks, length);
+  } finally {
+    await file.close();
+  }
+};
 const noticeFiles = new Map();
 for (const filename of notices) {
   if (
@@ -145,19 +140,13 @@ for (const filename of notices) {
     path.extname(filename) !== ".txt"
   )
     throw new Error("Each license notice must be a relative .txt file");
-  const source = path.resolve(manifestDirectory, filename);
-  const relative = path.relative(manifestDirectory, source);
-  const name = path.basename(source);
-  if (
-    relative.split(path.sep)[0] === ".." ||
-    path.isAbsolute(relative) ||
-    noticeFiles.has(name)
-  )
+  const name = path.basename(filename);
+  if (noticeFiles.has(name))
     throw new Error(`Invalid or duplicate license notice: ${filename}`);
-  const info = await stat(source);
-  if (!info.isFile() || info.size === 0 || info.size > 128 * 1024)
-    throw new Error(`Invalid license notice size: ${filename}`);
-  noticeFiles.set(name, await readFile(source));
+  noticeFiles.set(
+    name,
+    await sourceFile(filename, 128 * 1024, "license notice"),
+  );
 }
 const seen = new Set();
 const rasterGroups = new Map();
@@ -180,11 +169,15 @@ try {
       throw new Error(
         "Each item needs a relative SVG path, a source family group, and an explicit license",
       );
+    for (const name of ["sourceRepository", "sourceRevision", "sourceGroup"]) {
+      if (
+        item[name] !== undefined &&
+        (!requiredText(item[name]) || item[name].length > 2048)
+      )
+        throw new Error(`Invalid ${name} for ${item.svg}`);
+    }
     const source = path.resolve(manifestDirectory, item.svg);
-    const info = await stat(source);
-    if (!info.isFile() || info.size > MAX_SVG_BYTES)
-      throw new Error(`SVG source exceeds file limits: ${item.svg}`);
-    const svg = await readFile(source);
+    const svg = await sourceFile(item.svg, MAX_SVG_BYTES, "SVG source");
     const digest = sha256(svg);
     if (seen.has(digest)) throw new Error(`Duplicate SVG content: ${item.svg}`);
     seen.add(digest);
@@ -241,6 +234,11 @@ try {
         height,
         group: item.group,
         license: item.license,
+        ...(item.sourceRepository
+          ? { sourceRepository: item.sourceRepository }
+          : {}),
+        ...(item.sourceRevision ? { sourceRevision: item.sourceRevision } : {}),
+        ...(item.sourceGroup ? { sourceGroup: item.sourceGroup } : {}),
         source: item.svg,
         sourceSha256: digest,
         targetPixelSha256,

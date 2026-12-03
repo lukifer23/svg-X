@@ -1,0 +1,189 @@
+{
+  "summary": {
+    "count": 12,
+    "valid_model_outputs": 3,
+    "model_mean_mse_valid_only": 0.23122789186650752,
+    "native_color_mean_mse_valid_subset": 0.05082065416546131,
+    "native_bw_mean_mse_valid_subset": 0.05490112476771781,
+    "model_median_cold_wall_ms": 1915.0890600000002,
+    "native_color_median_cold_wall_ms": 168.4305505000002,
+    "native_bw_median_cold_wall_ms": 260.33451200000127
+  },
+  "results": [
+    {
+      "id": "00",
+      "group": "lucide:arrow-down-to-dot",
+      "native_bw_wall_ms": 250.49997899999997,
+      "native_bw_internal_ms": 173.936697,
+      "native_bw_mse": 0.003801809250048062,
+      "native_color_wall_ms": 166.070472,
+      "native_color_internal_ms": 93.192315,
+      "native_color_mse": 0.026851747975536185,
+      "model_wall_ms": 1890.6095429999998,
+      "model": {
+        "ended": true,
+        "characters": 227,
+        "generation_ms": 320.97,
+        "output": "artifacts/sequence-cli-strict-eval/00-model.svg"
+      },
+      "model_mse": 0.23644724234669254,
+      "model_valid": true
+    },
+    {
+      "id": "01",
+      "group": "lucide:arrow-right-to-line",
+      "native_bw_wall_ms": 246.62392299999965,
+      "native_bw_internal_ms": 168.75128,
+      "native_bw_mse": 0.0954446381800274,
+      "native_color_wall_ms": 164.885765,
+      "native_color_internal_ms": 89.860406,
+      "native_color_mse": 0.08028398782920577,
+      "model_wall_ms": 1817.6741710000001,
+      "model_valid": false,
+      "error": "file://experiments/ml-sequence/validate-output.mjs:17\n   if(command!==null&&(args.length||(arity[command.toUpperCase()]>0&&!completed)))throw new Error('Incomplete path command');\n                                                                                        ^\n\nError: Incomplete path command\n    at validatePath (file://experiments/ml-sequence/validate-output.mjs:17:89)\n    at Object.enter (file:/"
+    },
+    {
+      "id": "02",
+      "group": "lucide:beaker",
+      "native_bw_wall_ms": 237.44374600000083,
+      "native_bw_internal_ms": 160.626115,
+      "native_bw_mse": 0.22124274993391693,
+      "native_color_wall_ms": 165.39316099999996,
+      "native_color_internal_ms": 88.911814,
+      "native_color_mse": 0.10546023839988966,
+      "model_wall_ms": 1873.663208,
+      "model_valid": false,
+      "error": "file://node_modules/svgo/lib/parser.js:194\n    const error = new SvgoParserError(\n                  ^\n\nSvgoParserError: model output:1:206: Invalid attribute name\n    at sax.onerror (file://node_modules/svgo/lib/parser.js:194:19)\n    at emit (node_modules/sax/lib/sax.js:745:35)\n    at error (node_modules/sax/lib/sa"
+    },
+    {
+      "id": "03",
+      "group": "lucide:chart-bar-decreasing",
+      "native_bw_wall_ms": 273.03272599999946,
+      "native_bw_internal_ms": 171.076454,
+      "native_bw_mse": 0.007624351211072627,
+      "native_color_wall_ms": 168.14673500000026,
+      "native_color_internal_ms": 92.222512,
+      "native_color_mse": 0.005125657799885253,
+      "model_wall_ms": 1946.7676930000007,
+      "model_valid": false,
+      "error": "file://experiments/ml-sequence/validate-output.mjs:17\n   if(command!==null&&(args.length||(arity[command.toUpperCase()]>0&&!completed)))throw new Error('Incomplete path command');\n                                                                                        ^\n\nError: Incomplete path command\n    at validatePath (file://experiments/ml-sequence/validate-output.mjs:17:89)\n    at Object.enter (file:/"
+    },
+    {
+      "id": "04",
+      "group": "lucide:chart-bar",
+      "native_bw_wall_ms": 269.8926790000005,
+      "native_bw_internal_ms": 171.660004,
+      "native_bw_mse": 0.023432870620675145,
+      "native_color_wall_ms": 172.5724769999997,
+      "native_color_internal_ms": 96.818515,
+      "native_color_mse": 0.02395101568507334,
+      "model_wall_ms": 1981.639815999999,
+      "model_valid": false,
+      "error": "file://experiments/ml-sequence/convert.mjs:18\n if(!info.ended)throw new Error('Model did not finish SVG generation');\n                      ^\n\nError: Model did not finish SVG generation\n    at file://experiments/ml-sequence/convert.mjs:18:23\n\nNode.js v24.19.0\n"
+    },
+    {
+      "id": "05",
+      "group": "lucide:chart-bar",
+      "native_bw_wall_ms": 251.7442060000012,
+      "native_bw_internal_ms": 175.213188,
+      "native_bw_mse": 0.013936376633987042,
+      "native_color_wall_ms": 168.06063099999847,
+      "native_color_internal_ms": 92.090561,
+      "native_color_mse": 0.05053825076292829,
+      "model_wall_ms": 2087.9564850000006,
+      "model_valid": false,
+      "error": "file://experiments/ml-sequence/convert.mjs:18\n if(!info.ended)throw new Error('Model did not finish SVG generation');\n                      ^\n\nError: Model did not finish SVG generation\n    at file://experiments/ml-sequence/convert.mjs:18:23\n\nNode.js v24.19.0\n"
+    },
+    {
+      "id": "06",
+      "group": "lucide:chart-no-axes-column",
+      "native_bw_wall_ms": 263.65789700000096,
+      "native_bw_internal_ms": 183.819449,
+      "native_bw_mse": 0.10034149650975538,
+      "native_color_wall_ms": 181.88654999999926,
+      "native_color_internal_ms": 93.679088,
+      "native_color_mse": 0.08394429501273831,
+      "model_wall_ms": 1874.796737999999,
+      "model_valid": false,
+      "error": "file://node_modules/svgo/lib/parser.js:194\n    const error = new SvgoParserError(\n                  ^\n\nSvgoParserError: model output:1:206: Invalid attribute name\n    at sax.onerror (file://node_modules/svgo/lib/parser.js:194:19)\n    at emit (node_modules/sax/lib/sax.js:745:35)\n    at error (node_modules/sax/lib/sa"
+    },
+    {
+      "id": "07",
+      "group": "lucide:chevrons-left-right-ellipsis",
+      "native_bw_wall_ms": 253.47095000000263,
+      "native_bw_internal_ms": 175.51245,
+      "native_bw_mse": 0.006290857182333747,
+      "native_color_wall_ms": 167.10886100000062,
+      "native_color_internal_ms": 89.599178,
+      "native_color_mse": 0.016366703161043973,
+      "model_wall_ms": 1875.123317999998,
+      "model_valid": false,
+      "error": "file://experiments/ml-sequence/validate-output.mjs:17\n   if(command!==null&&(args.length||(arity[command.toUpperCase()]>0&&!completed)))throw new Error('Incomplete path command');\n                                                                                        ^\n\nError: Incomplete path command\n    at validatePath (file://experiments/ml-sequence/validate-output.mjs:17:89)\n    at Object.enter (file:/"
+    },
+    {
+      "id": "08",
+      "group": "lucide:chevrons-to-axis-dashed-vertical",
+      "native_bw_wall_ms": 271.6572780000024,
+      "native_bw_internal_ms": 169.688687,
+      "native_bw_mse": 0.11330194891988632,
+      "native_color_wall_ms": 171.31980599999952,
+      "native_color_internal_ms": 91.753953,
+      "native_color_mse": 0.07492391372909253,
+      "model_wall_ms": 1912.4727960000018,
+      "model": {
+        "ended": true,
+        "characters": 220,
+        "generation_ms": 290.69,
+        "output": "artifacts/sequence-cli-strict-eval/08-model.svg"
+      },
+      "model_mse": 0.20020477025062458,
+      "model_valid": true
+    },
+    {
+      "id": "09",
+      "group": "lucide:chevrons-to-axis-dashed-vertical",
+      "native_bw_wall_ms": 257.0111270000016,
+      "native_bw_internal_ms": 176.485093,
+      "native_bw_mse": 0.006527946733227557,
+      "native_color_wall_ms": 178.81238400000075,
+      "native_color_internal_ms": 100.814331,
+      "native_color_mse": 0.005421626447759954,
+      "model_wall_ms": 1917.7053239999987,
+      "model_valid": false,
+      "error": "file://node_modules/svgo/lib/parser.js:194\n    const error = new SvgoParserError(\n                  ^\n\nSvgoParserError: model output:1:206: Invalid attribute name\n    at sax.onerror (file://node_modules/svgo/lib/parser.js:194:19)\n    at emit (node_modules/sax/lib/sax.js:745:35)\n    at error (node_modules/sax/lib/sa"
+    },
+    {
+      "id": "10",
+      "group": "lucide:egg",
+      "native_bw_wall_ms": 272.5057349999988,
+      "native_bw_internal_ms": 174.371713,
+      "native_bw_mse": 0.0834378942293828,
+      "native_color_wall_ms": 168.71436600000015,
+      "native_color_internal_ms": 92.180226,
+      "native_color_mse": 0.08736161422289407,
+      "model_wall_ms": 1959.847364000001,
+      "model_valid": false,
+      "error": "file://node_modules/svgo/lib/parser.js:194\n    const error = new SvgoParserError(\n                  ^\n\nSvgoParserError: model output:1:206: Invalid attribute name\n    at sax.onerror (file://node_modules/svgo/lib/parser.js:194:19)\n    at emit (node_modules/sax/lib/sax.js:745:35)\n    at error (node_modules/sax/lib/sa"
+    },
+    {
+      "id": "11",
+      "group": "lucide:frame",
+      "native_bw_wall_ms": 268.8090059999995,
+      "native_bw_internal_ms": 170.898306,
+      "native_bw_mse": 0.047599616133219065,
+      "native_color_wall_ms": 171.44649100000242,
+      "native_color_internal_ms": 91.978795,
+      "native_color_mse": 0.05068630079175521,
+      "model_wall_ms": 1956.9320849999967,
+      "model": {
+        "ended": true,
+        "characters": 212,
+        "generation_ms": 275.88,
+        "output": "artifacts/sequence-cli-strict-eval/11-model.svg"
+      },
+      "model_mse": 0.25703166300220553,
+      "model_valid": true
+    }
+  ],
+  "note": "64x64 held-out icons; each cold ML run starts Node and Python/PyTorch. Invalid or blank model outputs are failures and excluded from the conditional MSE."
+}

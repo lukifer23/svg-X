@@ -1,13 +1,20 @@
 import { createReadStream } from "node:fs";
-import { lstat, readFile, realpath } from "node:fs/promises";
+import { lstat, readFile, realpath, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { createInterface } from "node:readline";
 import sharp from "sharp";
 import { rasterSha256, sha256 } from "./training-dataset-hashes.mjs";
 
 const [dataset, ...extra] = process.argv.slice(2);
-if (!dataset || extra.length)
-  throw new Error("Usage: npm run dataset:audit -- dataset-directory");
+if (
+  !dataset ||
+  (extra.length !== 0 &&
+    (extra.length !== 2 || extra[0] !== "--similarity-graph"))
+)
+  throw new Error(
+    "Usage: npm run dataset:audit -- dataset-directory [--similarity-graph new-file.json]",
+  );
+const graphPath = extra.length ? extra[1] : null;
 
 const root = await realpath(dataset);
 const expected = new Set(["train", "validation", "test"]);
@@ -195,11 +202,12 @@ for (const [file, item] of targets)
 let compared = 0;
 let flagged = 0;
 const threshold = 0.82;
+const edges = [];
 for (const [index, left] of samples.entries())
   for (let i = index + 1; i < samples.length; i += 1) {
     const right = samples[i];
-    if (left.split === right.split) continue;
-    compared += 1;
+    if (left.split === right.split && !graphPath) continue;
+    if (left.split !== right.split) compared += 1;
     if (
       Math.min(left.area, right.area) <
       threshold * Math.max(left.area, right.area)
@@ -211,11 +219,21 @@ for (const [index, left] of samples.entries())
     const union = left.area + right.area - intersection;
     const iou = union ? intersection / union : 1;
     if (iou < threshold) continue;
+    if (graphPath) {
+      if (edges.length >= 1_000_000)
+        throw new Error("Similarity graph exceeds its safety limit");
+      edges.push([left.source, right.source, iou]);
+    }
+    if (left.split === right.split) continue;
     flagged += 1;
     console.error(
       `Review cross-split silhouettes ${left.source} (${left.split}) and ${right.source} (${right.split}), IoU ${iou.toFixed(3)}`,
     );
   }
+if (graphPath)
+  await writeFile(graphPath, JSON.stringify({ threshold, edges }) + "\n", {
+    flag: "wx",
+  });
 console.log(
   JSON.stringify({
     rows,

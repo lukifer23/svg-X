@@ -1,0 +1,445 @@
+{
+  "metadata": {
+    "platform": "Linux-7.2.15-4-omarchy-x86_64-with-glibc2.44",
+    "machine": "x86_64",
+    "processor": "",
+    "qt_version": "6.12.0",
+    "binary_sha256": "8bdd7011a863142544395fbe77f974c806d6e474a1bd9436cc3fb678affac756",
+    "runs": 3,
+    "warmups": 1
+  },
+  "cases": [
+    {
+      "fixture": "simple",
+      "fixture_sha256": "2f485103349660373a14a6ad214ceffcd8a95ab49086b210eb96fd79832fa5eb",
+      "mode": "bw",
+      "median_wall_ms": 243.2,
+      "median_peak_rss_kib": 116708,
+      "samples": [
+        {
+          "wall_ms": 243.3,
+          "peak_rss_kib": 116656,
+          "svg_sha256": "0d0fbfa201bafce4b65bf358433b65d513841942cbff9bfd8e9c354e48c3f781",
+          "svg_bytes": 145,
+          "native": {
+            "elapsed_ms": 170.673441,
+            "stages": {
+              "cache": 0,
+              "svg": 0,
+              "trace": 4
+            },
+            "svg_bytes": 145
+          }
+        },
+        {
+          "wall_ms": 243.2,
+          "peak_rss_kib": 116708,
+          "svg_sha256": "0d0fbfa201bafce4b65bf358433b65d513841942cbff9bfd8e9c354e48c3f781",
+          "svg_bytes": 145,
+          "native": {
+            "elapsed_ms": 170.147999,
+            "stages": {
+              "cache": 0,
+              "svg": 0,
+              "trace": 4
+            },
+            "svg_bytes": 145
+          }
+        },
+        {
+          "wall_ms": 243.2,
+          "peak_rss_kib": 117268,
+          "svg_sha256": "0d0fbfa201bafce4b65bf358433b65d513841942cbff9bfd8e9c354e48c3f781",
+          "svg_bytes": 145,
+          "native": {
+            "elapsed_ms": 173.867438,
+            "stages": {
+              "cache": 0,
+              "svg": 0,
+              "trace": 4
+            },
+            "svg_bytes": 145
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "simple",
+      "fixture_sha256": "2f485103349660373a14a6ad214ceffcd8a95ab49086b210eb96fd79832fa5eb",
+      "mode": "color",
+      "median_wall_ms": 283.6,
+      "median_peak_rss_kib": 78244,
+      "samples": [
+        {
+          "wall_ms": 263.2,
+          "peak_rss_kib": 77480,
+          "svg_sha256": "3c3b64708c1127740d2b492f03ec78ebf4fefc9d614d28a376756d2631edf5f5",
+          "svg_bytes": 1692,
+          "native": {
+            "elapsed_ms": 195.859035,
+            "stages": {
+              "cache": 1,
+              "svg": 1,
+              "trace": 165
+            },
+            "svg_bytes": 1692
+          }
+        },
+        {
+          "wall_ms": 283.6,
+          "peak_rss_kib": 78244,
+          "svg_sha256": "3c3b64708c1127740d2b492f03ec78ebf4fefc9d614d28a376756d2631edf5f5",
+          "svg_bytes": 1692,
+          "native": {
+            "elapsed_ms": 198.596972,
+            "stages": {
+              "cache": 1,
+              "svg": 2,
+              "trace": 168
+            },
+            "svg_bytes": 1692
+          }
+        },
+        {
+          "wall_ms": 283.7,
+          "peak_rss_kib": 78284,
+          "svg_sha256": "3c3b64708c1127740d2b492f03ec78ebf4fefc9d614d28a376756d2631edf5f5",
+          "svg_bytes": 1692,
+          "native": {
+            "elapsed_ms": 201.669851,
+            "stages": {
+              "cache": 1,
+              "svg": 1,
+              "trace": 171
+            },
+            "svg_bytes": 1692
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "line-art",
+      "fixture_sha256": "a086ff0efc757f77c6cd9d1d2307a0c397a1fc5e89a1bb7c3ff2228044b07025",
+      "mode": "bw",
+      "median_wall_ms": 405.3,
+      "median_peak_rss_kib": 133140,
+      "samples": [
+        {
+          "wall_ms": 405.3,
+          "peak_rss_kib": 133192,
+          "svg_sha256": "f89cd185b388ebe63f3d6dd0b465e56b496e627c64914de2af8c1e7ca4449fa1",
+          "svg_bytes": 16444,
+          "native": {
+            "elapsed_ms": 324.002792,
+            "stages": {
+              "cache": 2,
+              "svg": 4,
+              "trace": 44
+            },
+            "svg_bytes": 16444
+          }
+        },
+        {
+          "wall_ms": 406.1,
+          "peak_rss_kib": 133140,
+          "svg_sha256": "f89cd185b388ebe63f3d6dd0b465e56b496e627c64914de2af8c1e7ca4449fa1",
+          "svg_bytes": 16444,
+          "native": {
+            "elapsed_ms": 327.036637,
+            "stages": {
+              "cache": 2,
+              "svg": 4,
+              "trace": 44
+            },
+            "svg_bytes": 16444
+          }
+        },
+        {
+          "wall_ms": 405.2,
+          "peak_rss_kib": 133108,
+          "svg_sha256": "f89cd185b388ebe63f3d6dd0b465e56b496e627c64914de2af8c1e7ca4449fa1",
+          "svg_bytes": 16444,
+          "native": {
+            "elapsed_ms": 318.829389,
+            "stages": {
+              "cache": 2,
+              "svg": 4,
+              "trace": 44
+            },
+            "svg_bytes": 16444
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "line-art",
+      "fixture_sha256": "a086ff0efc757f77c6cd9d1d2307a0c397a1fc5e89a1bb7c3ff2228044b07025",
+      "mode": "color",
+      "median_wall_ms": 647.7,
+      "median_peak_rss_kib": 102400,
+      "samples": [
+        {
+          "wall_ms": 627.5,
+          "peak_rss_kib": 102400,
+          "svg_sha256": "d4f7eb50152be250a46cca61f5211aa497c1697bf78f45235da394a44b326e4c",
+          "svg_bytes": 84731,
+          "native": {
+            "elapsed_ms": 552.149761,
+            "stages": {
+              "cache": 43,
+              "svg": 68,
+              "trace": 376
+            },
+            "svg_bytes": 84731
+          }
+        },
+        {
+          "wall_ms": 647.7,
+          "peak_rss_kib": 102416,
+          "svg_sha256": "d4f7eb50152be250a46cca61f5211aa497c1697bf78f45235da394a44b326e4c",
+          "svg_bytes": 84731,
+          "native": {
+            "elapsed_ms": 560.129468,
+            "stages": {
+              "cache": 42,
+              "svg": 70,
+              "trace": 383
+            },
+            "svg_bytes": 84731
+          }
+        },
+        {
+          "wall_ms": 647.9,
+          "peak_rss_kib": 101616,
+          "svg_sha256": "d4f7eb50152be250a46cca61f5211aa497c1697bf78f45235da394a44b326e4c",
+          "svg_bytes": 84731,
+          "native": {
+            "elapsed_ms": 559.613513,
+            "stages": {
+              "cache": 43,
+              "svg": 70,
+              "trace": 380
+            },
+            "svg_bytes": 84731
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "illustration",
+      "fixture_sha256": "fcd6764e86ca7060efb21e66db1cf1a58959d80885c4d8c43583592102fb90f4",
+      "mode": "bw",
+      "median_wall_ms": 2873.3,
+      "median_peak_rss_kib": 275248,
+      "samples": [
+        {
+          "wall_ms": 2854.2,
+          "peak_rss_kib": 275268,
+          "svg_sha256": "13b41ef6c9e0e67b435f1165214837b31d650e6aae87213a43effc2903e50202",
+          "svg_bytes": 136429,
+          "native": {
+            "elapsed_ms": 2768.962151,
+            "stages": {
+              "cache": 18,
+              "svg": 28,
+              "trace": 1768
+            },
+            "svg_bytes": 136429
+          }
+        },
+        {
+          "wall_ms": 2873.3,
+          "peak_rss_kib": 275096,
+          "svg_sha256": "13b41ef6c9e0e67b435f1165214837b31d650e6aae87213a43effc2903e50202",
+          "svg_bytes": 136429,
+          "native": {
+            "elapsed_ms": 2791.136046,
+            "stages": {
+              "cache": 17,
+              "svg": 28,
+              "trace": 1772
+            },
+            "svg_bytes": 136429
+          }
+        },
+        {
+          "wall_ms": 2873.3,
+          "peak_rss_kib": 275248,
+          "svg_sha256": "13b41ef6c9e0e67b435f1165214837b31d650e6aae87213a43effc2903e50202",
+          "svg_bytes": 136429,
+          "native": {
+            "elapsed_ms": 2784.774316,
+            "stages": {
+              "cache": 18,
+              "svg": 28,
+              "trace": 1782
+            },
+            "svg_bytes": 136429
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "illustration",
+      "fixture_sha256": "fcd6764e86ca7060efb21e66db1cf1a58959d80885c4d8c43583592102fb90f4",
+      "mode": "color",
+      "median_wall_ms": 4915.6,
+      "median_peak_rss_kib": 179016,
+      "samples": [
+        {
+          "wall_ms": 4915.6,
+          "peak_rss_kib": 179272,
+          "svg_sha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c",
+          "svg_bytes": 335314,
+          "native": {
+            "elapsed_ms": 4821.103248,
+            "stages": {
+              "cache": 160,
+              "svg": 286,
+              "trace": 4257
+            },
+            "svg_bytes": 335314
+          }
+        },
+        {
+          "wall_ms": 4932.6,
+          "peak_rss_kib": 179016,
+          "svg_sha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c",
+          "svg_bytes": 335314,
+          "native": {
+            "elapsed_ms": 4840.197041,
+            "stages": {
+              "cache": 159,
+              "svg": 283,
+              "trace": 4281
+            },
+            "svg_bytes": 335314
+          }
+        },
+        {
+          "wall_ms": 4893.9,
+          "peak_rss_kib": 177160,
+          "svg_sha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c",
+          "svg_bytes": 335314,
+          "native": {
+            "elapsed_ms": 4799.455583,
+            "stages": {
+              "cache": 165,
+              "svg": 303,
+              "trace": 4215
+            },
+            "svg_bytes": 335314
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "photograph",
+      "fixture_sha256": "0e429d3dcc396eb78abee0a9a83392f0451e042df3c704e5c021c9492c10a03b",
+      "mode": "bw",
+      "median_wall_ms": 1335.4,
+      "median_peak_rss_kib": 266096,
+      "samples": [
+        {
+          "wall_ms": 1334.2,
+          "peak_rss_kib": 266096,
+          "svg_sha256": "6742a9e753e95d1065446c7367de10682b612aa58ee97be2d1aa64990074cccd",
+          "svg_bytes": 104170,
+          "native": {
+            "elapsed_ms": 1252.287165,
+            "stages": {
+              "cache": 13,
+              "svg": 16,
+              "trace": 405
+            },
+            "svg_bytes": 104170
+          }
+        },
+        {
+          "wall_ms": 1335.4,
+          "peak_rss_kib": 266068,
+          "svg_sha256": "6742a9e753e95d1065446c7367de10682b612aa58ee97be2d1aa64990074cccd",
+          "svg_bytes": 104170,
+          "native": {
+            "elapsed_ms": 1260.821904,
+            "stages": {
+              "cache": 13,
+              "svg": 16,
+              "trace": 408
+            },
+            "svg_bytes": 104170
+          }
+        },
+        {
+          "wall_ms": 1335.5,
+          "peak_rss_kib": 266284,
+          "svg_sha256": "6742a9e753e95d1065446c7367de10682b612aa58ee97be2d1aa64990074cccd",
+          "svg_bytes": 104170,
+          "native": {
+            "elapsed_ms": 1247.348788,
+            "stages": {
+              "cache": 13,
+              "svg": 17,
+              "trace": 413
+            },
+            "svg_bytes": 104170
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "photograph",
+      "fixture_sha256": "0e429d3dcc396eb78abee0a9a83392f0451e042df3c704e5c021c9492c10a03b",
+      "mode": "color",
+      "median_wall_ms": 3618.0,
+      "median_peak_rss_kib": 123312,
+      "samples": [
+        {
+          "wall_ms": 3622.8,
+          "peak_rss_kib": 123312,
+          "svg_sha256": "9d583cb9085823166d8e9c6222b443b2bd64d3f375b91fbdc8431ed26a8c8556",
+          "svg_bytes": 241505,
+          "native": {
+            "elapsed_ms": 3542.59164,
+            "stages": {
+              "cache": 126,
+              "svg": 207,
+              "trace": 3124
+            },
+            "svg_bytes": 241505
+          }
+        },
+        {
+          "wall_ms": 3618.0,
+          "peak_rss_kib": 121512,
+          "svg_sha256": "9d583cb9085823166d8e9c6222b443b2bd64d3f375b91fbdc8431ed26a8c8556",
+          "svg_bytes": 241505,
+          "native": {
+            "elapsed_ms": 3531.543826,
+            "stages": {
+              "cache": 118,
+              "svg": 203,
+              "trace": 3125
+            },
+            "svg_bytes": 241505
+          }
+        },
+        {
+          "wall_ms": 3595.1,
+          "peak_rss_kib": 126072,
+          "svg_sha256": "9d583cb9085823166d8e9c6222b443b2bd64d3f375b91fbdc8431ed26a8c8556",
+          "svg_bytes": 241505,
+          "native": {
+            "elapsed_ms": 3519.752179,
+            "stages": {
+              "cache": 117,
+              "svg": 210,
+              "trace": 3111
+            },
+            "svg_bytes": 241505
+          }
+        }
+      ]
+    }
+  ]
+}

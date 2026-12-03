@@ -1,0 +1,94 @@
+{
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 2050",
+  "parameters": 720836,
+  "steps": 1500,
+  "batch": 64,
+  "seed": 2718,
+  "best_step": 1500,
+  "total_seconds": 9.53,
+  "peak_gpu_bytes": 59939840,
+  "test_count": 800,
+  "test_mse": 0.005478833175602631,
+  "test_psnr_db": 22.613119231495645,
+  "presence_accuracy": 1.0,
+  "shape_accuracy_given_present": 0.9991031390134529,
+  "history": [
+    {
+      "step": 100,
+      "training_loss": 2.3305368423461914,
+      "validation_loss": 2.3577439103807722
+    },
+    {
+      "step": 200,
+      "training_loss": 2.154395341873169,
+      "validation_loss": 1.9873605285372054
+    },
+    {
+      "step": 300,
+      "training_loss": 1.5527856349945068,
+      "validation_loss": 1.5583724805286951
+    },
+    {
+      "step": 400,
+      "training_loss": 1.4336591958999634,
+      "validation_loss": 1.4309113025665283
+    },
+    {
+      "step": 500,
+      "training_loss": 1.3125686645507812,
+      "validation_loss": 1.2992589473724365
+    },
+    {
+      "step": 600,
+      "training_loss": 1.0237905979156494,
+      "validation_loss": 1.0327037913458688
+    },
+    {
+      "step": 700,
+      "training_loss": 0.7269282341003418,
+      "validation_loss": 0.7398204377719334
+    },
+    {
+      "step": 800,
+      "training_loss": 0.5922001600265503,
+      "validation_loss": 0.6081064854349408
+    },
+    {
+      "step": 900,
+      "training_loss": 0.3239056468009949,
+      "validation_loss": 0.3302883803844452
+    },
+    {
+      "step": 1000,
+      "training_loss": 0.25485536456108093,
+      "validation_loss": 0.26359808444976807
+    },
+    {
+      "step": 1100,
+      "training_loss": 0.2684776782989502,
+      "validation_loss": 0.24257525375911168
+    },
+    {
+      "step": 1200,
+      "training_loss": 0.20031465590000153,
+      "validation_loss": 0.21653538516589574
+    },
+    {
+      "step": 1300,
+      "training_loss": 0.17265866696834564,
+      "validation_loss": 0.18345849003110612
+    },
+    {
+      "step": 1400,
+      "training_loss": 0.1655624806880951,
+      "validation_loss": 0.1985138143811907
+    },
+    {
+      "step": 1500,
+      "training_loss": 0.17607873678207397,
+      "validation_loss": 0.1741813932146345
+    }
+  ],
+  "limitations": "Direct SVG prediction for up to four non-overlapping rectangles and ellipses on white; no freeform paths, text or general photographs."
+}

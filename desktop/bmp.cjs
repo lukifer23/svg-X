@@ -40,7 +40,8 @@ const decodeBmp = (buffer, maximumPixels = 100_000_000) => {
       pixels[target] = buffer[source + 2];
       pixels[target + 1] = buffer[source + 1];
       pixels[target + 2] = buffer[source];
-      pixels[target + 3] = bytesPerPixel === 4 ? buffer[source + 3] : 255;
+      // BI_RGB's fourth byte is reserved, not an alpha channel.
+      pixels[target + 3] = 255;
     }
   }
   return { pixels, width, height };

@@ -1,3 +1,4 @@
+import { desktopHost } from "./platform/desktop";
 import { useState, useCallback, useEffect, useRef } from "react";
 import { Settings, FileText, Layers, AlertTriangle } from "lucide-react";
 import FileUpload from "./components/FileUpload";
@@ -81,12 +82,10 @@ function App() {
   const processingLogsTriggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    if (window.electronAPI?.getAppVersion) {
-      window.electronAPI
-        .getAppVersion()
-        .then((v) => setAppVersion(v))
-        .catch(() => {});
-    }
+    void desktopHost
+      .getVersion()
+      .then(setAppVersion)
+      .catch(() => {});
 
     const handleResize = () => setIsMobileView(window.innerWidth < 768);
     window.addEventListener("resize", handleResize);

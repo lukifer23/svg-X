@@ -1,10 +1,9 @@
-const fs = require("node:fs/promises");
 const path = require("node:path");
 const { randomUUID } = require("node:crypto");
 const { decodeBmp } = require("./bmp.cjs");
 const { batchResizeOptions, decodeToRgba } = require("./decode.cjs");
 const { writeUniqueOutput } = require("./files.cjs");
-const { resolveBatchFile, validateText } = require("./security.cjs");
+const { readBatchFile, validateText } = require("./security.cjs");
 
 const IMAGE_EXTENSIONS = new Set([
   ".png",
@@ -39,16 +38,15 @@ const writeBatchFailureReport = (outputRoot, content) => {
   return writeUniqueOutput(outputRoot, "svg-x-batch-failures", "json", content);
 };
 
-const decodeInput = async (inputPath, resizeOptions, signal) => {
-  const extension = path.extname(inputPath).toLowerCase();
+const decodeInput = async (name, bytes, resizeOptions, signal) => {
+  const extension = path.extname(name).toLowerCase();
   if (!IMAGE_EXTENSIONS.has(extension))
     throw new Error(`Unsupported image format: ${extension}`);
   if (extension === ".bmp") {
-    const bytes = await fs.readFile(inputPath, { signal });
     signal.throwIfAborted();
     return decodeToRgba({ raw: decodeBmp(bytes) }, resizeOptions, signal);
   }
-  return decodeToRgba({ path: inputPath }, resizeOptions, signal);
+  return decodeToRgba({ bytes }, resizeOptions, signal);
 };
 
 const createBatchRun = (inputRoot, outputRoot, format = "svg") => {
@@ -74,12 +72,16 @@ const createBatchRun = (inputRoot, outputRoot, format = "svg") => {
     id: randomUUID(),
     read: ({ fileId, resize, highestQuality }) =>
       perform(async () => {
-        const input = await resolveBatchFile(inputRoot, fileId);
+        const input = await readBatchFile(
+          inputRoot,
+          fileId,
+          MAX_INPUT_BYTES,
+          signal,
+        );
         signal.throwIfAborted();
-        if (input.size > MAX_INPUT_BYTES)
-          throw new Error("Input exceeds the 50 MB limit");
         const result = await decodeInput(
-          input.path,
+          fileId,
+          input,
           batchResizeOptions(resize, highestQuality),
           signal,
         );

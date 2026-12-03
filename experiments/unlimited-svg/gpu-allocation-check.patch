@@ -1,0 +1,14 @@
+diff --git a/tools/mtmd/mtmd-subcontext.cpp b/tools/mtmd/mtmd-subcontext.cpp
+--- a/tools/mtmd/mtmd-subcontext.cpp
++++ b/tools/mtmd/mtmd-subcontext.cpp
+@@ -242,7 +242,9 @@ void mtmd_subcontext::warmup(const mtmd_image_f32_batch & batch) {
+ 
+ mtmd_subcontext::support_info_graph mtmd_subcontext::reserve_compute_meta(const mtmd_image_f32_batch & batch) {
+     ggml_cgraph * gf = mtmd_get_graph_builder(this, batch)->build();
+-    ggml_backend_sched_reserve(backends.sched.get(), gf);
++    if (!ggml_backend_sched_reserve(backends.sched.get(), gf)) {
++        throw std::runtime_error("failed to reserve multimodal compute graph buffers");
++    }
+ 
+     const int n_splits = ggml_backend_sched_get_n_splits(backends.sched.get());
+     const int n_nodes  = ggml_graph_n_nodes(gf);

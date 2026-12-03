@@ -25,12 +25,18 @@ export interface PixelLabs {
   occurrences?: Int32Array;
 }
 type HistogramColor = PaletteColor;
-interface LabelComponent {
+export interface LabelComponent {
   id: number;
   label: number;
   area: number;
   neighbors: Map<number, number>;
 }
+export type ComponentFinder = (
+  labels: Uint8Array,
+  width: number,
+  height: number,
+) => { components: LabelComponent[]; componentAt: Int32Array };
+export type ComponentMerger = typeof mergeComponentsToBudget;
 
 const srgbToLinear = (channel: number): number => {
   const value = channel / 255;
@@ -669,17 +675,14 @@ export const mergeComponentsToBudget = (
   palette: LabColor[],
   budget: number,
   minimumArea = 1,
+  findComponents: ComponentFinder = findLabelComponents,
 ): {
   labels: Uint8Array;
   initial: number;
   remaining: number;
   merged: number;
 } => {
-  const { components, componentAt } = findLabelComponents(
-    labels,
-    width,
-    height,
-  );
+  const { components, componentAt } = findComponents(labels, width, height);
   const initial = components.length;
   if (initial <= budget && minimumArea <= 1)
     return { labels, initial, remaining: initial, merged: 0 };
@@ -786,6 +789,38 @@ export const mergeComponentsToBudget = (
 const rgb = (color: PaletteColor): string =>
   `rgb(${Math.round(color.r)},${Math.round(color.g)},${Math.round(color.blue)})`;
 
+function consolidateOutputColors(labels: Uint8Array, palette: PaletteColor[]) {
+  const indices = new Map<string, number>();
+  const remap: number[] = [];
+  const colors: PaletteColor[] = [];
+  for (const color of palette) {
+    const key = rgb(color);
+    const index = indices.get(key);
+    if (index === undefined) {
+      indices.set(key, colors.length);
+      remap.push(colors.length);
+      colors.push(color);
+    } else {
+      remap.push(index);
+      const r = Math.round(color.r);
+      const g = Math.round(color.g);
+      const blue = Math.round(color.blue);
+      colors[index] = {
+        ...rgbToOklab(r, g, blue),
+        r,
+        g,
+        blue,
+        count: colors[index].count + color.count,
+      };
+    }
+  }
+  if (colors.length === palette.length) return { labels, palette };
+  return {
+    labels: Uint8Array.from(labels, (label) => remap[label] ?? 255),
+    palette: colors,
+  };
+}
+
 const canonicalPaint = (shape: VectorShape): string =>
   `${shape.fill}|${shape.stroke}|${shape.strokeWidth}|${shape.opacity}|${shape.fillRule}`;
 
@@ -862,14 +897,21 @@ export const assembleColorDocument = (
   width: number,
   height: number,
   options: WorkerConversionOptions,
+  findComponents?: ComponentFinder,
+  mergeComponents: ComponentMerger = mergeComponentsToBudget,
 ): VectorDocument => {
-  const componentMerge = mergeComponentsToBudget(
-    initialLabels,
+  // Match the paint precision used by the exporter before tracing shared
+  // edges. Identical paints shouldn't leave internal contours or use budget.
+  const consolidated = consolidateOutputColors(initialLabels, palette);
+  palette = consolidated.palette;
+  const componentMerge = mergeComponents(
+    consolidated.labels,
     width,
     height,
     palette,
     Math.max(1, options.maxPaths),
     Math.max(1, options.turdSize),
+    findComponents,
   );
   const labels = componentMerge.labels;
   const boundaries = traceColorBoundaries(

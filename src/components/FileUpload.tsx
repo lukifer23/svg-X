@@ -1,5 +1,6 @@
 import React, { useState, useRef } from "react";
 import { Upload, UploadCloud, AlertCircle } from "lucide-react";
+import { validateImageDimensions } from "../utils/imageDimensions";
 
 interface FileUploadProps {
   onImageSelect: (image: string, file: File) => void;
@@ -29,8 +30,10 @@ const FileUpload: React.FC<FileUploadProps> = ({
   const [sizeWarning, setSizeWarning] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const dropZoneRef = useRef<HTMLDivElement>(null);
+  const selectionRef = useRef(0);
 
-  const processFile = (file: File) => {
+  const processFile = async (file: File) => {
+    const selection = ++selectionRef.current;
     setError(null);
     setSizeWarning(null);
 
@@ -61,9 +64,14 @@ const FileUpload: React.FC<FileUploadProps> = ({
     // An object URL avoids base64 (~33% larger) and a main-thread file read;
     // decodeImage and the <img> preview both accept it. The owner revokes it.
     try {
+      validateImageDimensions(new Uint8Array(await file.arrayBuffer()));
+      if (selection !== selectionRef.current) return;
       onImageSelect(URL.createObjectURL(file), file);
-    } catch {
-      setError("Failed to read the file. It may be locked or inaccessible.");
+    } catch (error) {
+      if (selection !== selectionRef.current) return;
+      setError(
+        error instanceof Error ? error.message : "Failed to read the file.",
+      );
     }
   };
 

@@ -1,0 +1,103 @@
+{
+  "count": 5,
+  "summary": {
+    "model": {
+      "mse": 0.14748155757400994,
+      "psnr_db": 8.961322135511873,
+      "svg_bytes": 397.2
+    },
+    "native": {
+      "mse": 0.005967221891820357,
+      "psnr_db": 23.64048039731569,
+      "svg_bytes": 10374.6
+    }
+  },
+  "records": [
+    {
+      "id": "00",
+      "source": "tests/fixtures/review/color-bicycle.png",
+      "kind": "model",
+      "mse": 0.08489037794958583,
+      "psnr_db": 10.711415328445923,
+      "svg_bytes": 425
+    },
+    {
+      "id": "00",
+      "source": "tests/fixtures/review/color-bicycle.png",
+      "kind": "native",
+      "mse": 0.009826816909361387,
+      "psnr_db": 20.075871355318554,
+      "svg_bytes": 10747,
+      "elapsed_ms": 122.81973
+    },
+    {
+      "id": "01",
+      "source": "tests/fixtures/review/realistic-still-life.png",
+      "kind": "model",
+      "mse": 0.13878465213699703,
+      "psnr_db": 8.576585588145791,
+      "svg_bytes": 427
+    },
+    {
+      "id": "01",
+      "source": "tests/fixtures/review/realistic-still-life.png",
+      "kind": "native",
+      "mse": 0.007663998171776727,
+      "psnr_db": 21.15544607529117,
+      "svg_bytes": 9751,
+      "elapsed_ms": 129.572128
+    },
+    {
+      "id": "02",
+      "source": "tests/fixtures/review/usda-fresh-produce.jpg",
+      "kind": "model",
+      "mse": 0.3037280620734843,
+      "psnr_db": 5.175150808487845,
+      "svg_bytes": 427
+    },
+    {
+      "id": "02",
+      "source": "tests/fixtures/review/usda-fresh-produce.jpg",
+      "kind": "native",
+      "mse": 0.006097306825099323,
+      "psnr_db": 22.14861950115891,
+      "svg_bytes": 12928,
+      "elapsed_ms": 145.184245
+    },
+    {
+      "id": "03",
+      "source": "tests/fixtures/review/usfws-rufous-hummingbird.jpg",
+      "kind": "model",
+      "mse": 0.14726194051966982,
+      "psnr_db": 8.319094809784808,
+      "svg_bytes": 427
+    },
+    {
+      "id": "03",
+      "source": "tests/fixtures/review/usfws-rufous-hummingbird.jpg",
+      "kind": "native",
+      "mse": 0.005666651898708924,
+      "psnr_db": 22.46673465162138,
+      "svg_bytes": 7276,
+      "elapsed_ms": 120.811307
+    },
+    {
+      "id": "04",
+      "source": "tests/fixtures/review/velocipede-patent-scan.png",
+      "kind": "model",
+      "mse": 0.06274275519031265,
+      "psnr_db": 12.024364142694989,
+      "svg_bytes": 280
+    },
+    {
+      "id": "04",
+      "source": "tests/fixtures/review/velocipede-patent-scan.png",
+      "kind": "native",
+      "mse": 0.0005813356541554264,
+      "psnr_db": 32.355730403188424,
+      "svg_bytes": 11171,
+      "elapsed_ms": 119.323034
+    }
+  ],
+  "note": "Independent images forcibly resized to 64x64; the direct model is trained only on rectangles and ellipses."
+}

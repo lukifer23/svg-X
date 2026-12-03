@@ -1,0 +1,7 @@
+{
+  "corpus": "grouped Lucide, canonical fragments up to 256 characters",
+  "unique_reference_svgs": 1920,
+  "accepted_by_conservative_geometry_check": 1920,
+  "rejected": 0,
+  "note": "This checks the filtered reference corpus only; it does not establish full SVG specification coverage."
+}

@@ -1,0 +1,168 @@
+{
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 2050",
+  "parameters": 667097,
+  "steps": 1200,
+  "batch": 6,
+  "seed": 2026,
+  "best_step": 1000,
+  "split_rows": {
+    "train": 5448,
+    "validation": 534,
+    "test": 615
+  },
+  "max_chars": 512,
+  "vocabulary_size": 54,
+  "peak_gpu_bytes": 145339904,
+  "train_and_sample_seconds": 20.25,
+  "batch_generation_seconds": 2.586,
+  "samples": [
+    {
+      "id": "00",
+      "source": "reference/050fbcda05e13c2051cf857683645e19c6b180861ef4d0cc28a6f09ba1ea1666.svg",
+      "group": "lucide:activity",
+      "ended": false,
+      "characters": 513
+    },
+    {
+      "id": "01",
+      "source": "reference/4de8df676b8233c450a10ce2102ee6252a63c7e350f7ee000e26429fd42a2162.svg",
+      "group": "lucide:ad",
+      "ended": false,
+      "characters": 513
+    },
+    {
+      "id": "02",
+      "source": "reference/bc2e5457981f3aa2ffa8391db7601a502b0aee725ec0ae370e0c53bd1564219f.svg",
+      "group": "lucide:alarm-clock",
+      "ended": false,
+      "characters": 513
+    },
+    {
+      "id": "03",
+      "source": "reference/1fb09d574159ce8a64762e5d3fd20f292d6e4a0fa58c4901763f25f87882092f.svg",
+      "group": "lucide:alarm-clock",
+      "ended": false,
+      "characters": 513
+    },
+    {
+      "id": "04",
+      "source": "reference/8b25eb0a9930ff966fcf83738f730dd5c33b47b7c3ea60a8e3ee9e9f1c61d235.svg",
+      "group": "lucide:alarm-clock",
+      "ended": false,
+      "characters": 513
+    },
+    {
+      "id": "05",
+      "source": "reference/beb6fc14014b731703f10225fbeda691c11c4da2734cf5434714c870d5205b7e.svg",
+      "group": "lucide:alarm-clock",
+      "ended": false,
+      "characters": 513
+    },
+    {
+      "id": "06",
+      "source": "reference/28b99c01c718b004fbeb35afd06a7deb5d854ae81d4dc31fe043c8074353d45d.svg",
+      "group": "lucide:alarm-clock",
+      "ended": false,
+      "characters": 513
+    },
+    {
+      "id": "07",
+      "source": "reference/b12d4e5a65744ac3b818da9123b27556c703e671da7c8c9bc8aa3875798cee02.svg",
+      "group": "lucide:align-end-horizontal",
+      "ended": false,
+      "characters": 513
+    },
+    {
+      "id": "08",
+      "source": "reference/d37475b5260f6e1daec3211d2f0cb4b19d90c18c39798fb90333943f87438d05.svg",
+      "group": "lucide:align-horizontal-distribute-end",
+      "ended": false,
+      "characters": 513
+    },
+    {
+      "id": "09",
+      "source": "reference/b73cecca3963f096351a60a7d04f17b01a65e6b70891d12911a7c4b675718298.svg",
+      "group": "lucide:align-start-horizontal",
+      "ended": false,
+      "characters": 513
+    },
+    {
+      "id": "10",
+      "source": "reference/70e83e90160da2c013c620f3e01d23369adbd817d59592f4d801d6ee5abc1549.svg",
+      "group": "lucide:arrow-down-to-dot",
+      "ended": false,
+      "characters": 513
+    },
+    {
+      "id": "11",
+      "source": "reference/afcf1bab89107f5c96bd4deb2261e108b2638693b9fcb90bd9ecde2676077ede.svg",
+      "group": "lucide:arrow-right-to-line",
+      "ended": false,
+      "characters": 513
+    }
+  ],
+  "history": [
+    {
+      "step": 100,
+      "training_loss": 1.9231061935424805,
+      "validation_loss": 1.525227889418602
+    },
+    {
+      "step": 200,
+      "training_loss": 1.295267105102539,
+      "validation_loss": 0.9346423298120499
+    },
+    {
+      "step": 300,
+      "training_loss": 1.0039498805999756,
+      "validation_loss": 0.6951843202114105
+    },
+    {
+      "step": 400,
+      "training_loss": 1.0479602813720703,
+      "validation_loss": 0.6384957432746887
+    },
+    {
+      "step": 500,
+      "training_loss": 1.0335490703582764,
+      "validation_loss": 0.6114786379039288
+    },
+    {
+      "step": 600,
+      "training_loss": 1.0484358072280884,
+      "validation_loss": 0.5817684270441532
+    },
+    {
+      "step": 700,
+      "training_loss": 1.1101266145706177,
+      "validation_loss": 0.5788192190229893
+    },
+    {
+      "step": 800,
+      "training_loss": 0.8733412027359009,
+      "validation_loss": 0.5613756403326988
+    },
+    {
+      "step": 900,
+      "training_loss": 0.9813228845596313,
+      "validation_loss": 0.5589997433125973
+    },
+    {
+      "step": 1000,
+      "training_loss": 1.1193666458129883,
+      "validation_loss": 0.5387306436896324
+    },
+    {
+      "step": 1100,
+      "training_loss": 0.7029647827148438,
+      "validation_loss": 0.5529952682554722
+    },
+    {
+      "step": 1200,
+      "training_loss": 1.0146328210830688,
+      "validation_loss": 0.5430931486189365
+    }
+  ],
+  "warning": "Generated text is untrusted and may be invalid or unsafe; do not render without validation."
+}

@@ -1,3 +1,4 @@
+import { findSvgCircles } from "./svgCircles";
 import type {
   VectorCommand,
   VectorDocument,
@@ -205,10 +206,19 @@ export const serializeVectorDocument = (
   document: VectorDocument,
   { compact = false } = {},
 ): string => {
+  const primitives = compact ? findSvgCircles(document) : undefined;
   const shapes = document.shapes
-    .map((shape) => {
+    .map((shape, index) => {
+      const circle = primitives?.circles.get(shape);
+      if (circle) {
+        return `<circle cx="${number(circle.cx)}" cy="${number(circle.cy)}" r="${number(circle.radius)}" fill="${compactPaint(shape.fill)}"/>`;
+      }
+      const path =
+        index === 0 && primitives
+          ? { ...shape, subpaths: primitives.backgroundSubpaths }
+          : shape;
       const attributes = [
-        `d="${compact ? compactPathData(shape) : shapePathData(shape)}"`,
+        `d="${compact ? compactPathData(path) : shapePathData(path)}"`,
         `fill="${compact ? compactPaint(shape.fill) : safePaint(shape.fill)}"`,
       ];
       if (!compact || shape.stroke !== "none")

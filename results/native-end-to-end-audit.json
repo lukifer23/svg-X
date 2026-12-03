@@ -1,0 +1,395 @@
+{
+  "host": {
+    "cpu": "AMD Ryzen 5 7535HS",
+    "os": "Linux",
+    "machine": "x86_64"
+  },
+  "method": "Independent offscreen native CLI processes using default options. Monotonic wall time includes startup, conversion, optimization and file write. Peak process RSS measured by wait4. Alternating order over five color-bicycle pairs; six additional cases with one pair each for output checks.",
+  "cases": {
+    "bicycle": {
+      "after": [
+        {
+          "repeat": 1,
+          "wallSeconds": 4.812080945994239,
+          "peakRssKiB": 156728,
+          "outputBytes": 335314,
+          "outputSha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c",
+          "input": "tests/fixtures/review/color-bicycle.png",
+          "mode": "color",
+          "nativeStagesMs": {
+            "cache": 160,
+            "svg": 291,
+            "trace": 4181
+          }
+        },
+        {
+          "repeat": 2,
+          "wallSeconds": 4.692072432982968,
+          "peakRssKiB": 156348,
+          "outputBytes": 335314,
+          "outputSha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c",
+          "input": "tests/fixtures/review/color-bicycle.png",
+          "mode": "color",
+          "nativeStagesMs": {
+            "cache": 162,
+            "svg": 295,
+            "trace": 4060
+          }
+        },
+        {
+          "repeat": 3,
+          "wallSeconds": 4.804449344985187,
+          "peakRssKiB": 156164,
+          "outputBytes": 335314,
+          "outputSha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c",
+          "input": "tests/fixtures/review/color-bicycle.png",
+          "mode": "color",
+          "nativeStagesMs": {
+            "cache": 162,
+            "svg": 296,
+            "trace": 4168
+          }
+        },
+        {
+          "repeat": 4,
+          "wallSeconds": 4.753535016992828,
+          "peakRssKiB": 155816,
+          "outputBytes": 335314,
+          "outputSha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c",
+          "input": "tests/fixtures/review/color-bicycle.png",
+          "mode": "color",
+          "nativeStagesMs": {
+            "cache": 163,
+            "svg": 286,
+            "trace": 4121
+          }
+        },
+        {
+          "repeat": 5,
+          "wallSeconds": 4.741768091014819,
+          "peakRssKiB": 156852,
+          "outputBytes": 335314,
+          "outputSha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c",
+          "input": "tests/fixtures/review/color-bicycle.png",
+          "mode": "color",
+          "nativeStagesMs": {
+            "cache": 165,
+            "svg": 294,
+            "trace": 4108
+          }
+        }
+      ],
+      "before": [
+        {
+          "repeat": 1,
+          "wallSeconds": 4.8543509939918295,
+          "peakRssKiB": 153828,
+          "outputBytes": 335314,
+          "outputSha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c",
+          "input": "tests/fixtures/review/color-bicycle.png",
+          "mode": "color",
+          "nativeStagesMs": {
+            "cache": 160,
+            "svg": 300,
+            "trace": 4215
+          }
+        },
+        {
+          "repeat": 2,
+          "wallSeconds": 4.843505415017717,
+          "peakRssKiB": 153704,
+          "outputBytes": 335314,
+          "outputSha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c",
+          "input": "tests/fixtures/review/color-bicycle.png",
+          "mode": "color",
+          "nativeStagesMs": {
+            "cache": 163,
+            "svg": 287,
+            "trace": 4213
+          }
+        },
+        {
+          "repeat": 3,
+          "wallSeconds": 4.774366892990656,
+          "peakRssKiB": 153728,
+          "outputBytes": 335314,
+          "outputSha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c",
+          "input": "tests/fixtures/review/color-bicycle.png",
+          "mode": "color",
+          "nativeStagesMs": {
+            "cache": 159,
+            "svg": 285,
+            "trace": 4151
+          }
+        },
+        {
+          "repeat": 4,
+          "wallSeconds": 4.785148361988831,
+          "peakRssKiB": 153672,
+          "outputBytes": 335314,
+          "outputSha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c",
+          "input": "tests/fixtures/review/color-bicycle.png",
+          "mode": "color",
+          "nativeStagesMs": {
+            "cache": 162,
+            "svg": 280,
+            "trace": 4170
+          }
+        },
+        {
+          "repeat": 5,
+          "wallSeconds": 4.743561943003442,
+          "peakRssKiB": 153568,
+          "outputBytes": 335314,
+          "outputSha256": "33221ca202d50b1455a310a345ba562780989943b1863dfdf41525d40e629c5c",
+          "input": "tests/fixtures/review/color-bicycle.png",
+          "mode": "color",
+          "nativeStagesMs": {
+            "cache": 158,
+            "svg": 281,
+            "trace": 4128
+          }
+        }
+      ],
+      "byteIdentical": true,
+      "beforeMedianWallSeconds": 4.785148361988831,
+      "beforeMedianPeakRssKiB": 153704,
+      "afterMedianWallSeconds": 4.753535016992828,
+      "afterMedianPeakRssKiB": 156348
+    },
+    "hummingbird": {
+      "after": [
+        {
+          "repeat": 1,
+          "wallSeconds": 3.567801244003931,
+          "peakRssKiB": 101160,
+          "outputBytes": 241505,
+          "outputSha256": "9d583cb9085823166d8e9c6222b443b2bd64d3f375b91fbdc8431ed26a8c8556",
+          "input": "tests/fixtures/review/usfws-rufous-hummingbird.jpg",
+          "mode": "color",
+          "nativeStagesMs": {
+            "cache": 120,
+            "svg": 211,
+            "trace": 3104
+          }
+        }
+      ],
+      "before": [
+        {
+          "repeat": 1,
+          "wallSeconds": 3.6616985659929924,
+          "peakRssKiB": 100720,
+          "outputBytes": 241505,
+          "outputSha256": "9d583cb9085823166d8e9c6222b443b2bd64d3f375b91fbdc8431ed26a8c8556",
+          "input": "tests/fixtures/review/usfws-rufous-hummingbird.jpg",
+          "mode": "color",
+          "nativeStagesMs": {
+            "cache": 117,
+            "svg": 193,
+            "trace": 3215
+          }
+        }
+      ],
+      "byteIdentical": true,
+      "beforeMedianWallSeconds": 3.6616985659929924,
+      "beforeMedianPeakRssKiB": 100720,
+      "afterMedianWallSeconds": 3.567801244003931,
+      "afterMedianPeakRssKiB": 101160
+    },
+    "marconi": {
+      "after": [
+        {
+          "repeat": 1,
+          "wallSeconds": 0.3452003309794236,
+          "peakRssKiB": 97976,
+          "outputBytes": 13222,
+          "outputSha256": "9dab1162308e5c96942a8aef41fff62ed7a11a22f4bf0a8c077406b1d26888a6",
+          "input": "tests/fixtures/review/marconi-patent-scan.png",
+          "mode": "bw",
+          "nativeStagesMs": {
+            "cache": 2,
+            "svg": 3,
+            "trace": 36
+          }
+        }
+      ],
+      "before": [
+        {
+          "repeat": 1,
+          "wallSeconds": 0.32474721199832857,
+          "peakRssKiB": 97716,
+          "outputBytes": 13222,
+          "outputSha256": "9dab1162308e5c96942a8aef41fff62ed7a11a22f4bf0a8c077406b1d26888a6",
+          "input": "tests/fixtures/review/marconi-patent-scan.png",
+          "mode": "bw",
+          "nativeStagesMs": {
+            "cache": 2,
+            "svg": 3,
+            "trace": 36
+          }
+        }
+      ],
+      "byteIdentical": true,
+      "beforeMedianWallSeconds": 0.32474721199832857,
+      "beforeMedianPeakRssKiB": 97716,
+      "afterMedianWallSeconds": 0.3452003309794236,
+      "afterMedianPeakRssKiB": 97976
+    },
+    "mechanism": {
+      "after": [
+        {
+          "repeat": 1,
+          "wallSeconds": 1.8507623249897733,
+          "peakRssKiB": 157244,
+          "outputBytes": 14341,
+          "outputSha256": "21ee72a23136202212d0b65e622772243158604476006b972fab532ae0ef4fe0",
+          "input": "tests/fixtures/review/centerline-mechanism.png",
+          "mode": "centerline",
+          "nativeStagesMs": {
+            "cache": 6,
+            "svg": 6,
+            "trace": 1245
+          }
+        }
+      ],
+      "before": [
+        {
+          "repeat": 1,
+          "wallSeconds": 1.8310878280026373,
+          "peakRssKiB": 157160,
+          "outputBytes": 14341,
+          "outputSha256": "21ee72a23136202212d0b65e622772243158604476006b972fab532ae0ef4fe0",
+          "input": "tests/fixtures/review/centerline-mechanism.png",
+          "mode": "centerline",
+          "nativeStagesMs": {
+            "cache": 6,
+            "svg": 5,
+            "trace": 1223
+          }
+        }
+      ],
+      "byteIdentical": true,
+      "beforeMedianWallSeconds": 1.8310878280026373,
+      "beforeMedianPeakRssKiB": 157160,
+      "afterMedianWallSeconds": 1.8507623249897733,
+      "afterMedianPeakRssKiB": 157244
+    },
+    "produce": {
+      "after": [
+        {
+          "repeat": 1,
+          "wallSeconds": 7.63300861598691,
+          "peakRssKiB": 148964,
+          "outputBytes": 454447,
+          "outputSha256": "a67342ec1149aaba73ae880f69da7febefbe041c3b296e051d901dfeb5ad4d06",
+          "input": "tests/fixtures/review/usda-fresh-produce.jpg",
+          "mode": "color",
+          "nativeStagesMs": {
+            "cache": 230,
+            "svg": 419,
+            "trace": 6807
+          }
+        }
+      ],
+      "before": [
+        {
+          "repeat": 1,
+          "wallSeconds": 7.653988783014938,
+          "peakRssKiB": 147728,
+          "outputBytes": 454447,
+          "outputSha256": "a67342ec1149aaba73ae880f69da7febefbe041c3b296e051d901dfeb5ad4d06",
+          "input": "tests/fixtures/review/usda-fresh-produce.jpg",
+          "mode": "color",
+          "nativeStagesMs": {
+            "cache": 229,
+            "svg": 417,
+            "trace": 6830
+          }
+        }
+      ],
+      "byteIdentical": true,
+      "beforeMedianWallSeconds": 7.653988783014938,
+      "beforeMedianPeakRssKiB": 147728,
+      "afterMedianWallSeconds": 7.63300861598691,
+      "afterMedianPeakRssKiB": 148964
+    },
+    "still-life": {
+      "after": [
+        {
+          "repeat": 1,
+          "wallSeconds": 6.279404935019556,
+          "peakRssKiB": 155532,
+          "outputBytes": 432933,
+          "outputSha256": "98a49a422d5b3feac3b357d38cd508984fec38ba5d6bafb795d31b1889fce995",
+          "input": "tests/fixtures/review/realistic-still-life.png",
+          "mode": "color",
+          "nativeStagesMs": {
+            "cache": 223,
+            "svg": 398,
+            "trace": 5438
+          }
+        }
+      ],
+      "before": [
+        {
+          "repeat": 1,
+          "wallSeconds": 6.364022708003176,
+          "peakRssKiB": 155996,
+          "outputBytes": 432933,
+          "outputSha256": "98a49a422d5b3feac3b357d38cd508984fec38ba5d6bafb795d31b1889fce995",
+          "input": "tests/fixtures/review/realistic-still-life.png",
+          "mode": "color",
+          "nativeStagesMs": {
+            "cache": 220,
+            "svg": 406,
+            "trace": 5511
+          }
+        }
+      ],
+      "byteIdentical": true,
+      "beforeMedianWallSeconds": 6.364022708003176,
+      "beforeMedianPeakRssKiB": 155996,
+      "afterMedianWallSeconds": 6.279404935019556,
+      "afterMedianPeakRssKiB": 155532
+    },
+    "wright": {
+      "after": [
+        {
+          "repeat": 1,
+          "wallSeconds": 0.3245364490139764,
+          "peakRssKiB": 92084,
+          "outputBytes": 2094,
+          "outputSha256": "f9312ad649ed0480f8c5246eb87d053a1084e2f2f896e4b43afcd331996bd19f",
+          "input": "tests/fixtures/review/wright-patent-scan.png",
+          "mode": "centerline",
+          "nativeStagesMs": {
+            "cache": 1,
+            "svg": 1,
+            "trace": 75
+          }
+        }
+      ],
+      "before": [
+        {
+          "repeat": 1,
+          "wallSeconds": 0.345102648017928,
+          "peakRssKiB": 91152,
+          "outputBytes": 2094,
+          "outputSha256": "f9312ad649ed0480f8c5246eb87d053a1084e2f2f896e4b43afcd331996bd19f",
+          "input": "tests/fixtures/review/wright-patent-scan.png",
+          "mode": "centerline",
+          "nativeStagesMs": {
+            "cache": 0,
+            "svg": 2,
+            "trace": 77
+          }
+        }
+      ],
+      "byteIdentical": true,
+      "beforeMedianWallSeconds": 0.345102648017928,
+      "beforeMedianPeakRssKiB": 91152,
+      "afterMedianWallSeconds": 0.3245364490139764,
+      "afterMedianPeakRssKiB": 92084
+    }
+  }
+}

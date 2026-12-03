@@ -2,6 +2,7 @@ import slugify from "slugify";
 import { canParallelize, quantizeColorInParallel } from "../core/colorParallel";
 import { getVectorWorkerPool, type WorkResult } from "../core/workerPool";
 import { MAX_PALETTE_COLORS } from "../core/vectorDocument";
+import { validateImageDimensions } from "./imageDimensions";
 import type {
   ConversionMode,
   ConversionProgress,
@@ -158,7 +159,11 @@ const decodeImage = async (
     throw new Error(`Unable to read image (${response.status})`);
   // Apply EXIF orientation explicitly so the browser path and the desktop
   // decoder agree on portrait images from cameras and phones.
-  const bitmap = await createImageBitmap(await response.blob(), {
+  const blob = await response.blob();
+  validateImageDimensions(new Uint8Array(await blob.arrayBuffer()));
+  if (signal?.aborted)
+    throw new DOMException("Conversion cancelled", "AbortError");
+  const bitmap = await createImageBitmap(blob, {
     imageOrientation: "from-image",
   });
   try {

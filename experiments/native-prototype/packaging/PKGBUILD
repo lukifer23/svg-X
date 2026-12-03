@@ -1,0 +1,17 @@
+# Package the locally built development stage; this is not a published release.
+pkgname=svgx-native-dev
+pkgver=1.4.0
+pkgrel=1
+pkgdesc='SVG-X native desktop development build'
+arch=('x86_64' 'aarch64')
+url='https://github.com/lukifer23/svg-X'
+license=('MIT')
+depends=('qt6-base' 'qt6-declarative' 'qt6-svg' 'qt6-imageformats' 'libheif')
+optdepends=('qt6-wayland: Wayland platform integration' 'xdg-desktop-portal: desktop file chooser integration')
+options=('!debug')
+source=('svgx-native-stage.tar.gz')
+sha256sums=('@STAGE_SHA256@')
+
+package() {
+  cp -R "$srcdir/usr" "$pkgdir/"
+}

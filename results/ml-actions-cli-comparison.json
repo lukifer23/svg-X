@@ -1,0 +1,234 @@
+{
+  "summary": {
+    "count": 12,
+    "valid_model_outputs": 9,
+    "model_mean_mse_valid_only": 0.22443000355098253,
+    "native_color_mean_mse_valid_subset": 0.05864147094533809,
+    "native_bw_mean_mse_valid_subset": 0.08796131470868489,
+    "model_median_cold_wall_ms": 1744.8308044999999,
+    "native_color_median_cold_wall_ms": 179.7429355000022,
+    "native_bw_median_cold_wall_ms": 264.5331224999991
+  },
+  "results": [
+    {
+      "id": "00",
+      "group": "lucide:activity",
+      "native_bw_wall_ms": 258.17197,
+      "native_bw_internal_ms": 176.254307,
+      "native_bw_mse": 0.1581379757785459,
+      "native_color_wall_ms": 187.87692699999997,
+      "native_color_internal_ms": 102.106888,
+      "native_color_mse": 0.06026376573914501,
+      "model_wall_ms": 1724.0525779999998,
+      "model": {
+        "ended": true,
+        "characters": 124,
+        "actions": 48,
+        "generation_ms": 45.19,
+        "output": "artifacts/action-cli-eval/00-model.svg"
+      },
+      "model_mse": 0.21214433000528587,
+      "model_valid": true
+    },
+    {
+      "id": "01",
+      "group": "lucide:arrow-right-to-line",
+      "native_bw_wall_ms": 265.417684,
+      "native_bw_internal_ms": 182.980512,
+      "native_bw_mse": 0.0954446381800274,
+      "native_color_wall_ms": 173.32104500000014,
+      "native_color_internal_ms": 93.001196,
+      "native_color_mse": 0.08028398782920577,
+      "model_wall_ms": 1744.1776680000003,
+      "model": {
+        "ended": true,
+        "characters": 101,
+        "actions": 39,
+        "generation_ms": 35.43,
+        "output": "artifacts/action-cli-eval/01-model.svg"
+      },
+      "model_mse": 0.22888345978709965,
+      "model_valid": true
+    },
+    {
+      "id": "02",
+      "group": "lucide:beaker",
+      "native_bw_wall_ms": 249.09811600000012,
+      "native_bw_internal_ms": 170.467874,
+      "native_bw_mse": 0.22124274993391693,
+      "native_color_wall_ms": 185.0537519999998,
+      "native_color_internal_ms": 103.381532,
+      "native_color_mse": 0.10546023839988966,
+      "model_wall_ms": 1724.6351270000005,
+      "model": {
+        "ended": true,
+        "characters": 61,
+        "actions": 20,
+        "generation_ms": 21.48,
+        "output": "artifacts/action-cli-eval/02-model.svg"
+      },
+      "model_mse": 0.2759197258866765,
+      "model_valid": true
+    },
+    {
+      "id": "03",
+      "group": "lucide:bitcoin",
+      "native_bw_wall_ms": 275.9259609999999,
+      "native_bw_internal_ms": 192.413902,
+      "native_bw_mse": 0.006541947508169963,
+      "native_color_wall_ms": 198.36191899999994,
+      "native_color_internal_ms": 113.5609,
+      "native_color_mse": 0.02373641222726805,
+      "model_wall_ms": 1745.4839409999995,
+      "model": {
+        "ended": true,
+        "characters": 140,
+        "actions": 60,
+        "generation_ms": 63.88,
+        "output": "artifacts/action-cli-eval/03-model.svg"
+      },
+      "model_mse": 0.19502214442762292,
+      "model_valid": true
+    },
+    {
+      "id": "04",
+      "group": "lucide:book-open",
+      "native_bw_wall_ms": 272.9778299999998,
+      "native_bw_internal_ms": 188.629003,
+      "native_bw_mse": 0.01449898701821462,
+      "native_color_wall_ms": 176.09334200000012,
+      "native_color_internal_ms": 104.046776,
+      "native_color_mse": 0.005168929167868547,
+      "model_wall_ms": 1886.1406049999987,
+      "model_valid": false,
+      "error": "file://experiments/ml-sequence/convert.mjs:19\n if(!info.ended)throw new Error('Model did not finish SVG generation');\n                      ^\n\nError: Model did not finish SVG generation\n    at file://experiments/ml-sequence/convert.mjs:19:23\n\nNode.js v24.19.0\n"
+    },
+    {
+      "id": "05",
+      "group": "lucide:book-open",
+      "native_bw_wall_ms": 260.6419339999993,
+      "native_bw_internal_ms": 175.90182,
+      "native_bw_mse": 0.24852510903257855,
+      "native_color_wall_ms": 172.4122580000003,
+      "native_color_internal_ms": 94.684969,
+      "native_color_mse": 0.1337729366409572,
+      "model_wall_ms": 1764.5803140000007,
+      "model": {
+        "ended": true,
+        "characters": 194,
+        "actions": 81,
+        "generation_ms": 79.42,
+        "output": "artifacts/action-cli-eval/05-model.svg"
+      },
+      "model_mse": 0.2335034489439117,
+      "model_valid": true
+    },
+    {
+      "id": "06",
+      "group": "lucide:boxing-glove",
+      "native_bw_wall_ms": 271.1538980000005,
+      "native_bw_internal_ms": 189.840627,
+      "native_bw_mse": 0.025843346759659862,
+      "native_color_wall_ms": 181.56931799999984,
+      "native_color_internal_ms": 98.128574,
+      "native_color_mse": 0.07532721414239636,
+      "model_wall_ms": 1819.9799289999992,
+      "model_valid": false,
+      "error": "file://experiments/ml-sequence/convert.mjs:19\n if(!info.ended)throw new Error('Model did not finish SVG generation');\n                      ^\n\nError: Model did not finish SVG generation\n    at file://experiments/ml-sequence/convert.mjs:19:23\n\nNode.js v24.19.0\n"
+    },
+    {
+      "id": "07",
+      "group": "lucide:brackets",
+      "native_bw_wall_ms": 253.69229599999926,
+      "native_bw_internal_ms": 172.161305,
+      "native_bw_mse": 0.022403661602509155,
+      "native_color_wall_ms": 167.31500400000004,
+      "native_color_internal_ms": 90.174072,
+      "native_color_mse": 0.06279811625937207,
+      "model_wall_ms": 1736.8921859999991,
+      "model": {
+        "ended": true,
+        "characters": 93,
+        "actions": 38,
+        "generation_ms": 37.91,
+        "output": "artifacts/action-cli-eval/07-model.svg"
+      },
+      "model_mse": 0.26361547016171155,
+      "model_valid": true
+    },
+    {
+      "id": "08",
+      "group": "lucide:carets-from-axis-dashed-horizontal",
+      "native_bw_wall_ms": 273.63104900000326,
+      "native_bw_internal_ms": 192.229932,
+      "native_bw_mse": 0.005474975069684842,
+      "native_color_wall_ms": 181.06715000000258,
+      "native_color_internal_ms": 98.684552,
+      "native_color_mse": 0.01613330810265459,
+      "model_wall_ms": 1716.7454550000002,
+      "model": {
+        "ended": true,
+        "characters": 97,
+        "actions": 35,
+        "generation_ms": 32.16,
+        "output": "artifacts/action-cli-eval/08-model.svg"
+      },
+      "model_mse": 0.20693747597077908,
+      "model_valid": true
+    },
+    {
+      "id": "09",
+      "group": "lucide:carets-from-axis-dashed-horizontal",
+      "native_bw_wall_ms": 270.5654859999995,
+      "native_bw_internal_ms": 186.605894,
+      "native_bw_mse": 0.026256424061658675,
+      "native_color_wall_ms": 175.80370199999743,
+      "native_color_internal_ms": 92.168753,
+      "native_color_mse": 0.04019881550966515,
+      "model_wall_ms": 1835.856635,
+      "model": {
+        "ended": true,
+        "characters": 277,
+        "actions": 120,
+        "generation_ms": 127.66,
+        "output": "artifacts/action-cli-eval/09-model.svg"
+      },
+      "model_mse": 0.1883058011041405,
+      "model_valid": true
+    },
+    {
+      "id": "10",
+      "group": "lucide:chart-bar-decreasing",
+      "native_bw_wall_ms": 263.64856099999815,
+      "native_bw_internal_ms": 186.798708,
+      "native_bw_mse": 0.007624351211072627,
+      "native_color_wall_ms": 178.64122300000236,
+      "native_color_internal_ms": 96.281028,
+      "native_color_mse": 0.005125657799885253,
+      "model_wall_ms": 1688.920269000002,
+      "model": {
+        "ended": true,
+        "characters": 107,
+        "actions": 42,
+        "generation_ms": 37.67,
+        "output": "artifacts/action-cli-eval/10-model.svg"
+      },
+      "model_mse": 0.2155381756716148,
+      "model_valid": true
+    },
+    {
+      "id": "11",
+      "group": "lucide:chart-bar",
+      "native_bw_wall_ms": 263.4151889999994,
+      "native_bw_internal_ms": 184.379796,
+      "native_bw_mse": 0.023432870620675145,
+      "native_color_wall_ms": 180.84464800000205,
+      "native_color_internal_ms": 100.228252,
+      "native_color_mse": 0.02395101568507334,
+      "model_wall_ms": 1819.1185570000016,
+      "model_valid": false,
+      "error": "file://experiments/ml-sequence/convert.mjs:19\n if(!info.ended)throw new Error('Model did not finish SVG generation');\n                      ^\n\nError: Model did not finish SVG generation\n    at file://experiments/ml-sequence/convert.mjs:19:23\n\nNode.js v24.19.0\n"
+    }
+  ],
+  "note": "64x64 held-out icons; each cold ML run starts Node and Python/PyTorch. Invalid or blank model outputs are failures and excluded from the conditional MSE."
+}

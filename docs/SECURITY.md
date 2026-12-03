@@ -4,7 +4,9 @@
 
 The preload exposes narrow operations. The main process stores a canonical directory path behind each opaque grant. Batch enumeration, reads, writes, and folder opening require a matching grant type. Batch reads require a regular file whose resolved path is directly within the granted root.
 
-Inputs are extension allowlisted, limited to 50 MB and 100 million decoded pixels, and decoded with fail-on-error behavior. Text exports are limited to 25 MB. Each native batch binds its input and output grants to one cancellable run. Batch SVG output is staged in the output directory and published with a no-clobber hard link. Filesystems without usable hard links use an exclusive copy. The copy preserves collision safety but can expose a file while it is being written.
+Electron batch inputs are extension allowlisted, limited to 50 MB and 100 million decoded pixels, and decoded with fail-on-error behavior. The reader compares the opened file to its initial metadata, uses no-follow opening where available, bounds the read from the file handle, and sends the validated bytes to the decoder. Text exports are limited to 25 MB. Each batch binds its input and output grants to one cancellable run. Electron stages output and preferentially publishes with a no-clobber hard link. Its exclusive-copy path preserves collision safety but can expose a file while it is being written.
+
+Qt batch converts locally and publishes a completed staging file through a no-clobber hard link. An unsupported output filesystem returns an error. Qt does not expose the desktop filesystem or batch interface to LAN clients.
 
 ## Renderer boundary
 
@@ -19,6 +21,6 @@ Native export formats are allowlisted (`svg`, `eps`, `dxf`, and `json`). Unknown
 
 ## LAN mode
 
-LAN hosting requires `SVGX_LAN=1`. The server exposes same-origin static application files, `/api/health`, and `/api/network-info`. The server attempts dual-stack binding first and falls back to IPv4 when the host lacks IPv6 socket support. Discovery omits scoped and link-local IPv6 addresses because the host's interface scope does not identify the corresponding interface on a browser client. On a trusted LAN, allow incoming connections only on the intended private network profile. Conversion inputs stay in the client browser.
+Electron LAN hosting requires `SVGX_LAN=1`. Qt has a **LAN sharing** control. Both serve static application files, `/api/health`, and `/api/network-info`; conversion inputs stay in the client browser. The servers attempt dual-stack binding with IPv4 support on IPv4-only hosts. Discovery omits scoped and link-local IPv6 addresses. Qt bounds request size, concurrent connections, and read time while sharing is enabled. On a trusted LAN, allow incoming connections only on the intended private network profile.
 
 Report vulnerabilities privately through GitHub security reporting. Do not include private images, filesystem paths, or exploit payloads in public issues.

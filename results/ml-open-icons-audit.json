@@ -1,0 +1,45 @@
+{
+  "sources": [
+    {
+      "repository": "https://github.com/lucide-icons/lucide",
+      "revision": "44bfe3f3ba0ec3667e1d282aa639e9f1c9bfb975",
+      "license": "ISC"
+    },
+    {
+      "repository": "https://github.com/mapbox/maki",
+      "revision": "28e2a3602e4bde033a1dd388e86e9c117b425e34",
+      "license": "CC0-1.0"
+    }
+  ],
+  "grouping": {
+    "method": "connected-components-of-32px-silhouette-iou",
+    "threshold": 0.82,
+    "edgeCount": 3728,
+    "groupCount": 1500,
+    "largestGroup": 213
+  },
+  "audit": {
+    "rows": 7092,
+    "legacyRows": 0,
+    "uniqueTargets": 2364,
+    "bySplit": {
+      "train": 1956,
+      "validation": 187,
+      "test": 221
+    },
+    "compared": 839375,
+    "flagged": 0
+  },
+  "skipped": [
+    {
+      "source": "lucide/clock.svg",
+      "reason": "identical source bytes"
+    },
+    {
+      "source": "maki/school-JP.svg",
+      "reason": "identical rendered pixels",
+      "identicalTo": "maki/college-JP.svg"
+    }
+  ],
+  "limitations": "32x32 silhouette heuristic does not establish that all semantic or transformed duplicates are separated; icon styles remain shared across splits."
+}

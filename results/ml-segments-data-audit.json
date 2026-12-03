@@ -1,0 +1,9 @@
+{
+  "images": 5259,
+  "threshold_mse": 0.001,
+  "resolution": 16,
+  "cross_split_matches": 0,
+  "excluded_ids": [],
+  "examples": [],
+  "warning": "Approximate color thumbnail check; may miss semantically or visually similar items."
+}

@@ -1,0 +1,1229 @@
+{
+  "records": [
+    {
+      "id": "circle",
+      "input": "artifacts/unlimited-svg/red-circle.png",
+      "category": "flat color",
+      "native_mode": "color",
+      "profile": "native-circles",
+      "model_preprocess_seconds": 0,
+      "model_run": "artifacts/unlimited-svg/quality-native-circles/circle",
+      "native_run": "artifacts/unlimited-svg/quality-16-dry/circle/native",
+      "model": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.0008873860340737252,
+        "psnr_db": 30.518874106120766,
+        "bytes": 209,
+        "vector_elements": 2,
+        "element_counts": {
+          "svg": 1,
+          "path": 1,
+          "circle": 1
+        },
+        "explicit_curve_commands": 0,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "artifacts/unlimited-svg/red-circle.png",
+            "color",
+            "artifacts/unlimited-svg/quality-native-circles/circle/output.svg"
+          ],
+          "elapsed_seconds": 0.1828026459843386,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 78816,
+          "child_user_seconds": 0.151938,
+          "child_system_seconds": 0.029126,
+          "gpu_sample_peak_mib": null,
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "svgx": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.0007599673625003294,
+        "psnr_db": 31.192050584960107,
+        "bytes": 1159,
+        "vector_elements": 2,
+        "element_counts": {
+          "svg": 1,
+          "path": 2
+        },
+        "explicit_curve_commands": 0,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "artifacts/unlimited-svg/red-circle.png",
+            "color",
+            "artifacts/unlimited-svg/quality-16-dry/circle/native/output.svg"
+          ],
+          "elapsed_seconds": 0.17227135799475946,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 79404,
+          "child_user_seconds": 0.14129999999999998,
+          "child_system_seconds": 0.031986,
+          "gpu_sample_peak_mib": null,
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "byte_identical": false
+    },
+    {
+      "id": "shapes",
+      "input": "artifacts/unlimited-svg/three-shapes.png",
+      "category": "flat color",
+      "native_mode": "color",
+      "profile": "native-circles",
+      "model_preprocess_seconds": 0,
+      "model_run": "artifacts/unlimited-svg/quality-native-circles/shapes",
+      "native_run": "artifacts/unlimited-svg/quality-16-dry/shapes/native",
+      "model": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.0012882646352652624,
+        "psnr_db": 28.89994915058356,
+        "bytes": 1076,
+        "vector_elements": 4,
+        "element_counts": {
+          "svg": 1,
+          "path": 3,
+          "circle": 1
+        },
+        "explicit_curve_commands": 0,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "artifacts/unlimited-svg/three-shapes.png",
+            "color",
+            "artifacts/unlimited-svg/quality-native-circles/shapes/output.svg"
+          ],
+          "elapsed_seconds": 0.18252042401582003,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 79308,
+          "child_user_seconds": 0.163377,
+          "child_system_seconds": 0.020023,
+          "gpu_sample_peak_mib": null,
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "svgx": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.0012470308426296877,
+        "psnr_db": 29.041228050473325,
+        "bytes": 1620,
+        "vector_elements": 4,
+        "element_counts": {
+          "svg": 1,
+          "path": 4
+        },
+        "explicit_curve_commands": 0,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "artifacts/unlimited-svg/three-shapes.png",
+            "color",
+            "artifacts/unlimited-svg/quality-16-dry/shapes/native/output.svg"
+          ],
+          "elapsed_seconds": 0.20412991399643943,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 79028,
+          "child_user_seconds": 0.152435,
+          "child_system_seconds": 0.026029,
+          "gpu_sample_peak_mib": null,
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "byte_identical": false
+    },
+    {
+      "id": "camera",
+      "input": "artifacts/open-icons-dataset-v3/target/ebbb3178dd80dfd942770a2237fe7bfc3515c55c7daa9d3666933a656d2790e3.png",
+      "category": "monochrome icon",
+      "native_mode": "bw",
+      "profile": "native-circles",
+      "model_preprocess_seconds": 0,
+      "model_run": "artifacts/unlimited-svg/quality-native-circles/camera",
+      "native_run": "artifacts/unlimited-svg/quality-16-dry/camera/native",
+      "model": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.008353312725931874,
+        "psnr_db": 20.781412594532046,
+        "bytes": 1443,
+        "vector_elements": 1,
+        "element_counts": {
+          "svg": 1,
+          "path": 1
+        },
+        "explicit_curve_commands": 21,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "artifacts/open-icons-dataset-v3/target/ebbb3178dd80dfd942770a2237fe7bfc3515c55c7daa9d3666933a656d2790e3.png",
+            "bw",
+            "artifacts/unlimited-svg/quality-native-circles/camera/output.svg"
+          ],
+          "elapsed_seconds": 0.2742144730000291,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 114432,
+          "child_user_seconds": 0.22366999999999998,
+          "child_system_seconds": 0.053389,
+          "gpu_sample_peak_mib": null,
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "svgx": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.008353312725931874,
+        "psnr_db": 20.781412594532046,
+        "bytes": 1443,
+        "vector_elements": 1,
+        "element_counts": {
+          "svg": 1,
+          "path": 1
+        },
+        "explicit_curve_commands": 21,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "artifacts/open-icons-dataset-v3/target/ebbb3178dd80dfd942770a2237fe7bfc3515c55c7daa9d3666933a656d2790e3.png",
+            "bw",
+            "artifacts/unlimited-svg/quality-16-dry/camera/native/output.svg"
+          ],
+          "elapsed_seconds": 0.26387832799809985,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 114040,
+          "child_user_seconds": 0.199351,
+          "child_system_seconds": 0.060617,
+          "gpu_sample_peak_mib": null,
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "byte_identical": true
+    },
+    {
+      "id": "flower-2",
+      "input": "artifacts/open-icons-dataset-v3/target/692f8bf23db876d6b9526b6e4335cfec6a3227a32bdc52db2704a01a0f259a9e.png",
+      "category": "monochrome icon",
+      "native_mode": "bw",
+      "profile": "native-circles",
+      "model_preprocess_seconds": 0,
+      "model_run": "artifacts/unlimited-svg/quality-native-circles/flower-2",
+      "native_run": "artifacts/unlimited-svg/quality-16-dry/flower-2/native",
+      "model": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.007419666787468893,
+        "psnr_db": 21.296155981728575,
+        "bytes": 2228,
+        "vector_elements": 1,
+        "element_counts": {
+          "svg": 1,
+          "path": 1
+        },
+        "explicit_curve_commands": 22,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "artifacts/open-icons-dataset-v3/target/692f8bf23db876d6b9526b6e4335cfec6a3227a32bdc52db2704a01a0f259a9e.png",
+            "bw",
+            "artifacts/unlimited-svg/quality-native-circles/flower-2/output.svg"
+          ],
+          "elapsed_seconds": 0.2842412549944129,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 114308,
+          "child_user_seconds": 0.217692,
+          "child_system_seconds": 0.062903,
+          "gpu_sample_peak_mib": null,
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "svgx": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.007419666787468893,
+        "psnr_db": 21.296155981728575,
+        "bytes": 2228,
+        "vector_elements": 1,
+        "element_counts": {
+          "svg": 1,
+          "path": 1
+        },
+        "explicit_curve_commands": 22,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "artifacts/open-icons-dataset-v3/target/692f8bf23db876d6b9526b6e4335cfec6a3227a32bdc52db2704a01a0f259a9e.png",
+            "bw",
+            "artifacts/unlimited-svg/quality-16-dry/flower-2/native/output.svg"
+          ],
+          "elapsed_seconds": 0.2736498249869328,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 113884,
+          "child_user_seconds": 0.218195,
+          "child_system_seconds": 0.055464,
+          "gpu_sample_peak_mib": null,
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "byte_identical": true
+    },
+    {
+      "id": "qr-code",
+      "input": "artifacts/open-icons-dataset-v3/target/920cb79ab4b2fd23c36a16de3ca533c4896cb989adb823eb7dec97fd840d30f5.png",
+      "category": "monochrome icon",
+      "native_mode": "bw",
+      "profile": "native-circles",
+      "model_preprocess_seconds": 0,
+      "model_run": "artifacts/unlimited-svg/quality-native-circles/qr-code",
+      "native_run": "artifacts/unlimited-svg/quality-16-dry/qr-code/native",
+      "model": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.010242920391195042,
+        "psnr_db": 19.895762026416403,
+        "bytes": 2645,
+        "vector_elements": 1,
+        "element_counts": {
+          "svg": 1,
+          "path": 1
+        },
+        "explicit_curve_commands": 46,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "artifacts/open-icons-dataset-v3/target/920cb79ab4b2fd23c36a16de3ca533c4896cb989adb823eb7dec97fd840d30f5.png",
+            "bw",
+            "artifacts/unlimited-svg/quality-native-circles/qr-code/output.svg"
+          ],
+          "elapsed_seconds": 0.2735385010018945,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 114300,
+          "child_user_seconds": 0.216052,
+          "child_system_seconds": 0.059003,
+          "gpu_sample_peak_mib": null,
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "svgx": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.010242920391195042,
+        "psnr_db": 19.895762026416403,
+        "bytes": 2645,
+        "vector_elements": 1,
+        "element_counts": {
+          "svg": 1,
+          "path": 1
+        },
+        "explicit_curve_commands": 46,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "artifacts/open-icons-dataset-v3/target/920cb79ab4b2fd23c36a16de3ca533c4896cb989adb823eb7dec97fd840d30f5.png",
+            "bw",
+            "artifacts/unlimited-svg/quality-16-dry/qr-code/native/output.svg"
+          ],
+          "elapsed_seconds": 0.2738922300050035,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 114280,
+          "child_user_seconds": 0.220931,
+          "child_system_seconds": 0.055406,
+          "gpu_sample_peak_mib": null,
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "byte_identical": true
+    },
+    {
+      "id": "pencil",
+      "input": "artifacts/open-icons-dataset-v3/target/7e1ca7a6f5c1eb949671df762f2baadd32f5bd841d43153c3a15279af7d78d0c.png",
+      "category": "monochrome icon",
+      "native_mode": "bw",
+      "profile": "native-circles",
+      "model_preprocess_seconds": 0,
+      "model_run": "artifacts/unlimited-svg/quality-native-circles/pencil",
+      "native_run": "artifacts/unlimited-svg/quality-16-dry/pencil/native",
+      "model": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.00489144747278324,
+        "psnr_db": 23.105626058208465,
+        "bytes": 820,
+        "vector_elements": 1,
+        "element_counts": {
+          "svg": 1,
+          "path": 1
+        },
+        "explicit_curve_commands": 9,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "artifacts/open-icons-dataset-v3/target/7e1ca7a6f5c1eb949671df762f2baadd32f5bd841d43153c3a15279af7d78d0c.png",
+            "bw",
+            "artifacts/unlimited-svg/quality-native-circles/pencil/output.svg"
+          ],
+          "elapsed_seconds": 0.304006184975151,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 114292,
+          "child_user_seconds": 0.24476599999999998,
+          "child_system_seconds": 0.057673999999999996,
+          "gpu_sample_peak_mib": null,
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "svgx": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.00489144747278324,
+        "psnr_db": 23.105626058208465,
+        "bytes": 820,
+        "vector_elements": 1,
+        "element_counts": {
+          "svg": 1,
+          "path": 1
+        },
+        "explicit_curve_commands": 9,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "artifacts/open-icons-dataset-v3/target/7e1ca7a6f5c1eb949671df762f2baadd32f5bd841d43153c3a15279af7d78d0c.png",
+            "bw",
+            "artifacts/unlimited-svg/quality-16-dry/pencil/native/output.svg"
+          ],
+          "elapsed_seconds": 0.29395171799114905,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 114156,
+          "child_user_seconds": 0.24284499999999998,
+          "child_system_seconds": 0.054522999999999995,
+          "gpu_sample_peak_mib": null,
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "byte_identical": true
+    },
+    {
+      "id": "mechanism",
+      "input": "tests/fixtures/review/centerline-mechanism.png",
+      "category": "line drawing",
+      "native_mode": "bw",
+      "profile": "native-circles",
+      "model_preprocess_seconds": 0,
+      "model_run": "artifacts/unlimited-svg/quality-native-circles/mechanism",
+      "native_run": "artifacts/unlimited-svg/quality-16-dry/mechanism/native",
+      "model": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.0007929488547161011,
+        "psnr_db": 31.007548238184608,
+        "bytes": 20388,
+        "vector_elements": 1,
+        "element_counts": {
+          "svg": 1,
+          "path": 1
+        },
+        "explicit_curve_commands": 166,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "tests/fixtures/review/centerline-mechanism.png",
+            "bw",
+            "artifacts/unlimited-svg/quality-native-circles/mechanism/output.svg"
+          ],
+          "elapsed_seconds": 1.0504237349960022,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 139988,
+          "child_user_seconds": 0.937098,
+          "child_system_seconds": 0.114912,
+          "gpu_sample_peak_mib": null,
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "svgx": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.0007929488547161011,
+        "psnr_db": 31.007548238184608,
+        "bytes": 20388,
+        "vector_elements": 1,
+        "element_counts": {
+          "svg": 1,
+          "path": 1
+        },
+        "explicit_curve_commands": 166,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "tests/fixtures/review/centerline-mechanism.png",
+            "bw",
+            "artifacts/unlimited-svg/quality-16-dry/mechanism/native/output.svg"
+          ],
+          "elapsed_seconds": 1.0622146219830029,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 139704,
+          "child_user_seconds": 0.959847,
+          "child_system_seconds": 0.09616,
+          "gpu_sample_peak_mib": null,
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "byte_identical": true
+    },
+    {
+      "id": "bicycle",
+      "input": "tests/fixtures/review/color-bicycle.png",
+      "category": "illustration",
+      "native_mode": "color",
+      "profile": "native-circles",
+      "model_preprocess_seconds": 0,
+      "model_run": "artifacts/unlimited-svg/quality-native-circles/bicycle",
+      "native_run": "artifacts/unlimited-svg/quality-16-dry/bicycle/native",
+      "model": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.005740846044568229,
+        "psnr_db": 22.410240996906467,
+        "bytes": 335314,
+        "vector_elements": 8,
+        "element_counts": {
+          "svg": 1,
+          "path": 8
+        },
+        "explicit_curve_commands": 0,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "tests/fixtures/review/color-bicycle.png",
+            "color",
+            "artifacts/unlimited-svg/quality-native-circles/bicycle/output.svg"
+          ],
+          "elapsed_seconds": 4.954805299988948,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 177520,
+          "child_user_seconds": 4.7195920000000005,
+          "child_system_seconds": 0.22939099999999998,
+          "gpu_sample_peak_mib": null,
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "svgx": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.005740846044568229,
+        "psnr_db": 22.410240996906467,
+        "bytes": 335314,
+        "vector_elements": 8,
+        "element_counts": {
+          "svg": 1,
+          "path": 8
+        },
+        "explicit_curve_commands": 0,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "tests/fixtures/review/color-bicycle.png",
+            "color",
+            "artifacts/unlimited-svg/quality-16-dry/bicycle/native/output.svg"
+          ],
+          "elapsed_seconds": 4.9749330609920435,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 177268,
+          "child_user_seconds": 4.74891,
+          "child_system_seconds": 0.207751,
+          "gpu_sample_peak_mib": null,
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "byte_identical": true
+    },
+    {
+      "id": "artwork",
+      "input": "tests/fixtures/formats/artwork.jpg",
+      "category": "illustration",
+      "native_mode": "color",
+      "profile": "native-circles",
+      "model_preprocess_seconds": 0,
+      "model_run": "artifacts/unlimited-svg/quality-native-circles/artwork",
+      "native_run": "artifacts/unlimited-svg/quality-16-dry/artwork/native",
+      "model": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.011490388679790173,
+        "psnr_db": 19.396652803949973,
+        "bytes": 57423,
+        "vector_elements": 8,
+        "element_counts": {
+          "svg": 1,
+          "path": 8
+        },
+        "explicit_curve_commands": 0,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "tests/fixtures/formats/artwork.jpg",
+            "color",
+            "artifacts/unlimited-svg/quality-native-circles/artwork/output.svg"
+          ],
+          "elapsed_seconds": 0.5160340570146218,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 85716,
+          "child_user_seconds": 0.470437,
+          "child_system_seconds": 0.043769999999999996,
+          "gpu_sample_peak_mib": null,
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "svgx": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.011490388679790173,
+        "psnr_db": 19.396652803949973,
+        "bytes": 57423,
+        "vector_elements": 8,
+        "element_counts": {
+          "svg": 1,
+          "path": 8
+        },
+        "explicit_curve_commands": 0,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "tests/fixtures/formats/artwork.jpg",
+            "color",
+            "artifacts/unlimited-svg/quality-16-dry/artwork/native/output.svg"
+          ],
+          "elapsed_seconds": 0.5159826460003387,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 85604,
+          "child_user_seconds": 0.467338,
+          "child_system_seconds": 0.043955999999999995,
+          "gpu_sample_peak_mib": null,
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "byte_identical": true
+    },
+    {
+      "id": "still-life",
+      "input": "tests/fixtures/review/realistic-still-life.png",
+      "category": "illustration",
+      "native_mode": "color",
+      "profile": "native-circles",
+      "model_preprocess_seconds": 0,
+      "model_run": "artifacts/unlimited-svg/quality-native-circles/still-life",
+      "native_run": "artifacts/unlimited-svg/quality-16-dry/still-life/native",
+      "model": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.011734995848672604,
+        "psnr_db": 19.30517059699722,
+        "bytes": 432933,
+        "vector_elements": 8,
+        "element_counts": {
+          "svg": 1,
+          "path": 8
+        },
+        "explicit_curve_commands": 0,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "tests/fixtures/review/realistic-still-life.png",
+            "color",
+            "artifacts/unlimited-svg/quality-native-circles/still-life/output.svg"
+          ],
+          "elapsed_seconds": 6.374590211024042,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 179236,
+          "child_user_seconds": 6.123567,
+          "child_system_seconds": 0.23402699999999999,
+          "gpu_sample_peak_mib": null,
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "svgx": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.011734995848672604,
+        "psnr_db": 19.30517059699722,
+        "bytes": 432933,
+        "vector_elements": 8,
+        "element_counts": {
+          "svg": 1,
+          "path": 8
+        },
+        "explicit_curve_commands": 0,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "tests/fixtures/review/realistic-still-life.png",
+            "color",
+            "artifacts/unlimited-svg/quality-16-dry/still-life/native/output.svg"
+          ],
+          "elapsed_seconds": 6.454059051990043,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 178932,
+          "child_user_seconds": 6.187761,
+          "child_system_seconds": 0.23793199999999998,
+          "gpu_sample_peak_mib": null,
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "byte_identical": true
+    },
+    {
+      "id": "velocipede",
+      "input": "tests/fixtures/review/velocipede-patent-scan.png",
+      "category": "archival scan",
+      "native_mode": "color",
+      "profile": "native-circles",
+      "model_preprocess_seconds": 0,
+      "model_run": "artifacts/unlimited-svg/quality-native-circles/velocipede",
+      "native_run": "artifacts/unlimited-svg/quality-16-dry/velocipede/native",
+      "model": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.003060409856811771,
+        "psnr_db": 25.142204079523374,
+        "bytes": 84731,
+        "vector_elements": 8,
+        "element_counts": {
+          "svg": 1,
+          "path": 8
+        },
+        "explicit_curve_commands": 0,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "tests/fixtures/review/velocipede-patent-scan.png",
+            "color",
+            "artifacts/unlimited-svg/quality-native-circles/velocipede/output.svg"
+          ],
+          "elapsed_seconds": 0.6482300969946664,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 93824,
+          "child_user_seconds": 0.5892959999999999,
+          "child_system_seconds": 0.051815,
+          "gpu_sample_peak_mib": null,
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "svgx": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.003060409856811771,
+        "psnr_db": 25.142204079523374,
+        "bytes": 84731,
+        "vector_elements": 8,
+        "element_counts": {
+          "svg": 1,
+          "path": 8
+        },
+        "explicit_curve_commands": 0,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "tests/fixtures/review/velocipede-patent-scan.png",
+            "color",
+            "artifacts/unlimited-svg/quality-16-dry/velocipede/native/output.svg"
+          ],
+          "elapsed_seconds": 0.6274264479870908,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 93908,
+          "child_user_seconds": 0.571749,
+          "child_system_seconds": 0.052785,
+          "gpu_sample_peak_mib": null,
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "byte_identical": true
+    },
+    {
+      "id": "wright",
+      "input": "tests/fixtures/review/wright-patent-scan.png",
+      "category": "archival scan",
+      "native_mode": "color",
+      "profile": "native-circles",
+      "model_preprocess_seconds": 0,
+      "model_run": "artifacts/unlimited-svg/quality-native-circles/wright",
+      "native_run": "artifacts/unlimited-svg/quality-16-dry/wright/native",
+      "model": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.0013253305472599771,
+        "psnr_db": 28.776757919553198,
+        "bytes": 74422,
+        "vector_elements": 8,
+        "element_counts": {
+          "svg": 1,
+          "path": 8
+        },
+        "explicit_curve_commands": 0,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "tests/fixtures/review/wright-patent-scan.png",
+            "color",
+            "artifacts/unlimited-svg/quality-native-circles/wright/output.svg"
+          ],
+          "elapsed_seconds": 0.5880997650092468,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 91464,
+          "child_user_seconds": 0.539528,
+          "child_system_seconds": 0.050859999999999995,
+          "gpu_sample_peak_mib": null,
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "svgx": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.0013253305472599771,
+        "psnr_db": 28.776757919553198,
+        "bytes": 74422,
+        "vector_elements": 8,
+        "element_counts": {
+          "svg": 1,
+          "path": 8
+        },
+        "explicit_curve_commands": 0,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "tests/fixtures/review/wright-patent-scan.png",
+            "color",
+            "artifacts/unlimited-svg/quality-16-dry/wright/native/output.svg"
+          ],
+          "elapsed_seconds": 0.5672409870021511,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 92184,
+          "child_user_seconds": 0.5149119999999999,
+          "child_system_seconds": 0.049845999999999994,
+          "gpu_sample_peak_mib": null,
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "byte_identical": true
+    },
+    {
+      "id": "marconi",
+      "input": "tests/fixtures/review/marconi-patent-scan.png",
+      "category": "archival scan",
+      "native_mode": "color",
+      "profile": "native-circles",
+      "model_preprocess_seconds": 0,
+      "model_run": "artifacts/unlimited-svg/quality-native-circles/marconi",
+      "native_run": "artifacts/unlimited-svg/quality-16-dry/marconi/native",
+      "model": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.0017045205876528209,
+        "psnr_db": 27.683977488791975,
+        "bytes": 77627,
+        "vector_elements": 8,
+        "element_counts": {
+          "svg": 1,
+          "path": 8
+        },
+        "explicit_curve_commands": 0,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "tests/fixtures/review/marconi-patent-scan.png",
+            "color",
+            "artifacts/unlimited-svg/quality-native-circles/marconi/output.svg"
+          ],
+          "elapsed_seconds": 0.5572717640025076,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 91992,
+          "child_user_seconds": 0.503421,
+          "child_system_seconds": 0.046742,
+          "gpu_sample_peak_mib": null,
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "svgx": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.0017045205876528209,
+        "psnr_db": 27.683977488791975,
+        "bytes": 77627,
+        "vector_elements": 8,
+        "element_counts": {
+          "svg": 1,
+          "path": 8
+        },
+        "explicit_curve_commands": 0,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "tests/fixtures/review/marconi-patent-scan.png",
+            "color",
+            "artifacts/unlimited-svg/quality-16-dry/marconi/native/output.svg"
+          ],
+          "elapsed_seconds": 0.5668956759909634,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 92124,
+          "child_user_seconds": 0.517597,
+          "child_system_seconds": 0.047685,
+          "gpu_sample_peak_mib": null,
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "byte_identical": true
+    },
+    {
+      "id": "photophone",
+      "input": "tests/fixtures/qualification/photophone.jpg",
+      "category": "archival scan",
+      "native_mode": "color",
+      "profile": "native-circles",
+      "model_preprocess_seconds": 0,
+      "model_run": "artifacts/unlimited-svg/quality-native-circles/photophone",
+      "native_run": "artifacts/unlimited-svg/quality-16-dry/photophone/native",
+      "model": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.0036044396587810424,
+        "psnr_db": 24.431622405184953,
+        "bytes": 186440,
+        "vector_elements": 8,
+        "element_counts": {
+          "svg": 1,
+          "path": 8
+        },
+        "explicit_curve_commands": 0,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "tests/fixtures/qualification/photophone.jpg",
+            "color",
+            "artifacts/unlimited-svg/quality-native-circles/photophone/output.svg"
+          ],
+          "elapsed_seconds": 1.75113954700646,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 115468,
+          "child_user_seconds": 1.631965,
+          "child_system_seconds": 0.11726299999999999,
+          "gpu_sample_peak_mib": null,
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "svgx": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.0036044396587810424,
+        "psnr_db": 24.431622405184953,
+        "bytes": 186440,
+        "vector_elements": 8,
+        "element_counts": {
+          "svg": 1,
+          "path": 8
+        },
+        "explicit_curve_commands": 0,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "tests/fixtures/qualification/photophone.jpg",
+            "color",
+            "artifacts/unlimited-svg/quality-16-dry/photophone/native/output.svg"
+          ],
+          "elapsed_seconds": 1.8113780500134453,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 115680,
+          "child_user_seconds": 1.707761,
+          "child_system_seconds": 0.09762,
+          "gpu_sample_peak_mib": null,
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "byte_identical": true
+    },
+    {
+      "id": "hummingbird",
+      "input": "tests/fixtures/review/usfws-rufous-hummingbird.jpg",
+      "category": "photo",
+      "native_mode": "color",
+      "profile": "native-circles",
+      "model_preprocess_seconds": 0,
+      "model_run": "artifacts/unlimited-svg/quality-native-circles/hummingbird",
+      "native_run": "artifacts/unlimited-svg/quality-16-dry/hummingbird/native",
+      "model": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.004249185036352075,
+        "psnr_db": 23.716943565741865,
+        "bytes": 241505,
+        "vector_elements": 8,
+        "element_counts": {
+          "svg": 1,
+          "path": 8
+        },
+        "explicit_curve_commands": 0,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "tests/fixtures/review/usfws-rufous-hummingbird.jpg",
+            "color",
+            "artifacts/unlimited-svg/quality-native-circles/hummingbird/output.svg"
+          ],
+          "elapsed_seconds": 3.6129850610159338,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 123836,
+          "child_user_seconds": 3.446106,
+          "child_system_seconds": 0.13055899999999998,
+          "gpu_sample_peak_mib": null,
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "svgx": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.004249185036352075,
+        "psnr_db": 23.716943565741865,
+        "bytes": 241505,
+        "vector_elements": 8,
+        "element_counts": {
+          "svg": 1,
+          "path": 8
+        },
+        "explicit_curve_commands": 0,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "tests/fixtures/review/usfws-rufous-hummingbird.jpg",
+            "color",
+            "artifacts/unlimited-svg/quality-16-dry/hummingbird/native/output.svg"
+          ],
+          "elapsed_seconds": 3.7131670099915937,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 122968,
+          "child_user_seconds": 3.526367,
+          "child_system_seconds": 0.144345,
+          "gpu_sample_peak_mib": null,
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "byte_identical": true
+    },
+    {
+      "id": "produce",
+      "input": "tests/fixtures/review/usda-fresh-produce.jpg",
+      "category": "photo",
+      "native_mode": "color",
+      "profile": "native-circles",
+      "model_preprocess_seconds": 0,
+      "model_run": "artifacts/unlimited-svg/quality-native-circles/produce",
+      "native_run": "artifacts/unlimited-svg/quality-16-dry/produce/native",
+      "model": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.008718162594290467,
+        "psnr_db": 20.595750356229164,
+        "bytes": 454447,
+        "vector_elements": 8,
+        "element_counts": {
+          "svg": 1,
+          "path": 8
+        },
+        "explicit_curve_commands": 0,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "tests/fixtures/review/usda-fresh-produce.jpg",
+            "color",
+            "artifacts/unlimited-svg/quality-native-circles/produce/output.svg"
+          ],
+          "elapsed_seconds": 7.5808422040136065,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 170596,
+          "child_user_seconds": 7.314191,
+          "child_system_seconds": 0.219071,
+          "gpu_sample_peak_mib": null,
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "svgx": {
+        "valid": true,
+        "rendered": true,
+        "validation_issues": [],
+        "mse": 0.008718162594290467,
+        "psnr_db": 20.595750356229164,
+        "bytes": 454447,
+        "vector_elements": 8,
+        "element_counts": {
+          "svg": 1,
+          "path": 8
+        },
+        "explicit_curve_commands": 0,
+        "resources": {
+          "command": [
+            "experiments/native-prototype/build/svgx-native-prototype",
+            "--convert",
+            "tests/fixtures/review/usda-fresh-produce.jpg",
+            "color",
+            "artifacts/unlimited-svg/quality-16-dry/produce/native/output.svg"
+          ],
+          "elapsed_seconds": 7.787470140989171,
+          "exit_code": 0,
+          "timed_out": false,
+          "child_peak_rss_kib": 167752,
+          "child_user_seconds": 7.551121,
+          "child_system_seconds": 0.210063,
+          "gpu_sample_peak_mib": null,
+          "gpu_monitor_errors": [],
+          "note": "wait4 RSS is the child maximum resident set, not proportional memory. Per-process GPU memory is sampled and may miss short peaks."
+        }
+      },
+      "byte_identical": true
+    }
+  ],
+  "fit": "contain",
+  "note": "RGB MSE/PSNR against the original raster at 512x512 on white. Model failures count as failures and are not assigned invented images. CPU cold runs include model loading; SVG-X cold runs include Qt startup.",
+  "byte_identical_fixtures": [
+    "camera",
+    "flower-2",
+    "qr-code",
+    "pencil",
+    "mechanism",
+    "bicycle",
+    "artwork",
+    "still-life",
+    "velocipede",
+    "wright",
+    "marconi",
+    "photophone",
+    "hummingbird",
+    "produce"
+  ],
+  "roles": {
+    "model": "new SVG-X",
+    "svgx": "previous SVG-X"
+  },
+  "timing_note": "Cold single runs collected in separate sessions. Use these for rough cost, not a measured speedup."
+}

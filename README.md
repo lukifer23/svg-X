@@ -1,10 +1,10 @@
 # SVG-X
 
-SVG-X is a local-first raster-to-vector converter for the browser and Electron. It supports filled B&W tracing, disjoint color-region tracing, true centerline output, batch conversion, and SVG/EPS/DXF/JSON exports.
+SVG-X is a local-first raster-to-vector converter with browser, Electron, and native Qt development builds. It supports filled B&W tracing, disjoint color-region tracing, true centerline output, and SVG/EPS/DXF/JSON exports. Folder batch conversion is available in the desktop builds.
 
 The current `main` branch is an unreleased recovery build. The latest public binary is [v1.1.2](https://github.com/lukifer23/svg-X/releases/tag/v1.1.2).
 
-The [testing guide](docs/TESTING.md) links the current validation evidence, including [held-out scan results](results/ARCHIVAL-QUALIFICATION.md) and [independent export checks](results/EXPORT-CONSUMERS.md). The [November recovery audit](docs/AUDIT-2026-11-20.md) records earlier engineering findings.
+The [December review](docs/SVGX-END-TO-END-AUDIT.md) records the current batch, preview, color fidelity, and performance results. The [testing guide](docs/TESTING.md) covers browser and desktop acceptance. The [desktop migration plan](docs/ELECTRON-MIGRATION.md) tracks what remains before Qt can replace Electron.
 
 ## Requirements
 
@@ -34,7 +34,7 @@ npm run electron:dev
 npm run build
 ```
 
-The default local URL is `http://127.0.0.1:3001`. Native batch conversion and save dialogs require Electron. See the input matrix below for decoder details.
+The default local URL is `http://127.0.0.1:3001`. Browser clients use local downloads. Electron and Qt provide folder batch conversion and desktop save dialogs. The [Qt build guide](experiments/native-prototype/README.md) covers native installation, codec requirements, and validation status. The Qt development build has passed Linux desktop checks. Windows and macOS packaging still need target-OS verification.
 
 ## Conversion modes
 
@@ -52,7 +52,7 @@ Color mode traces regions of an ordered palette.
 
 1. Builds Wu cumulative-moment palette seeds by minimizing variance within each split, then refines them in OKLab.
 2. Assigns each raster pixel to exactly one palette label.
-3. Reassigns small connected components before extracting oriented boundaries from the pixel grid.
+3. Consolidates labels that serialize to identical RGB, then reassigns small connected components before extracting oriented boundaries from the pixel grid.
 4. Groups all rings for a paint into an even-odd compound shape.
 5. Simplifies and optionally fits each shared boundary once. Adjacent regions use the same coordinates in opposite directions, with fixed junctions and image corners.
 
@@ -138,9 +138,11 @@ For a packaged build, set the same variable before launching the app and open an
 | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Browser or Electron single-image upload | Chromium, Firefox, or WebKit image decoding. PNG, JPEG, GIF, BMP, and WebP are supported by the browser test targets. AVIF, TIFF, and HEIC/HEIF availability depends on the client decoder. |
 | Electron native batch                   | Sharp handles PNG, JPEG, GIF, WebP, AVIF, and TIFF. BMP uses the native batch BMP decoder. HEIC/HEIF depends on the packaged Sharp build.                                                   |
+| Native Qt                               | Qt image plugins provide the platform decoder set. Linux builds linked to libheif are verified for AVIF and HEIC. The complete Windows and macOS codec matrix remains to be verified.       |
 
 - EXIF orientation is applied on both decode paths, so camera and phone photos vectorize upright
-- Maximum desktop batch input: 50 MB
+- Maximum input file: 50 MB; single-image uploads are checked against a 100-megapixel header limit before preview and decoding
+- Maximum desktop batch input: 50 MB and 100 million decoded pixels
 - Maximum native text export: 25 MB
 
 Transparency is composited over white before tracing for compatibility. This behavior is deterministic across modes and transports.

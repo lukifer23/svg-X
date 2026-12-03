@@ -1,0 +1,241 @@
+{
+  "images": 5364,
+  "threshold_mse": 0.001,
+  "resolution": 16,
+  "cross_split_matches": 93,
+  "excluded_ids": [
+    "openmoji-1f1eb-1f1f2",
+    "openmoji-1f1ed-1f1f3",
+    "openmoji-1f1ef-1f1f4",
+    "openmoji-1f1f3-1f1ee",
+    "openmoji-1f1f5-1f1f8",
+    "openmoji-1f3f3-fe0f-200d-1f7e6",
+    "openmoji-1f468",
+    "openmoji-1f468-1f3fb",
+    "openmoji-1f468-1f3fb-200d-1f91d-200d-1f468-1f3fc",
+    "openmoji-1f468-1f3fb-200d-1f9b0",
+    "openmoji-1f468-1f3fc",
+    "openmoji-1f468-1f3fd",
+    "openmoji-1f468-1f3fd-200d-1f91d-200d-1f468-1f3fc",
+    "openmoji-1f468-1f3fd-200d-1f91d-200d-1f468-1f3fe",
+    "openmoji-1f468-1f3ff",
+    "openmoji-1f468-200d-1f9b0",
+    "openmoji-1f469-1f3fb",
+    "openmoji-1f469-1f3fb-200d-1f91d-200d-1f468-1f3fc",
+    "openmoji-1f469-1f3fb-200d-1f91d-200d-1f469-1f3fc",
+    "openmoji-1f469-1f3fc",
+    "openmoji-1f469-1f3fc-200d-1f91d-200d-1f468-1f3fb",
+    "openmoji-1f469-1f3fc-200d-1f91d-200d-1f468-1f3fd",
+    "openmoji-1f469-1f3fd",
+    "openmoji-1f469-1f3fd-200d-1f91d-200d-1f468-1f3fc",
+    "openmoji-1f469-1f3fd-200d-1f91d-200d-1f468-1f3fe",
+    "openmoji-1f469-1f3fd-200d-1f91d-200d-1f469-1f3fe",
+    "openmoji-1f469-1f3fe-200d-1f91d-200d-1f468-1f3fd",
+    "openmoji-1f469-1f3fe-200d-1f91d-200d-1f469-1f3fd",
+    "openmoji-1f469-1f3ff",
+    "openmoji-1f46b",
+    "openmoji-1f46b-1f3fb",
+    "openmoji-1f46b-1f3fd",
+    "openmoji-1f46c",
+    "openmoji-1f46c-1f3fb",
+    "openmoji-1f46c-1f3fc",
+    "openmoji-1f46c-1f3fd",
+    "openmoji-1f46d",
+    "openmoji-1f46d-1f3fb",
+    "openmoji-1f46d-1f3fc",
+    "openmoji-1f46d-1f3fd",
+    "openmoji-1f46d-1f3fe",
+    "openmoji-1f471-1f3fb",
+    "openmoji-1f471-1f3fc-200d-2640-fe0f",
+    "openmoji-1f471-1f3fc-200d-2642-fe0f",
+    "openmoji-1f471-1f3fd",
+    "openmoji-1f471-1f3fd-200d-2640-fe0f",
+    "openmoji-1f554",
+    "openmoji-1f555",
+    "openmoji-1f563",
+    "openmoji-1f564",
+    "openmoji-1f615",
+    "openmoji-1f635",
+    "openmoji-1f641",
+    "openmoji-1f64d",
+    "openmoji-1f64d-1f3fb-200d-2640-fe0f",
+    "openmoji-1f64d-1f3fc-200d-2640-fe0f",
+    "openmoji-1f64d-1f3fc-200d-2642-fe0f",
+    "openmoji-1f64d-1f3fd-200d-2640-fe0f",
+    "openmoji-1f64d-1f3fd-200d-2642-fe0f",
+    "openmoji-1f64d-1f3fe",
+    "openmoji-1f64d-1f3ff",
+    "openmoji-1f64d-1f3ff-200d-2640-fe0f",
+    "openmoji-1f64d-1f3ff-200d-2642-fe0f",
+    "openmoji-1f64d-200d-2642-fe0f",
+    "openmoji-1f64e",
+    "openmoji-1f64e-1f3fb",
+    "openmoji-1f64e-1f3fb-200d-2640-fe0f",
+    "openmoji-1f64e-1f3fb-200d-2642-fe0f",
+    "openmoji-1f64e-1f3fc",
+    "openmoji-1f64e-1f3fc-200d-2640-fe0f",
+    "openmoji-1f64e-1f3fe",
+    "openmoji-1f64e-1f3ff",
+    "openmoji-1f64e-1f3ff-200d-2642-fe0f",
+    "openmoji-1f9d1",
+    "openmoji-1f9d1-1f3fb",
+    "openmoji-1f9d1-1f3fb-200d-1f91d-200d-1f9d1-1f3fc",
+    "openmoji-1f9d1-1f3fc-200d-1f91d-200d-1f9d1-1f3fb",
+    "openmoji-1f9d1-1f3fc-200d-1f91d-200d-1f9d1-1f3fc",
+    "openmoji-1f9d1-1f3fc-200d-1f91d-200d-1f9d1-1f3fd",
+    "openmoji-1f9d1-1f3fd-200d-1f91d-200d-1f9d1-1f3fc",
+    "openmoji-1f9d1-1f3fd-200d-1f91d-200d-1f9d1-1f3fd",
+    "openmoji-1f9d1-1f3fd-200d-1f91d-200d-1f9d1-1f3fe",
+    "openmoji-1f9d1-1f3fe",
+    "openmoji-1f9d1-1f3fe-200d-1f91d-200d-1f9d1-1f3fe",
+    "openmoji-1f9d1-1f3ff",
+    "openmoji-1f9d1-200d-1f91d-200d-1f9d1",
+    "openmoji-1f9d1-200d-1f9b0",
+    "openmoji-2639",
+    "twemoji-1f1e6-1f1fa",
+    "twemoji-1f1ed-1f1f2",
+    "twemoji-1f468-200d-1f468-200d-1f466",
+    "twemoji-1f468-200d-1f468-200d-1f467",
+    "twemoji-1f468-200d-1f469-200d-1f466",
+    "twemoji-1f468-200d-1f469-200d-1f467",
+    "twemoji-1f469-200d-1f469-200d-1f466",
+    "twemoji-1f469-200d-1f469-200d-1f467",
+    "twemoji-1f46a",
+    "twemoji-1f90d",
+    "twemoji-1f91d-1f3fb",
+    "twemoji-1f91d-1f3fc",
+    "twemoji-1f9d1-200d-1f9d1-200d-1f9d2",
+    "twemoji-1faf1-1f3fb-200d-1faf2-1f3fc",
+    "twemoji-1faf1-1f3fc-200d-1faf2-1f3fd",
+    "twemoji-25fb",
+    "twemoji-26aa"
+  ],
+  "examples": [
+    {
+      "a": "twemoji-1f91d-1f3fc",
+      "b": "twemoji-1faf1-1f3fc-200d-1faf2-1f3fd",
+      "mse": 0.0008392333984375
+    },
+    {
+      "a": "twemoji-1f1e6-1f1fa",
+      "b": "twemoji-1f1ed-1f1f2",
+      "mse": 0.0
+    },
+    {
+      "a": "twemoji-1f468-200d-1f468-200d-1f466",
+      "b": "twemoji-1f46a",
+      "mse": 1.6689300537109375e-06
+    },
+    {
+      "a": "twemoji-1faf1-1f3fb-200d-1faf2-1f3fc",
+      "b": "twemoji-1f91d-1f3fb",
+      "mse": 0.000354766845703125
+    },
+    {
+      "a": "twemoji-1f46a",
+      "b": "twemoji-1f468-200d-1f469-200d-1f466",
+      "mse": 1.6689300537109375e-06
+    },
+    {
+      "a": "twemoji-1f46a",
+      "b": "twemoji-1f469-200d-1f469-200d-1f467",
+      "mse": 1.6689300537109375e-06
+    },
+    {
+      "a": "twemoji-1f46a",
+      "b": "twemoji-1f469-200d-1f469-200d-1f466",
+      "mse": 1.6689300537109375e-06
+    },
+    {
+      "a": "twemoji-1f46a",
+      "b": "twemoji-1f468-200d-1f468-200d-1f467",
+      "mse": 1.6689300537109375e-06
+    },
+    {
+      "a": "twemoji-1f46a",
+      "b": "twemoji-1f468-200d-1f469-200d-1f467",
+      "mse": 1.6689300537109375e-06
+    },
+    {
+      "a": "twemoji-1f46a",
+      "b": "twemoji-1f9d1-200d-1f9d1-200d-1f9d2",
+      "mse": 1.6689300537109375e-06
+    },
+    {
+      "a": "twemoji-26aa",
+      "b": "twemoji-25fb",
+      "mse": 0.0007893244619481266
+    },
+    {
+      "a": "twemoji-25fb",
+      "b": "twemoji-1f90d",
+      "mse": 0.0009299914236180484
+    },
+    {
+      "a": "openmoji-1f64e-1f3ff-200d-2642-fe0f",
+      "b": "openmoji-1f468-1f3ff",
+      "mse": 0.0001223882136400789
+    },
+    {
+      "a": "openmoji-1f9d1-1f3fe-200d-1f91d-200d-1f9d1-1f3fe",
+      "b": "openmoji-1f46d-1f3fe",
+      "mse": 5.118052285979502e-05
+    },
+    {
+      "a": "openmoji-1f1ed-1f1f3",
+      "b": "openmoji-1f1f3-1f1ee",
+      "mse": 0.0004914602031931281
+    },
+    {
+      "a": "openmoji-1f9d1-200d-1f9b0",
+      "b": "openmoji-1f64e",
+      "mse": 0.0006173452129587531
+    },
+    {
+      "a": "openmoji-1f64d-1f3fc-200d-2642-fe0f",
+      "b": "openmoji-1f468-1f3fc",
+      "mse": 0.00029484432889148593
+    },
+    {
+      "a": "openmoji-1f64d-1f3fc-200d-2642-fe0f",
+      "b": "openmoji-1f471-1f3fc-200d-2642-fe0f",
+      "mse": 0.0002951622009277344
+    },
+    {
+      "a": "openmoji-1f9d1-1f3fc-200d-1f91d-200d-1f9d1-1f3fc",
+      "b": "openmoji-1f46d-1f3fc",
+      "mse": 6.4849853515625e-05
+    },
+    {
+      "a": "openmoji-1f1ef-1f1f4",
+      "b": "openmoji-1f1f5-1f1f8",
+      "mse": 0.0006061395397409797
+    },
+    {
+      "a": "openmoji-1f64e-1f3fb-200d-2642-fe0f",
+      "b": "openmoji-1f468-1f3fb-200d-1f9b0",
+      "mse": 0.0006386439199559391
+    },
+    {
+      "a": "openmoji-1f64e-1f3fb-200d-2642-fe0f",
+      "b": "openmoji-1f468-1f3fb",
+      "mse": 0.00018755595374386758
+    },
+    {
+      "a": "openmoji-1f468-1f3fb-200d-1f91d-200d-1f468-1f3fc",
+      "b": "openmoji-1f46d-1f3fc",
+      "mse": 0.0008236567373387516
+    },
+    {
+      "a": "openmoji-1f46d-1f3fd",
+      "b": "openmoji-1f469-1f3fc-200d-1f91d-200d-1f468-1f3fd",
+      "mse": 0.0008244514465332031
+    },
+    {
+      "a": "openmoji-1f46d-1f3fd",
+      "b": "openmoji-1f46c-1f3fd",
+      "mse": 0.00017801921057980508
+    }
+  ],
+  "warning": "Approximate color thumbnail check; may miss semantically or visually similar items."
+}

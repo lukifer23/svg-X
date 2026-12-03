@@ -1,0 +1,49 @@
+{
+  "dataset": "../open-icons-grouped-dataset",
+  "wrapper": {
+    "start": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewBox=\"0 0 24 24\">",
+    "end": "</svg>"
+  },
+  "commands": [
+    "M",
+    "m",
+    "L",
+    "l",
+    "H",
+    "h",
+    "V",
+    "v",
+    "C",
+    "c",
+    "S",
+    "s",
+    "Q",
+    "q",
+    "T",
+    "t",
+    "A",
+    "a",
+    "Z",
+    "z"
+  ],
+  "baseNumber": 23,
+  "maxActions": 128,
+  "numberMin": -128,
+  "numberMax": 128,
+  "numberStep": 0.25,
+  "counts": {
+    "train": 1665,
+    "validation": 228,
+    "test": 189
+  },
+  "uniqueReferences": 1920,
+  "rejectedReferences": 1226,
+  "rejectionCounts": {
+    "unsupported-structure": 1165,
+    "quantization-error": 58,
+    "too-many-actions": 2,
+    "unsupported-path": 1
+  },
+  "maxQuantizationMse": 0.004970421532583658,
+  "acceptedRows": 2082
+}

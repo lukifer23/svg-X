@@ -1,0 +1,271 @@
+{
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 2050",
+  "parameters": 872632,
+  "steps": 8000,
+  "batch": 8,
+  "seed": 42,
+  "best_step": 3250,
+  "split_rows": {
+    "train": 1665,
+    "validation": 228,
+    "test": 189
+  },
+  "quantization_max_mse": 0.004970421532583658,
+  "peak_gpu_bytes": 46807552,
+  "train_and_sample_seconds": 106.82,
+  "batch_generation_seconds": 0.833,
+  "wrapper": {
+    "start": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewBox=\"0 0 24 24\">",
+    "end": "</svg>"
+  },
+  "samples": [
+    {
+      "id": "00",
+      "source": "reference/050fbcda05e13c2051cf857683645e19c6b180861ef4d0cc28a6f09ba1ea1666.svg",
+      "group": "lucide:activity",
+      "ended": true,
+      "actions": 48
+    },
+    {
+      "id": "01",
+      "source": "reference/afcf1bab89107f5c96bd4deb2261e108b2638693b9fcb90bd9ecde2676077ede.svg",
+      "group": "lucide:arrow-right-to-line",
+      "ended": true,
+      "actions": 39
+    },
+    {
+      "id": "02",
+      "source": "reference/7227c5719ed9e738f84f674eaf96ee9adbc5ea285c479bd180e38355909f1448.svg",
+      "group": "lucide:beaker",
+      "ended": true,
+      "actions": 20
+    },
+    {
+      "id": "03",
+      "source": "reference/06b712f3f84ff12bb1078a7e68d51e14edda095ae7a93c925579565801d7c297.svg",
+      "group": "lucide:bitcoin",
+      "ended": true,
+      "actions": 60
+    },
+    {
+      "id": "04",
+      "source": "reference/a73c44b3e7586317a1766b529e345a2c94cdd70d838a61c7b05432737b81eb7f.svg",
+      "group": "lucide:book-open",
+      "ended": false,
+      "actions": 128
+    },
+    {
+      "id": "05",
+      "source": "reference/9b9bed0ff057283d5c5c5a1c71f8d3e927db26a56639603a92fdf7b25961510e.svg",
+      "group": "lucide:book-open",
+      "ended": true,
+      "actions": 81
+    },
+    {
+      "id": "06",
+      "source": "reference/13d4741168f949a81f19602ba3a98cfa46862e1cfcc8e1d6e6129ddf8a14ed4e.svg",
+      "group": "lucide:boxing-glove",
+      "ended": false,
+      "actions": 128
+    },
+    {
+      "id": "07",
+      "source": "reference/c1f80dbc01d04b8eae56d2c9033de7ab46054c19607690be66c8ddb8ae6cc11c.svg",
+      "group": "lucide:brackets",
+      "ended": true,
+      "actions": 38
+    },
+    {
+      "id": "08",
+      "source": "reference/e4bc3c3a8e0e3ec9f35b9e990e8377bb1cb4fe7d1dd02b7e614bd1b903326d02.svg",
+      "group": "lucide:carets-from-axis-dashed-horizontal",
+      "ended": true,
+      "actions": 35
+    },
+    {
+      "id": "09",
+      "source": "reference/01d7ce3b2b9451fb5d708eae69414d6bf6bf727f40299a2acbc71cba7d462408.svg",
+      "group": "lucide:carets-from-axis-dashed-horizontal",
+      "ended": true,
+      "actions": 120
+    },
+    {
+      "id": "10",
+      "source": "reference/5db1c87b0ad2e07187e5858e9ae5fbec97e6c53c961d1c0a6e08fc6ad83e573e.svg",
+      "group": "lucide:chart-bar-decreasing",
+      "ended": true,
+      "actions": 42
+    },
+    {
+      "id": "11",
+      "source": "reference/484d67f5d131113c2fdff16b11260784d9bced72866a96d5cb3860e561e19863.svg",
+      "group": "lucide:chart-bar",
+      "ended": false,
+      "actions": 128
+    }
+  ],
+  "history": [
+    {
+      "step": 250,
+      "training_loss": 3.7935612201690674,
+      "validation_loss": 3.8503170808156333
+    },
+    {
+      "step": 500,
+      "training_loss": 3.4311554431915283,
+      "validation_loss": 3.342539151509603
+    },
+    {
+      "step": 750,
+      "training_loss": 2.7164883613586426,
+      "validation_loss": 3.160545587539673
+    },
+    {
+      "step": 1000,
+      "training_loss": 2.7687647342681885,
+      "validation_loss": 3.0048362414042153
+    },
+    {
+      "step": 1250,
+      "training_loss": 2.6695597171783447,
+      "validation_loss": 3.0487334728240967
+    },
+    {
+      "step": 1500,
+      "training_loss": 2.1441352367401123,
+      "validation_loss": 2.9256279865900674
+    },
+    {
+      "step": 1750,
+      "training_loss": 2.3037872314453125,
+      "validation_loss": 2.8537850379943848
+    },
+    {
+      "step": 2000,
+      "training_loss": 2.3679511547088623,
+      "validation_loss": 2.866239329179128
+    },
+    {
+      "step": 2250,
+      "training_loss": 2.0297062397003174,
+      "validation_loss": 2.9111284812291465
+    },
+    {
+      "step": 2500,
+      "training_loss": 1.9858142137527466,
+      "validation_loss": 2.9445662101109824
+    },
+    {
+      "step": 2750,
+      "training_loss": 1.7842779159545898,
+      "validation_loss": 2.8894364635149636
+    },
+    {
+      "step": 3000,
+      "training_loss": 1.7071529626846313,
+      "validation_loss": 2.863159994284312
+    },
+    {
+      "step": 3250,
+      "training_loss": 1.6927531957626343,
+      "validation_loss": 2.8509103457132974
+    },
+    {
+      "step": 3500,
+      "training_loss": 1.921560287475586,
+      "validation_loss": 2.9321590860684714
+    },
+    {
+      "step": 3750,
+      "training_loss": 1.2428144216537476,
+      "validation_loss": 2.912655313809713
+    },
+    {
+      "step": 4000,
+      "training_loss": 1.55888831615448,
+      "validation_loss": 2.9596200784047446
+    },
+    {
+      "step": 4250,
+      "training_loss": 1.6589268445968628,
+      "validation_loss": 2.983629127343496
+    },
+    {
+      "step": 4500,
+      "training_loss": 1.3112272024154663,
+      "validation_loss": 3.0466429392496743
+    },
+    {
+      "step": 4750,
+      "training_loss": 1.5227923393249512,
+      "validation_loss": 3.063817838827769
+    },
+    {
+      "step": 5000,
+      "training_loss": 1.22977876663208,
+      "validation_loss": 3.0958901842435202
+    },
+    {
+      "step": 5250,
+      "training_loss": 1.511583924293518,
+      "validation_loss": 3.1092551350593567
+    },
+    {
+      "step": 5500,
+      "training_loss": 1.2264524698257446,
+      "validation_loss": 3.162232836087545
+    },
+    {
+      "step": 5750,
+      "training_loss": 1.0183409452438354,
+      "validation_loss": 3.2918450832366943
+    },
+    {
+      "step": 6000,
+      "training_loss": 1.0150431394577026,
+      "validation_loss": 3.2606054544448853
+    },
+    {
+      "step": 6250,
+      "training_loss": 1.1305383443832397,
+      "validation_loss": 3.356903930505117
+    },
+    {
+      "step": 6500,
+      "training_loss": 0.9700889587402344,
+      "validation_loss": 3.407381256421407
+    },
+    {
+      "step": 6750,
+      "training_loss": 1.1587135791778564,
+      "validation_loss": 3.439922789732615
+    },
+    {
+      "step": 7000,
+      "training_loss": 0.8233300447463989,
+      "validation_loss": 3.469408333301544
+    },
+    {
+      "step": 7250,
+      "training_loss": 0.8130928874015808,
+      "validation_loss": 3.4383700489997864
+    },
+    {
+      "step": 7500,
+      "training_loss": 0.8592336177825928,
+      "validation_loss": 3.6136872371037803
+    },
+    {
+      "step": 7750,
+      "training_loss": 0.6468363404273987,
+      "validation_loss": 3.5688031117121377
+    },
+    {
+      "step": 8000,
+      "training_loss": 0.738298773765564,
+      "validation_loss": 3.7344601353009543
+    }
+  ],
+  "warning": "Single monochrome path, max 128 actions and quarter-unit coordinates; grammar mask does not guarantee fidelity or visible output."
+}

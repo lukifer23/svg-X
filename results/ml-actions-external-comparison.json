@@ -1,0 +1,101 @@
+{
+  "summary": {
+    "count": 5,
+    "valid_model_outputs": 3,
+    "model_mean_mse_valid_only": 0.34221213453892857,
+    "native_color_mean_mse_valid_subset": 0.0071969252110565445,
+    "native_bw_mean_mse_valid_subset": 0.0992106810214547,
+    "model_median_cold_wall_ms": 1844.1015630000006,
+    "native_color_median_cold_wall_ms": 211.9150069999996,
+    "native_bw_median_cold_wall_ms": 311.8842650000006
+  },
+  "results": [
+    {
+      "id": "00",
+      "group": "tests/fixtures/review/color-bicycle.png",
+      "native_bw_wall_ms": 378.47581099999996,
+      "native_bw_internal_ms": 292.790421,
+      "native_bw_mse": 0.06037934002747317,
+      "native_color_wall_ms": 217.82368199999996,
+      "native_color_internal_ms": 134.882114,
+      "native_color_mse": 0.009826816909361387,
+      "model_wall_ms": 1853.0922320000002,
+      "model": {
+        "ended": true,
+        "characters": 234,
+        "actions": 91,
+        "generation_ms": 109.75,
+        "output": "artifacts/action-external-eval-correct/00-model.svg"
+      },
+      "model_mse": 0.21607188841631186,
+      "model_valid": true
+    },
+    {
+      "id": "01",
+      "group": "tests/fixtures/review/realistic-still-life.png",
+      "native_bw_wall_ms": 320.1073430000001,
+      "native_bw_internal_ms": 236.840712,
+      "native_bw_mse": 0.10451830550949949,
+      "native_color_wall_ms": 211.00377100000014,
+      "native_color_internal_ms": 130.923288,
+      "native_color_mse": 0.007663998171776727,
+      "model_wall_ms": 1844.1015630000006,
+      "model_valid": false,
+      "error": "file://experiments/ml-sequence/convert.mjs:19\n if(!info.ended)throw new Error('Model did not finish SVG generation');\n                      ^\n\nError: Model did not finish SVG generation\n    at file://experiments/ml-sequence/convert.mjs:19:23\n\nNode.js v24.19.0\n"
+    },
+    {
+      "id": "02",
+      "group": "tests/fixtures/review/usda-fresh-produce.jpg",
+      "native_bw_wall_ms": 311.8842650000006,
+      "native_bw_internal_ms": 228.009288,
+      "native_bw_mse": 0.10932572132713324,
+      "native_color_wall_ms": 236.51171199999953,
+      "native_color_internal_ms": 155.624148,
+      "native_color_mse": 0.006097306825099323,
+      "model_wall_ms": 1806.5137480000003,
+      "model": {
+        "ended": true,
+        "characters": 126,
+        "actions": 52,
+        "generation_ms": 56.89,
+        "output": "artifacts/action-external-eval-correct/02-model.svg"
+      },
+      "model_mse": 0.49460511982570043,
+      "model_valid": true
+    },
+    {
+      "id": "03",
+      "group": "tests/fixtures/review/usfws-rufous-hummingbird.jpg",
+      "native_bw_wall_ms": 308.4819779999998,
+      "native_bw_internal_ms": 225.594815,
+      "native_bw_mse": 0.12792698170975764,
+      "native_color_wall_ms": 200.86115400000017,
+      "native_color_internal_ms": 126.164975,
+      "native_color_mse": 0.005666651898708924,
+      "model_wall_ms": 1769.5058960000006,
+      "model": {
+        "ended": true,
+        "characters": 148,
+        "actions": 65,
+        "generation_ms": 63.94,
+        "output": "artifacts/action-external-eval-correct/03-model.svg"
+      },
+      "model_mse": 0.31595939537477324,
+      "model_valid": true
+    },
+    {
+      "id": "04",
+      "group": "tests/fixtures/review/velocipede-patent-scan.png",
+      "native_bw_wall_ms": 260.2428319999999,
+      "native_bw_internal_ms": 175.542539,
+      "native_bw_mse": 0.06909859764473665,
+      "native_color_wall_ms": 211.9150069999996,
+      "native_color_internal_ms": 130.872051,
+      "native_color_mse": 0.0005813356541554264,
+      "model_wall_ms": 2459.566718,
+      "model_valid": false,
+      "error": "file://experiments/ml-sequence/convert.mjs:19\n if(!info.ended)throw new Error('Model did not finish SVG generation');\n                      ^\n\nError: Model did not finish SVG generation\n    at file://experiments/ml-sequence/convert.mjs:19:23\n\nNode.js v24.19.0\n"
+    }
+  ],
+  "note": "64x64 inputs; see sample groups for source identity. Each cold ML run starts Node and Python/PyTorch. Invalid or blank model outputs are failures and excluded from the conditional MSE."
+}

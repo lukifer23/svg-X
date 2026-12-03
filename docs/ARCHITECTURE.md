@@ -1,6 +1,6 @@
 # Architecture
 
-SVG-X has three execution boundaries: the React renderer, bundled conversion workers, and the Electron main process.
+The browser and Electron hosts share a React renderer and bundled conversion workers. Electron adds the main-process filesystem and network boundary. The native Qt host shares the deterministic conversion core and vector formats through a separate desktop interface.
 
 ## Conversion dataflow
 
@@ -12,16 +12,16 @@ SVG-X has three execution boundaries: the React renderer, bundled conversion wor
 
 The versioned worker messages carry a job ID. A result is accepted only for the active ID. Aborting terminates and replaces the active worker, rejects queued work, and prevents stale completion from updating the UI. With SVG optimization enabled, the worker emits compact Color SVG directly from the document and lazily loads SVGO for B&W and Centerline. Both routes run in the same cancellable job. For compact Color results that need EPS, DXF, or JSON export, the worker encodes the authoritative document as JSON and the renderer reconstructs it on receipt. SVG-only batch jobs omit the geometry payload. The renderer logs elapsed times for decode, quantization, tracing, serialization, optional SVGO, and delivery of the complete worker response.
 
-## Native batch lifecycle
+## Electron batch lifecycle
 
-`desktop/batch.cjs` owns one abort signal and tracks every accepted read or write. The main process retains the run until its pending operations settle, including during a normal window close or quit. BMP file reads honor the signal. A Sharp decode already submitted drains in the native library, and cancellation discards its result before copying the RGBA buffer for IPC.
+`desktop/batch.cjs` owns one abort signal and tracks every accepted read or write. The main process retains the run until its pending operations settle, including during a normal window close or quit. All batch input reads honor the signal and consume bounded bytes from the validated file handle. A Sharp decode already submitted drains in the native library, and cancellation discards its result before copying the RGBA buffer for IPC.
 
 The batch worker serializes the selected format directly from the vector document and returns output text. Batch results omit the geometry payload. The main process validates the run's format and stages each output in its granted directory. Cancellation is checked before each exclusive publication attempt. A submitted hard link or exclusive-copy fallback can finish after cancellation. The returned filename records that successful write, and run completion waits for staging cleanup. Existing names always take precedence, including those created by other processes. Failure reports use a fixed JSON filename and the same exclusive publication in the granted output directory.
 
 ## Mode ownership
 
 - `bwTrace.ts`: Potrace adapter and compatibility preprocessing.
-- `colorTrace.ts`: Wu cumulative-moment palette seeds, OKLab refinement, disjoint labels, lossless component-budget merging, shared-grid topology, compound even-odd regions, canonical deduplication.
+- `colorTrace.ts`: Wu cumulative-moment palette seeds, OKLab refinement, disjoint labels, deduplication of identical exported RGB before component-budget merging, shared-grid topology, compound even-odd regions, canonical geometry deduplication.
 - `sharedColorBoundaries.ts`: splits rings at junctions, canonicalizes each boundary chain, and reuses the same fitted segments in reverse on the other side.
 - `centerline.ts`: foreground thresholding with separate ink confidence, contrast-aware component cleanup, table-driven Zhang–Suen thinning, width-aware spur pruning, and graph walks with cycle tracking. Thinning visits the initial foreground pixels. With scan lighting enabled, it protects weak diagonal tips whose original mask and bilateral contrast support a sustained run at the working scale. This check only retains pixels from the cleaned mask.
 - `scanLighting.ts`: opt-in centerline preprocessing. Interpolated paper estimates compensate for uneven lighting. Weak candidates need bilateral contrast and directional continuation. The closer flank check requires a visible valley between parallel strokes and a near-paper flank on the opposite side. The wider check requires ink in the closer flanks. Short links can reconnect different components through existing raster ink. A separate one- or two-pixel closure pass checks endpoint contrast, directional or flank evidence, a shared ink component, and clearance from other components. It can use one visible flank at an evidence-backed, one-pixel diagonal corner. Both repair passes reuse the same original foreground anchors.

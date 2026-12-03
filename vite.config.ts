@@ -35,7 +35,7 @@ export default defineConfig({
     host:
       process.env.SVGX_HOST ||
       (process.env.SVGX_LAN === "1" ? "::" : "127.0.0.1"),
-    open: process.env.CI !== "1",
+    open: process.env.CI !== "1" && process.env.VITE_SVGX_DESKTOP_DEV !== "1",
     proxy:
       process.env.VITE_SVGX_DESKTOP_DEV === "1"
         ? { "/api": { target: `http://127.0.0.1:${port + 1}` } }

@@ -1,3 +1,4 @@
+import { desktopHost } from "../platform/desktop";
 import React, { useState, useEffect, useId, useRef } from "react";
 import { Download, Copy, Check, ChevronDown } from "lucide-react";
 import {
@@ -106,10 +107,10 @@ const DownloadButton: React.FC<DownloadButtonProps> = ({
       menuTrigger.current?.focus();
     }
 
-    if (window.electronAPI?.saveExport) {
+    if (desktopHost.canSave()) {
       try {
         const content = FORMAT_INFO[format].generate(svg, vectorDocument);
-        await window.electronAPI.saveExport({
+        await desktopHost.saveExport({
           defaultName: `${filename}.${FORMAT_INFO[format].ext}`,
           format,
           content,

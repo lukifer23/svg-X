@@ -1,0 +1,76 @@
+{
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 2050",
+  "parameters": 1266908,
+  "steps": 3000,
+  "best_step": 3000,
+  "batch": 64,
+  "seed": 42,
+  "train_and_evaluation_seconds": 35.19113277499855,
+  "peak_gpu_bytes": 68659712,
+  "test_count": 2000,
+  "test_mse_pillow_renderer": 0.0523258213045774,
+  "history": [
+    {
+      "step": 250,
+      "training_loss": 2.300924777984619,
+      "validation_loss": 2.291387289762497
+    },
+    {
+      "step": 500,
+      "training_loss": 2.276205539703369,
+      "validation_loss": 2.202787220478058
+    },
+    {
+      "step": 750,
+      "training_loss": 2.1337881088256836,
+      "validation_loss": 2.1747006624937057
+    },
+    {
+      "step": 1000,
+      "training_loss": 2.220902919769287,
+      "validation_loss": 2.155153587460518
+    },
+    {
+      "step": 1250,
+      "training_loss": 2.0342040061950684,
+      "validation_loss": 2.0689520835876465
+    },
+    {
+      "step": 1500,
+      "training_loss": 2.008789300918579,
+      "validation_loss": 2.07198628783226
+    },
+    {
+      "step": 1750,
+      "training_loss": 2.105966567993164,
+      "validation_loss": 2.0642499029636383
+    },
+    {
+      "step": 2000,
+      "training_loss": 1.9140589237213135,
+      "validation_loss": 2.032516621053219
+    },
+    {
+      "step": 2250,
+      "training_loss": 2.007056713104248,
+      "validation_loss": 2.0249001756310463
+    },
+    {
+      "step": 2500,
+      "training_loss": 2.040358543395996,
+      "validation_loss": 2.039493940770626
+    },
+    {
+      "step": 2750,
+      "training_loss": 1.9762208461761475,
+      "validation_loss": 2.0198475122451782
+    },
+    {
+      "step": 3000,
+      "training_loss": 1.9516451358795166,
+      "validation_loss": 2.0177416503429413
+    }
+  ],
+  "limitations": "At most five opaque quadrilateral paths on white, fixed 64px, synthetic data only. Not general vectorization."
+}
