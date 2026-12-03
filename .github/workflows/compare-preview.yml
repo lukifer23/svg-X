@@ -1,0 +1,62 @@
+name: Compare conversion benchmarks
+
+on:
+  workflow_dispatch:
+    inputs:
+      baseline:
+        description: Baseline commit to compare with this revision
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      SVGX_MIN_BATCH_SPEEDUP: "1.25"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.baseline }}
+          path: comparison-baseline
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24.19.0
+          cache: npm
+      - run: npm install --global npm@12.0.2
+      - run: npm ci
+      - run: npm ci
+        working-directory: comparison-baseline
+      - run: npx --no-install playwright install --with-deps chromium
+        if: runner.os == 'Linux'
+      - run: npx --no-install playwright install chromium
+        if: runner.os != 'Linux'
+      - name: Compare batch throughput and photo preview output
+        shell: bash
+        run: |
+          set -o pipefail
+          evidence="$PWD/comparison-results"
+          mkdir -p "$evidence"
+          (
+            cd comparison-baseline
+            npm run test:e2e:performance | tee "$evidence/baseline-batch.log"
+            BENCH_LABEL=baseline npm run bench:preview
+          )
+          cp comparison-baseline/results/preview-latency-baseline.json results/
+          npm run test:e2e:performance | tee "$evidence/candidate-batch.log"
+          BENCH_LABEL=candidate SVGX_PREVIEW_BASELINE=preview-latency-baseline.json npm run bench:preview
+          cp results/preview-latency-{baseline,candidate}.json "$evidence/"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: conversion-comparison-${{ runner.os }}
+          path: comparison-results/
