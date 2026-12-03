@@ -115,8 +115,7 @@ because the test requires an explicit checkpoint.
 
 1. Qualify exclusive rename and recovery on removable volumes and network
    shares.
-2. Profile peak memory in large monochrome traces and measure concurrent photo
-   throughput across platforms.
+2. Measure peak memory and concurrent photo throughput across platforms.
 3. Qualify the Windows and macOS codec matrix, accessibility, signing, and
    installation upgrades. The unsigned development packages passed hosted
    launch and conversion smoke tests.
@@ -291,3 +290,26 @@ input, then change the allocation pattern responsible for the peak. Repeat
 the four-image B&W and color batches in fresh processes. Record wall time,
 peak RSS, SVG sizes, and SHA-256 hashes. Check raster parity if any export
 bytes differ, and run the native conversion and packaging checks.
+
+The still-life profile attributed the high-water mark to temporary XML
+attribute strings, a second path parse in the hidden-element pass, and
+temporary data from path conversion and serialization. The native bundle
+now reads quoted attribute spans, limits the hidden-element check to two
+commands, reuses parsed command data, and appends repeated command arguments
+in place. The Qt optimizer collects unreachable objects at two boundaries
+on large paths. The original optimizer pass order and options still apply.
+
+The same four images ran twice per version and mode in alternating order.
+Wall time includes process startup, decode, resize, tracing, optimization,
+publication, and checkpoints. The RSS high-water mark is for each whole
+application process.
+
+| Mode  | Baseline time | Optimized time | Baseline peak RSS | Optimized peak RSS |
+| ----- | ------------: | -------------: | ----------------: | -----------------: |
+| B&W   | 18.68–18.85 s |  12.25–12.37 s |   875.4–875.5 MiB |          267.9 MiB |
+| Color | 56.69–57.15 s |  56.80–57.42 s |   260.4–262.0 MiB |    260.6–260.7 MiB |
+
+B&W used 69% less peak memory and finished 34% sooner on this host. All
+32 exports matched the prior SHA-256 for their input and mode, including
+the baseline and optimized repeats. Every file parsed as SVG and contained
+paths. [Photo batch timings and SVG hashes](../results/native-svgo-memory-photos.json).
