@@ -24,7 +24,7 @@ def test_restart(executable, fixture, workspace, output_parent):
         for key in ("QT_PLUGIN_PATH", "QML2_IMPORT_PATH", "QML_IMPORT_PATH", "DYLD_LIBRARY_PATH", "DYLD_FRAMEWORK_PATH"):
             environment.pop(key, None)
         if os.name == "nt":
-            windows = Path(environment["SystemRoot"])
+            windows = Path(os.environ["SystemRoot"])
             environment["PATH"] = os.pathsep.join((str(windows / "System32"), str(windows)))
         environment["QT_QPA_PLATFORMTHEME"] = "gtk3"
         environment["QT_QPA_PLATFORM"] = "wayland;xcb"
