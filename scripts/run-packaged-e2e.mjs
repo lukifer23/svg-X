@@ -216,6 +216,61 @@ if (!executablePath)
   );
 console.log(`Testing packaged executable: ${executablePath}`);
 
+const testStartupShutdown = async () => {
+  const port = await availablePort();
+  const profile = await mkdtemp(path.join(os.tmpdir(), "svgx-startup-quit-"));
+  const child = spawn(
+    executablePath,
+    ["--no-sandbox", `--user-data-dir=${profile}`],
+    {
+      env: { ...process.env, SVGX_PORT: port, SVGX_LAN: "0" },
+      stdio: ["ignore", "ignore", "pipe"],
+    },
+  );
+  let stderr = "";
+  child.stderr.setEncoding("utf8").on("data", (chunk) => {
+    stderr = (stderr + chunk).slice(-4096);
+  });
+  const exited = once(child, "exit");
+  try {
+    await expect
+      .poll(
+        async () => {
+          if (child.exitCode !== null || child.signalCode !== null)
+            return false;
+          try {
+            const response = await fetch(
+              `http://127.0.0.1:${port}/api/health`,
+              {
+                signal: AbortSignal.timeout(250),
+              },
+            );
+            return response.ok && (await response.json()).ok;
+          } catch {
+            return false;
+          }
+        },
+        { intervals: [5], timeout: 10_000 },
+      )
+      .toBe(true);
+    child.kill("SIGTERM");
+    const result = await Promise.race([
+      exited,
+      delay(5_000, null, { ref: false }),
+    ]);
+    expect(result, stderr).toEqual([0, null]);
+    console.log("Packaged Electron handled SIGTERM during startup.");
+  } finally {
+    if (child.exitCode === null && child.signalCode === null)
+      child.kill("SIGKILL");
+    await exited.catch(() => {});
+    await rm(profile, { recursive: true, force: true });
+  }
+};
+
+if (process.platform === "linux" && !executablePath.endsWith(".AppImage"))
+  await testStartupShutdown();
+
 const port = await availablePort();
 const lanEnabled = process.env.SVGX_TEST_LAN === "1";
 const userDataDir = await mkdtemp(path.join(os.tmpdir(), "svg-x-e2e-"));

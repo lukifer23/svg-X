@@ -22,6 +22,7 @@ const expressApp = express();
 const grants = new Map();
 let batchRun;
 let quitPending = false;
+let quitRequested = false;
 const PORT = Number(process.env.SVGX_PORT || process.env.PORT || 3001);
 const LAN_ENABLED = process.env.SVGX_LAN === "1";
 const HOST = LAN_ENABLED ? "::" : "127.0.0.1";
@@ -251,7 +252,7 @@ const createWindow = async () => {
   ].find(
     (candidate) => fs.existsSync(candidate) && fs.statSync(candidate).size > 0,
   );
-  mainWindow = new BrowserWindow({
+  const window = new BrowserWindow({
     width: 1200,
     height: 800,
     title: "SVG-X",
@@ -264,32 +265,42 @@ const createWindow = async () => {
       preload: path.join(__dirname, "preload.cjs"),
     },
   });
-  mainWindow.once("ready-to-show", () => mainWindow?.show());
-  const electronSession = mainWindow.webContents.session;
-  electronSession.setPermissionCheckHandler(() => false);
-  electronSession.setPermissionRequestHandler(
-    (_webContents, _permission, callback) => callback(false),
-  );
-  mainWindow.webContents.setWindowOpenHandler(({ url }) => {
-    if (isSafeExternalUrl(url)) void shell.openExternal(url);
-    return { action: "deny" };
-  });
-  mainWindow.webContents.on("will-navigate", (event, url) => {
-    if (!isAllowedNavigation(url, new Set([APP_ORIGIN])))
-      event.preventDefault();
-  });
-  if (isDev) {
-    await mainWindow.loadURL(APP_ORIGIN);
-  } else {
-    const distPath = path.join(app.getAppPath(), "dist");
-    serverProcess = await startServer(distPath);
-    await mainWindow.loadURL(APP_ORIGIN);
-  }
-  mainWindow.on("closed", () => {
+  mainWindow = window;
+  window.once("ready-to-show", () => window.show());
+  window.on("closed", () => {
+    if (mainWindow !== window) return;
     mainWindow = null;
     grants.clear();
     if (batchRun) void finishBatch(batchRun);
   });
+  const electronSession = window.webContents.session;
+  electronSession.setPermissionCheckHandler(() => false);
+  electronSession.setPermissionRequestHandler(
+    (_webContents, _permission, callback) => callback(false),
+  );
+  window.webContents.setWindowOpenHandler(({ url }) => {
+    if (isSafeExternalUrl(url)) void shell.openExternal(url);
+    return { action: "deny" };
+  });
+  window.webContents.on("will-navigate", (event, url) => {
+    if (!isAllowedNavigation(url, new Set([APP_ORIGIN])))
+      event.preventDefault();
+  });
+  try {
+    if (!isDev) {
+      const distPath = path.join(app.getAppPath(), "dist");
+      const server = await startServer(distPath);
+      if (quitRequested || window.isDestroyed()) {
+        server.close();
+        return;
+      }
+      serverProcess = server;
+    }
+    await window.loadURL(APP_ORIGIN);
+  } catch (error) {
+    // Electron aborts the pending navigation when the window closes during startup.
+    if (!quitRequested && !window.isDestroyed()) throw error;
+  }
 };
 
 app.whenReady().then(async () => {
@@ -316,6 +327,7 @@ app.whenReady().then(async () => {
 });
 
 app.on("before-quit", (event) => {
+  quitRequested = true;
   if (!batchRun) return;
   event.preventDefault();
   if (quitPending) return;
@@ -328,5 +340,5 @@ app.on("window-all-closed", () => {
   if (process.platform !== "darwin") app.quit();
 });
 app.on("activate", () => {
-  if (!mainWindow) void createWindow();
+  if (!quitRequested && !mainWindow) void createWindow();
 });

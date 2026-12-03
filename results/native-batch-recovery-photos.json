@@ -1,0 +1,102 @@
+{
+  "cpu": "AMD Ryzen 5 7535HS",
+  "platform": "Linux x86-64 / Qt 6.12 / Btrfs",
+  "widthLimit": 1800,
+  "heightLimit": 1800,
+  "includes": "process startup, decode, resize, conversion, export and checkpoints",
+  "inputs": [
+    "color-bicycle.png",
+    "realistic-still-life.png",
+    "usda-fresh-produce.jpg",
+    "usfws-rufous-hummingbird.jpg"
+  ],
+  "runs": [
+    {
+      "mode": "bw",
+      "trial": 1,
+      "wallSeconds": 18.437,
+      "peakRssKiB": 902632
+    },
+    {
+      "mode": "color",
+      "trial": 1,
+      "wallSeconds": 57.491,
+      "peakRssKiB": 272384
+    },
+    {
+      "mode": "bw",
+      "trial": 2,
+      "wallSeconds": 18.826,
+      "peakRssKiB": 902208
+    },
+    {
+      "mode": "color",
+      "trial": 2,
+      "wallSeconds": 57.395,
+      "peakRssKiB": 272008
+    }
+  ],
+  "codeCommit": "2b58043",
+  "outputsMatchedAcrossTrials": {
+    "bw": {
+      "color-bicycle.svg": {
+        "sha256": "686c16634b2ee2912d97463b669c5c2b903e5d7b5e6412812dce2dbf4a082f19",
+        "bytes": 185578,
+        "width": "1800",
+        "height": "1800",
+        "viewBox": "0 0 1800 1800"
+      },
+      "realistic-still-life.svg": {
+        "sha256": "b583cc57fa3fa2c1edb04a785703759ca3cd6a037e19c0f645e544b1aa409aa3",
+        "bytes": 631960,
+        "width": "1800",
+        "height": "1800",
+        "viewBox": "0 0 1800 1800"
+      },
+      "usda-fresh-produce.svg": {
+        "sha256": "045c5fba19bcc9a681c3c373f97e3fc10aa88134065122229c9eeae21e471431",
+        "bytes": 497875,
+        "width": "1800",
+        "height": "1440",
+        "viewBox": "0 0 1800 1440"
+      },
+      "usfws-rufous-hummingbird.svg": {
+        "sha256": "e0deba9c4b04b7efabaaa6cf0ffc668d48df0611d5e839ca25eac8dc9a22f183",
+        "bytes": 181197,
+        "width": "1800",
+        "height": "1199",
+        "viewBox": "0 0 1800 1199"
+      }
+    },
+    "color": {
+      "color-bicycle.svg": {
+        "sha256": "deba82b393c0a61e82577a5376cdf7f6c71322439f2f2e8af3eb4897b5d91468",
+        "bytes": 687544,
+        "width": "1800",
+        "height": "1800",
+        "viewBox": "0 0 1800 1800"
+      },
+      "realistic-still-life.svg": {
+        "sha256": "1f359a8b01c4e8697da84395b74a1e6f1063291e11143c24927314832e13617b",
+        "bytes": 908997,
+        "width": "1800",
+        "height": "1800",
+        "viewBox": "0 0 1800 1800"
+      },
+      "usda-fresh-produce.svg": {
+        "sha256": "796c4e27413affb73d7d5ac3d61fe5a962b78a00667141b5399163de0c22000e",
+        "bytes": 951211,
+        "width": "1800",
+        "height": "1440",
+        "viewBox": "0 0 1800 1440"
+      },
+      "usfws-rufous-hummingbird.svg": {
+        "sha256": "fff4f18576429fd14038591ea3062a6cafd39b0fce87f9adcad137fb28feb6dc",
+        "bytes": 416351,
+        "width": "1800",
+        "height": "1199",
+        "viewBox": "0 0 1800 1199"
+      }
+    }
+  }
+}

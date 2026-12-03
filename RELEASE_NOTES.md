@@ -2,6 +2,9 @@
 
 ## Unreleased — recovery build
 
+- Native Qt batches resume across restarts and publish through exclusive rename.
+- Packaged Electron exits cleanly when shutdown interrupts its startup navigation.
+
 This work is intentionally unreleased. No tag or downloadable binary is implied.
 
 - Shared the production color-component engine across the browser, Electron, and Qt. The browser ships a reproducible embedded WebAssembly build of the same C++ source. [Parity and performance results](docs/SVGX-END-TO-END-AUDIT.md#shared-production-color-kernel)

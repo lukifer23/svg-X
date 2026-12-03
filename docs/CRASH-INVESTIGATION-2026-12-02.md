@@ -144,3 +144,29 @@ version change for transitive consumers. With the project's pinned Node 24, the 
 131-test CI check and audit passed, and a Linux directory package was built in `/tmp`,
 launched with an isolated profile, and shut down cleanly. This does not validate Windows
 or macOS packaging and does not attribute the recorded crashes to those advisories.
+
+## Batch follow-up
+
+A Qt batch CLI benchmark reproduced a SIGABRT before the queue or conversion
+engine started. The core reached `QGuiApplicationPrivate::createPlatformIntegration`.
+The command inherited the desktop's `QT_QPA_PLATFORM=wayland;xcb` in a process
+with no display access. Batch CLI commands now select offscreen directly and
+clear the desktop-only theme. The regression starts the real batch process
+with both desktop variables present and checks restart and retry.
+
+An Electron shutdown test also reproduced a separate startup hang. The
+unfixed Linux package hung in eight of eight Wayland runs when sent SIGTERM
+after the HTTP listener started and before the window mapped. Electron
+cancelled the pending navigation, SVG-X reported it as a startup failure,
+and its synchronous error dialog blocked exit. The app now tracks quit
+requests and window destruction while loading, and closes a listener that
+finishes starting after its window has closed. Genuine startup errors still
+reach the error handler. The rebuilt package exited normally in eight
+early and five mapped-window trials with Chromium's sandbox enabled.
+The mapped-window trials each passed 12 health checks.
+
+Three native LAN stress cycles passed. The retained IQ4 model completed
+fresh circle and three-shape conversions in 7.69 s and 8.38 s, respectively,
+at 3,650 MiB sampled GPU memory with the existing two-layer GPU offload.
+Both outputs passed structural checks. The current runs exposed no new
+allocator failure.

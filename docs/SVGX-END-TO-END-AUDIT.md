@@ -113,15 +113,11 @@ because the test requires an explicit checkpoint.
 
 ## Remaining release blockers
 
-1. Native batch publication requires filesystem hard links. Qualify atomic
-   no-overwrite publication on removable volumes and network shares.
-2. Native recovery lives in the current session. Resume across application
-   exits needs a persistent job record and a way to reconcile outputs that
-   were committed just before an exit.
-3. Measure throughput and peak memory on batches of production-size photos,
-   including large explicit resizes. The 40-file stress test exercises queue
-   correctness on small raster inputs.
-4. Qualify the Windows and macOS codec matrix, accessibility, signing, and
+1. Qualify exclusive rename and recovery on removable volumes and network
+   shares.
+2. Profile peak memory in large monochrome traces and measure concurrent photo
+   throughput across platforms.
+3. Qualify the Windows and macOS codec matrix, accessibility, signing, and
    installation upgrades. The unsigned development packages passed hosted
    launch and conversion smoke tests.
 
@@ -260,3 +256,25 @@ and [browser and Electron CI](https://github.com/lukifer23/svg-X/actions/runs/47
 4. Run complete color and monochrome exports, mixed-success batches, real photo
    throughput and peak-memory measurements, and the native platform matrix.
    Record any filesystem, codec, or installer validation still pending.
+
+## Batch recovery and photo measurement
+
+The native GUI and CLI now share a persistent queue, exclusive publication,
+and restart reconciliation. The hard-kill test preserves an existing file,
+resumes pending work from a new process, and retries a repaired input.
+The native checkpoint test verifies the pre-rename and post-rename cases
+and rejects a substituted output directory. Electron runs strict-stop
+batches serially so no later file has been claimed when a conversion fails.
+
+Two fresh-process Linux trials per mode processed the same four real images
+at an explicit 1,800-pixel aspect-preserving resize. The measurement includes
+startup, decode, resize, conversion, filesystem publication, and checkpoints.
+
+| Mode | Four-file wall time | Peak process RSS |
+| --- | ---: | ---: |
+| B&W | 18.44–18.83 s | 881.1–881.5 MiB |
+| Color | 57.40–57.49 s | 265.6–266.0 MiB |
+
+Every SVG parsed and contained paths. All output hashes matched across trials
+within each mode. The runs measure serial execution on one Linux host.
+[Photo inputs, timings, and output hashes](../results/native-batch-recovery-photos.json).
