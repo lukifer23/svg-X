@@ -8,6 +8,7 @@ RESOURCES += resources.qrc build-core/lan.qrc
 win32 {
     RC_ICONS = ../../src-tauri/icons/icon.ico
     DEFINES += NOMINMAX
+    LIBS += -lws2_32
 }
 macx:ICON = ../../src-tauri/icons/icon.icns
 macx:QMAKE_TARGET_BUNDLE_PREFIX = com.svg-x.native

@@ -31,6 +31,15 @@ try:
     response = conn.getresponse()
     assert response.status == 431
     response.read(); conn.close()
+    # Keep the request open after crossing the parser limit. The server must
+    # deliver 431 while the rest of the request is still arriving.
+    with socket.create_connection(("127.0.0.1", port), timeout=5) as fragmented:
+        fragmented.sendall(b"GET / HTTP/1.1\r\nHost: localhost\r\nX-Large: " + b"x" * 8300)
+        response = http.client.HTTPResponse(fragmented)
+        response.begin()
+        fragmented.sendall(b"x" * 16000 + b"\r\n\r\n")
+        assert response.status == 431 and response.read() == b"Request too large"
+        response.close()
     status, headers, body = get("/", "HEAD")
     assert status == 200 and not body and int(headers["Content-Length"]) > 0
     held = []

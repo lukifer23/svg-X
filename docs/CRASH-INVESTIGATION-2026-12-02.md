@@ -172,3 +172,10 @@ fresh circle and three-shape conversions in 7.69 s and 8.38 s, respectively,
 at 3,650 MiB sampled GPU memory with the existing two-layer GPU offload.
 Both outputs passed structural checks. The current runs exposed no new
 allocator failure.
+
+Windows native LAN validation caught a TCP reset on an oversized header.
+The listener had queued a `431` response and closed while incoming bytes
+were still unread. The listener now half-closes its write side after sending
+the response and drains a bounded amount of trailing data. A fragmented
+oversized-header test reproduced the reset in the old Linux package and
+passes with the revised listener.

@@ -1,3 +1,6 @@
+#ifdef _WIN32
+#include <winsock2.h>
+#endif
 #include "../../src/core/native/colorComponents.hpp"
 #include "batch-store.hpp"
 #include <QGuiApplication>
@@ -59,6 +62,7 @@ static_assert(Q_BYTE_ORDER == Q_LITTLE_ENDIAN, "Contour transfer requires a litt
 #include <fcntl.h>
 #else
 #include <fcntl.h>
+#include <sys/socket.h>
 #include <sys/stat.h>
 #include <unistd.h>
 #endif
@@ -760,13 +764,39 @@ public:
         list.removeDuplicates(); return list;
     }
 private:
+    static void closeOversizedRequest(QTcpSocket *socket) {
+        // Send FIN after the response and drain a bounded amount of trailing request
+        // data. Closing a socket with unread data can reset the peer before it sees 431.
+        auto drain = [socket, remaining = qsizetype(64 * 1024)]() mutable {
+            remaining -= socket->readAll().size();
+            if (remaining <= 0) socket->disconnectFromHost();
+        };
+        drain();
+        connect(socket, &QTcpSocket::readyRead, socket, std::move(drain));
+        const auto finishWrite = [socket] {
+            if (socket->bytesToWrite() || socket->state() != QAbstractSocket::ConnectedState) return;
+#ifdef Q_OS_WIN
+            const int result = ::shutdown(SOCKET(socket->socketDescriptor()), SD_SEND);
+#else
+            const int result = ::shutdown(int(socket->socketDescriptor()), SHUT_WR);
+#endif
+            if (result != 0) socket->disconnectFromHost();
+        };
+        connect(socket, &QTcpSocket::bytesWritten, socket, finishWrite);
+        finishWrite();
+        QTimer::singleShot(1000, socket, [socket] { socket->disconnectFromHost(); });
+    }
+
     void respond(QTcpSocket *socket, int status, const QByteArray &type, const QByteArray &body, qint64 contentLength = -1) {
         disconnect(socket, &QTcpSocket::readyRead, this, nullptr);
         if (contentLength < 0) contentLength = body.size();
         const QByteArray reason = status == 200 ? "OK" : status == 404 ? "Not Found" : status == 431 ? "Request Header Fields Too Large" : "Bad Request";
         const QByteArray headers = "HTTP/1.1 " + QByteArray::number(status) + " " + reason + "\r\nContent-Type: " + type + "\r\nContent-Length: " + QByteArray::number(contentLength) +
             "\r\nConnection: close\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: no-referrer\r\nCross-Origin-Opener-Policy: same-origin\r\nCross-Origin-Resource-Policy: same-origin\r\nPermissions-Policy: camera=(), display-capture=(), geolocation=(), microphone=(), payment=(), usb=()\r\nContent-Security-Policy: default-src 'self'; base-uri 'self'; connect-src 'self' blob:; font-src 'self' data:; form-action 'none'; frame-ancestors 'none'; img-src 'self' blob: data:; object-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:\r\n\r\n";
-        socket->write(headers); socket->write(body); socket->disconnectFromHost();
+        socket->write(headers);
+        socket->write(body);
+        if (status == 431) closeOversizedRequest(socket);
+        else socket->disconnectFromHost();
     }
     QTcpServer m_server;
     QSet<QTcpSocket *> m_connections;

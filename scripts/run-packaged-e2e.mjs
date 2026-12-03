@@ -89,6 +89,40 @@ const launchPortable = async (options, profile) => {
         { timeout: 60_000, message: "Portable EXE opened a DevTools endpoint" },
       )
       .toBe(true);
+    const appOrigin = `http://127.0.0.1:${options.env.SVGX_PORT}`;
+    const targetsUrl = new URL(endpoint);
+    targetsUrl.protocol = "http:";
+    targetsUrl.pathname = "/json/list";
+    await expect
+      .poll(
+        async () => {
+          if (child.exitCode !== null || child.signalCode !== null)
+            return false;
+          try {
+            const [health, targets] = await Promise.all([
+              fetch(`${appOrigin}/api/health`, {
+                signal: AbortSignal.timeout(1000),
+              }),
+              fetch(targetsUrl, { signal: AbortSignal.timeout(1000) }),
+            ]);
+            if (!health.ok || !targets.ok || !(await health.json()).ok)
+              return false;
+            return (await targets.json()).some(
+              (target) =>
+                target.type === "page" &&
+                target.url === `${appOrigin}/` &&
+                target.title === "SVG-X - Image to SVG Converter",
+            );
+          } catch {
+            return false;
+          }
+        },
+        {
+          timeout: 60_000,
+          message: "Portable EXE served its renderer before DevTools attached",
+        },
+      )
+      .toBe(true);
     console.log("Connecting to the portable app's loopback DevTools socket");
     browser = await chromium.connectOverCDP(endpoint, {
       timeout: 60_000,
