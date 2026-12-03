@@ -283,3 +283,11 @@ A separate instrumented build read Linux's process high-water mark after
 contour discovery, tracing, and SVGO. The still-life input raised the batch
 high-water mark from about 350 MiB before optimization to about 880 MiB
 during SVGO. This locates the high-water mark in the optimizer stage.
+
+## SVGO memory follow-up
+
+Profile the individual optimizer passes on the same 1,800-pixel still-life
+input, then change the allocation pattern responsible for the peak. Repeat
+the four-image B&W and color batches in fresh processes. Record wall time,
+peak RSS, SVG sizes, and SHA-256 hashes. Check raster parity if any export
+bytes differ, and run the native conversion and packaging checks.
