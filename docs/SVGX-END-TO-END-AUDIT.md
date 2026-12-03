@@ -313,3 +313,12 @@ B&W used 69% less peak memory and finished 34% sooner on this host. All
 32 exports matched the prior SHA-256 for their input and mode, including
 the baseline and optimized repeats. Every file parsed as SVG and contained
 paths. [Photo batch timings and SVG hashes](../results/native-svgo-memory-photos.json).
+
+## Next code-reduction pass
+
+Measure maintained application source before and after the pass, excluding
+generated bundles, fixtures, dependencies, and tests. Start with code that
+implements the same conversion or export operation in more than one host.
+Preserve cancellation, native acceleration, and the existing file and network
+boundaries. Verify matching SVG bytes, feature coverage, and paired timings
+before reporting savings across Linux, Windows, and macOS.
