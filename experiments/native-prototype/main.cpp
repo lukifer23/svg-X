@@ -704,9 +704,9 @@ public:
     QString error() const { return m_server.errorString(); }
     QStringList urls() const {
         QStringList list;
-        for (const auto &interface : QNetworkInterface::allInterfaces()) {
-            if (!(interface.flags() & QNetworkInterface::IsUp) || (interface.flags() & QNetworkInterface::IsLoopBack)) continue;
-            for (const auto &entry : interface.addressEntries()) {
+        for (const auto &networkInterface : QNetworkInterface::allInterfaces()) {
+            if (!(networkInterface.flags() & QNetworkInterface::IsUp) || (networkInterface.flags() & QNetworkInterface::IsLoopBack)) continue;
+            for (const auto &entry : networkInterface.addressEntries()) {
                 if (entry.ip().protocol() == QAbstractSocket::IPv4Protocol && !entry.ip().isLoopback())
                     list << QString("http://%1:%2").arg(entry.ip().toString()).arg(m_server.serverPort());
                 else if (m_dualStack && entry.ip().protocol() == QAbstractSocket::IPv6Protocol &&
